@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>星座貓咪大戰 v4.2・無盡階級×魔王句子版</title>
+<title>星座貓咪大戰 v4.4・半屏激戰×三重口說記憶版</title>
 <style>
 :root{
   --bg:#060914;--panel:#101933;--line:#2c4078;
@@ -21,56 +21,61 @@ button:active{transform:scale(.95)}
 
 .app{
   max-width:480px;width:100%;height:100dvh;margin:0 auto;
-  padding:max(6px,env(safe-area-inset-top)) 8px max(8px,env(safe-area-inset-bottom));
-  display:flex;flex-direction:column;gap:6px;overflow:hidden;position:relative;
+  padding:max(5px,env(safe-area-inset-top)) 7px max(6px,env(safe-area-inset-bottom));
+  display:flex;flex-direction:column;gap:5px;overflow:hidden;position:relative;
 }
 .app.shake{animation:shake .2s linear}
 .app.hard-shake{animation:hardShake .32s linear}
 @keyframes shake{0%,100%{transform:translate(0)}25%{transform:translate(-5px,3px)}50%{transform:translate(5px,-3px)}75%{transform:translate(-4px,-2px)}}
 @keyframes hardShake{0%,100%{transform:translate(0)}20%{transform:translate(-8px,5px)}40%{transform:translate(8px,-5px)}60%{transform:translate(-6px,-4px)}80%{transform:translate(6px,4px)}}
 
-/* 1-Tap Audio Unlock Splash */
+/* Opening Mode Selector & Audio Unlock Splash */
 .start-splash{
   position:fixed;inset:0;z-index:120;
   background:radial-gradient(circle at center,#1e1b4b 0%,#060914 75%);
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;text-align:center;
 }
 .start-splash.hide{display:none}
-.splash-logo{font-size:64px;animation:bounce 1.2s infinite ease-in-out;filter:drop-shadow(0 0 22px rgba(251,191,36,.8))}
-@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
-.splash-title{font-size:25px;font-weight:900;color:#fde047;text-shadow:0 0 18px rgba(250,204,21,.6)}
-.splash-sub{font-size:13px;color:#bae6fd;line-height:1.5;max-width:310px}
-.splash-best{background:rgba(16,25,51,.9);border:1px solid #fbbf24;border-radius:12px;padding:8px 16px;font-size:13px;font-weight:800;color:#fde68a}
+.splash-logo{font-size:56px;animation:bounce 1.2s infinite ease-in-out;filter:drop-shadow(0 0 22px rgba(251,191,36,.8))}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.splash-title{font-size:24px;font-weight:900;color:#fde047}
+.splash-mode-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;max-width:330px}
+.mode-pick{background:#111c3a;border:2px solid #2e447d;border-radius:14px;padding:10px 8px;display:flex;flex-direction:column;gap:3px;text-align:center}
+.mode-pick.active{border-color:#fde047;background:linear-gradient(180deg,#1e3a8a,#172554);box-shadow:0 0 18px rgba(251,191,36,.4)}
+.mp-title{font-size:15px;font-weight:900;color:#fff}
+.mp-desc{font-size:11px;color:#bae6fd;line-height:1.35}
+.splash-best{background:rgba(16,25,51,.9);border:1px solid #fbbf24;border-radius:12px;padding:7px 14px;font-size:12px;font-weight:800;color:#fde68a;width:100%;max-width:330px}
 .splash-btn{
-  width:100%;max-width:300px;padding:18px 20px;border-radius:18px;font-size:20px;font-weight:900;
+  width:100%;max-width:330px;padding:16px 18px;border-radius:18px;font-size:19px;font-weight:900;
   background:linear-gradient(135deg,#f59e0b,#facc15,#f97316);color:#111827;
-  border:3px solid #fef9c3;box-shadow:0 0 32px rgba(251,191,36,.75);animation:btnGlow 1.1s infinite;
+  border:3px solid #fef9c3;box-shadow:0 0 30px rgba(251,191,36,.75);animation:btnGlow 1.1s infinite;
 }
-@keyframes btnGlow{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+@keyframes btnGlow{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
 
-/* 1. Top Strip (Compact, Zero Clutter) */
+/* 1. Thin Top Strip */
 .topbar{
-  flex:0 0 38px;display:flex;align-items:center;justify-content:space-between;gap:4px;
-  background:rgba(16,25,51,.96);border:1px solid var(--line);border-radius:11px;padding:0 6px;
+  flex:0 0 36px;display:flex;align-items:center;justify-content:space-between;gap:4px;
+  background:rgba(16,25,51,.96);border:1px solid var(--line);border-radius:10px;padding:0 5px;
 }
 .topbar.fever{border-color:#fde047;background:linear-gradient(90deg,#713f12,#be123c,#713f12);box-shadow:0 0 14px rgba(250,204,21,.75)}
 .track-sw{display:flex;background:#070d1e;border:1px solid var(--line);border-radius:99px;padding:2px}
-.track-sw button{font-size:11px;font-weight:800;padding:3px 7px;border-radius:99px;background:transparent;color:var(--muted)}
+.track-sw button{font-size:10px;font-weight:900;padding:3px 7px;border-radius:99px;background:transparent;color:var(--muted);white-space:nowrap}
 .track-sw button.active{background:linear-gradient(135deg,#0284c7,#38bdf8);color:#fff}
-.top-mid{flex:1;display:flex;align-items:center;justify-content:center;gap:5px;font-size:11px;font-weight:900;overflow:hidden}
+.track-sw button.active.adv{background:linear-gradient(135deg,#dc2626,#f97316);color:#fff}
+.top-mid{flex:1;display:flex;align-items:center;justify-content:center;gap:4px;font-size:11px;font-weight:900;overflow:hidden}
 .combo-pill{color:#fde047;white-space:nowrap}
-.spd-btn{background:#1b2a52;border:1px solid #fbbf24;color:#fde047;border-radius:99px;padding:3px 8px;font-size:11px;font-weight:900;white-space:nowrap}
+.spd-btn{background:#1b2a52;border:1px solid #fbbf24;color:#fde047;border-radius:99px;padding:2px 7px;font-size:11px;font-weight:900;white-space:nowrap}
 .spd-btn.fast{background:#9a3412;border-color:#fde047;color:#fff}
-.chest-mini{display:flex;align-items:center;gap:2px;font-size:11px;white-space:nowrap}
+.chest-mini{display:flex;align-items:center;gap:3px;font-size:11px;white-space:nowrap;color:#fde68a}
 .chest-dots{display:flex;gap:2.5px}
-.chest-dot{width:8px;height:8px;border-radius:50%;background:#1e293b;border:1px solid #475569;transition:.2s}
-.chest-dot.on{background:#fbbf24;border-color:#fff;box-shadow:0 0 8px #fbbf24;transform:scale(1.15)}
+.chest-dot{width:7px;height:7px;border-radius:50%;background:#1e293b;border:1px solid #475569;transition:.2s}
+.chest-dot.on{background:#fbbf24;border-color:#fff;box-shadow:0 0 7px #fbbf24;transform:scale(1.15)}
 .top-btns{display:flex;gap:3px}
-.mini-btn{background:#1b2a52;border:1px solid var(--line);border-radius:8px;padding:4px 6px;font-size:13px;font-weight:800}
+.mini-btn{background:#1b2a52;border:1px solid var(--line);border-radius:8px;padding:3px 6px;font-size:13px;font-weight:800}
 
-/* 2. Explosive Battlefield (Top 35%) */
+/* 2. HALF-SCREEN Battlefield (47% height!) */
 .stage-wrap{
-  flex:0 0 34dvh;min-height:178px;max-height:255px;position:relative;
+  flex:0 0 47dvh;min-height:220px;position:relative;
   border:2px solid var(--cyan);border-radius:14px;overflow:hidden;background:#080e20;
   box-shadow:0 4px 18px rgba(0,0,0,.55);
 }
@@ -84,24 +89,31 @@ canvas{display:block;width:100%;height:100%}
 .hud-pill{background:rgba(6,9,20,.85);border:1px solid rgba(56,189,248,.5);padding:2px 8px;border-radius:99px;color:#e2e8f0;white-space:nowrap}
 .hud-pill.gold{border-color:rgba(251,191,36,.85);color:#fde047}
 .hud-pill.tier{background:linear-gradient(135deg,#1d4ed8,#7e22ce);border-color:#c084fc;color:#fff}
-.fever-gauge{position:absolute;bottom:0;left:0;right:0;height:6px;background:rgba(15,23,42,.85);z-index:4}
-.fever-fill{height:100%;width:0%;background:linear-gradient(90deg,#38bdf8,#fbbf24,#ef4444);transition:width .25s ease}
-.danger-glow{position:absolute;inset:0;pointer-events:none;box-shadow:inset 22px 0 34px rgba(239,68,68,.65);opacity:0;z-index:4;transition:opacity .2s}
-.danger-glow.show{opacity:1;animation:dangerBlink .6s infinite}
-@keyframes dangerBlink{0%,100%{opacity:.4}50%{opacity:1}}
-.laser-float{
-  position:absolute;bottom:10px;left:50%;transform:translateX(-50%);
-  background:linear-gradient(135deg,#f59e0b,#ef4444);color:#fff;border:2px solid #fef08a;
-  border-radius:99px;padding:8px 20px;font-size:15px;font-weight:900;
-  box-shadow:0 0 22px rgba(245,158,11,.95);display:none;z-index:6;animation:pulse .85s infinite;
+
+/* Single Dedicated Laser Button (Always in one clean spot!) */
+.laser-key{
+  position:absolute;bottom:8px;right:8px;z-index:6;
+  background:rgba(15,23,42,.88);border:1.5px solid #475569;color:#94a3b8;
+  border-radius:12px;padding:6px 12px;font-size:13px;font-weight:900;
+  display:flex;align-items:center;gap:4px;
 }
-.laser-float.show{display:block}
-@keyframes pulse{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.08)}}
+.laser-key.ready{
+  background:linear-gradient(135deg,#f59e0b,#ef4444);color:#fff;
+  border:2px solid #fef08a;box-shadow:0 0 20px rgba(245,158,11,.95);
+  animation:laserPulse .85s infinite;
+}
+@keyframes laserPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+
+.fever-gauge{position:absolute;bottom:0;left:0;right:0;height:5px;background:rgba(15,23,42,.85);z-index:4}
+.fever-fill{height:100%;width:0%;background:linear-gradient(90deg,#38bdf8,#fbbf24,#ef4444);transition:width .25s ease}
+.danger-glow{position:absolute;inset:0;pointer-events:none;box-shadow:inset 24px 0 34px rgba(239,68,68,.7);opacity:0;z-index:4;transition:opacity .2s}
+.danger-glow.show{opacity:1;animation:dangerBlink .55s infinite}
+@keyframes dangerBlink{0%,100%{opacity:.4}50%{opacity:1}}
 .crit-toast{
   position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;
-  font-size:24px;font-weight:900;color:#fff;
+  font-size:23px;font-weight:900;color:#fff;
   text-shadow:0 0 10px #f59e0b,0 0 22px #ef4444,0 3px 0 #7c2d12;
-  opacity:0;transform:scale(.5);transition:.16s cubic-bezier(.2,1.4,.4,1);z-index:7;text-align:center;padding:0 10px;
+  opacity:0;transform:scale(.5);transition:.16s cubic-bezier(.2,1.4,.4,1);z-index:7;text-align:center;padding:0 12px;
 }
 .crit-toast.show{opacity:1;transform:scale(1.06)}
 .screen-flash{position:absolute;inset:0;pointer-events:none;opacity:0;z-index:5;transition:opacity .25s ease}
@@ -109,91 +121,100 @@ canvas{display:block;width:100%;height:100%}
 .screen-flash.red{background:rgba(239,68,68,.48);opacity:1}
 .screen-flash.purple{background:radial-gradient(circle,rgba(192,132,252,.7),rgba(59,130,246,.2));opacity:1}
 
-/* 3. Giant One-Thumb Play Zone */
+/* 3. Compact Giant-Touch Play Zone (Bottom ~46%) */
 .play-zone{
   flex:1;min-height:0;position:relative;
   background:linear-gradient(180deg,#121c38,#0a1022);
-  border:1.5px solid var(--gold);border-radius:16px;padding:9px;
-  display:flex;flex-direction:column;gap:7px;overflow:hidden;
+  border:1.5px solid var(--gold);border-radius:14px;padding:7px 8px;
+  display:flex;flex-direction:column;gap:6px;overflow:hidden;
 }
-.play-zone.golden{border-color:#fde047;background:linear-gradient(180deg,#302207,#10172f);box-shadow:inset 0 0 26px rgba(251,191,36,.3)}
-.play-zone.boss-q{border-color:#f43f5e;background:linear-gradient(180deg,#3b0a1c,#110c24);box-shadow:inset 0 0 28px rgba(244,63,94,.38)}
+.play-zone.golden{border-color:#fde047;background:linear-gradient(180deg,#302207,#10172f);box-shadow:inset 0 0 24px rgba(251,191,36,.3)}
+.play-zone.boss-q{border-color:#f43f5e;background:linear-gradient(180deg,#3b0a1c,#110c24);box-shadow:inset 0 0 26px rgba(244,63,94,.38)}
 
-/* Action Watch Curtain */
+/* Watch Curtain */
 .watch-curtain{
-  position:absolute;inset:0;background:rgba(6,9,20,.76);backdrop-filter:blur(2px);
-  z-index:10;display:none;flex-direction:column;align-items:center;justify-content:center;gap:6px;
-  text-align:center;padding:14px;cursor:pointer;
+  position:absolute;inset:0;background:rgba(6,9,20,.8);backdrop-filter:blur(2px);
+  z-index:10;display:none;flex-direction:column;align-items:center;justify-content:center;gap:5px;
+  text-align:center;padding:12px;cursor:pointer;
 }
 .watch-curtain.show{display:flex}
-.watch-big{font-size:23px;font-weight:900;color:#fde047;text-shadow:0 0 14px rgba(251,191,36,.65)}
-.watch-sub{font-size:13px;color:#7dd3fc;font-weight:800}
-.watch-skip{font-size:11px;color:#cbd5e1;margin-top:4px;background:rgba(255,255,255,.12);padding:5px 14px;border-radius:99px}
+.watch-big{font-size:21px;font-weight:900;color:#fde047;text-shadow:0 0 14px rgba(251,191,36,.65)}
+.watch-sub{font-size:13px;color:#7dd3fc;font-weight:800;line-height:1.35}
+.watch-skip{font-size:11px;color:#cbd5e1;margin-top:3px;background:rgba(255,255,255,.12);padding:4px 12px;border-radius:99px}
 
 /* Prompt Card */
 .prompt-card{
-  flex:0 0 auto;background:#080f21;border:1.5px solid #2e4885;border-radius:13px;
-  padding:8px 11px;text-align:center;cursor:pointer;
+  flex:0 0 auto;background:#080f21;border:1.5px solid #2e4885;border-radius:11px;
+  padding:6px 10px;text-align:center;cursor:pointer;position:relative;overflow:hidden;
 }
 .prompt-card:active{transform:scale(.98)}
-.phase-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:3px;font-size:11px;font-weight:800}
-.phase-pill{background:#172957;color:#7dd3fc;border:1px solid #38bdf8;padding:2px 9px;border-radius:99px}
+.phase-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:2px;font-size:10.5px;font-weight:900;gap:4px}
+.phase-pill{background:#172957;color:#7dd3fc;border:1px solid #38bdf8;padding:1.5px 8px;border-radius:99px;white-space:nowrap}
 .phase-pill.gold{background:#422006;color:#fde047;border-color:#fbbf24}
+.phase-pill.teal{background:#064e3b;color:#6ee7b7;border-color:#34d399}
 .phase-pill.purple{background:#2e1065;color:#e9d5ff;border-color:#c084fc}
 .phase-pill.boss{background:linear-gradient(135deg,#be123c,#9333ea);color:#fff;border-color:#fda4af}
-.audio-hint{color:#38bdf8;font-size:12px;font-weight:900}
-.prompt-main{font-size:25px;font-weight:900;color:#fff;line-height:1.2;word-break:break-word}
-.prompt-main.sent{font-size:19px;color:#fef08a}
-.prompt-sub{font-size:12px;color:#94a3b8;margin-top:2px;font-weight:700}
+.mem-pill{font-size:10px;color:#86efac;font-weight:800;white-space:nowrap}
+.audio-hint{color:#38bdf8;font-size:11px;font-weight:900;white-space:nowrap}
+.audio-hint.speaking{color:#fde047}
+.prompt-main{font-size:22px;font-weight:900;color:#fff;line-height:1.18;word-break:break-word}
+.prompt-main.sent{font-size:16.5px;color:#fef08a}
+.prompt-sub{font-size:11px;color:#94a3b8;margin-top:2px;font-weight:700}
 
-/* Giant Answer Area */
-.answer-area{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:8px}
-.choice-stack{display:flex;flex-direction:column;gap:8px;height:100%;justify-content:center}
+.pressure-wrap{position:absolute;bottom:0;left:0;right:0;height:3.5px;background:#1e293b;display:none}
+.pressure-wrap.show{display:block}
+.pressure-fill{height:100%;width:100%;background:linear-gradient(90deg,#ef4444,#fbbf24,#22c55e);transition:width .1s linear}
+
+/* Giant Answer Area (Fluid fit for half-screen) */
+.answer-area{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.choice-stack{display:flex;flex-direction:column;gap:6px;height:100%;justify-content:center}
 .big-opt{
-  flex:1;max-height:66px;min-height:48px;width:100%;
+  flex:1;max-height:56px;min-height:38px;width:100%;
   background:linear-gradient(180deg,#1e3166,#132147);
-  border:2px solid #4162b0;border-radius:14px;
-  font-size:19px;font-weight:900;color:#fff;padding:0 12px;
-  display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.2;
-  box-shadow:0 4px 12px rgba(0,0,0,.35);
+  border:2px solid #4162b0;border-radius:12px;
+  font-size:18px;font-weight:900;color:#fff;padding:0 10px;
+  display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.15;
+  box-shadow:0 3px 10px rgba(0,0,0,.35);
 }
-.big-opt.sent-opt{font-size:16px}
-.big-opt.ok{background:linear-gradient(180deg,#22c55e,#15803d);border-color:#bbf7d0;box-shadow:0 0 18px rgba(34,197,94,.7)}
+.big-opt.sent-opt{font-size:15px}
+.big-opt.ok{background:linear-gradient(180deg,#22c55e,#15803d);border-color:#bbf7d0;box-shadow:0 0 16px rgba(34,197,94,.7)}
 .big-opt.bad{background:linear-gradient(180deg,#ef4444,#991b1b);border-color:#fca5a5}
 
-.speak-stack{display:flex;flex-direction:column;gap:8px;height:100%;justify-content:center;align-items:center}
+.speak-stack{display:flex;flex-direction:column;gap:7px;height:100%;justify-content:center;align-items:center}
 .mic-giant{
-  width:100%;flex:1;max-height:128px;min-height:84px;
+  width:100%;flex:1;max-height:108px;min-height:66px;
   background:linear-gradient(135deg,#f59e0b,#facc15);color:#111827;
-  border-radius:18px;font-size:19px;font-weight:900;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
-  box-shadow:0 6px 22px rgba(251,191,36,.45);
+  border-radius:16px;font-size:18px;font-weight:900;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  box-shadow:0 5px 20px rgba(251,191,36,.45);
 }
-.mic-giant.boss-mic{background:linear-gradient(135deg,#e11d48,#f97316);color:#fff;border:2px solid #fde047;box-shadow:0 0 26px rgba(225,29,72,.7)}
-.mic-giant.listening{background:linear-gradient(135deg,#dc2626,#7c3aed);color:#fff;box-shadow:0 0 28px rgba(239,68,68,.9)}
-.mic-sub{font-size:12px;font-weight:800;opacity:.92}
-.quiet-btn{background:#162347;border:1px solid #334e8d;color:#cbd5e1;font-size:12px;font-weight:800;padding:7px 16px;border-radius:99px}
+.mic-giant.shadow-mic{background:linear-gradient(135deg,#10b981,#34d399);color:#052e16;box-shadow:0 5px 20px rgba(16,185,129,.45)}
+.mic-giant.boss-mic{background:linear-gradient(135deg,#e11d48,#f97316);color:#fff;border:2px solid #fde047;box-shadow:0 0 24px rgba(225,29,72,.7)}
+.mic-giant.listening{background:linear-gradient(135deg,#dc2626,#7c3aed);color:#fff;box-shadow:0 0 26px rgba(239,68,68,.9)}
+.mic-sub{font-size:11.5px;font-weight:800;opacity:.92}
+.speak-foot{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.quiet-btn{background:#162347;border:1px solid #334e8d;color:#cbd5e1;font-size:11px;font-weight:800;padding:5px 12px;border-radius:99px}
 
-.tile-stack{display:flex;flex-direction:column;gap:9px;height:100%;justify-content:center}
-.slots-row{display:flex;justify-content:center;gap:5px;flex-wrap:wrap}
+.tile-stack{display:flex;flex-direction:column;gap:6px;height:100%;justify-content:center}
+.slots-row{display:flex;justify-content:center;gap:4px;flex-wrap:wrap}
 .slot{
-  min-width:34px;height:44px;padding:0 6px;border-radius:10px;
+  min-width:30px;height:36px;padding:0 5px;border-radius:8px;
   background:#091022;border:2px solid #38bdf8;
   display:flex;align-items:center;justify-content:center;
-  font-size:22px;font-weight:900;color:#fff;text-transform:lowercase;
+  font-size:19px;font-weight:900;color:#fff;text-transform:lowercase;
 }
 .slot.fixed{background:#16244a;border-color:#334e8d;color:#7dd3fc}
 .slot.filled{background:#1e3a8a;border-color:#fde047;color:#fde047}
 .slot.err{background:#7f1d1d;border-color:#fca5a5}
-.tiles-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
-.tile-btn{height:50px;border-radius:12px;background:linear-gradient(180deg,#1e3163,#152348);border:2px solid #4768b5;font-size:22px;font-weight:900;color:#fff}
+.tiles-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.tile-btn{height:41px;border-radius:10px;background:linear-gradient(180deg,#1e3163,#152348);border:2px solid #4768b5;font-size:19px;font-weight:900;color:#fff}
 .tile-btn.used{opacity:.25;transform:scale(.92)}
-.tile-btn.del{background:#3f1d2e;border-color:#f43f5e;font-size:16px}
+.tile-btn.del{background:#3f1d2e;border-color:#f43f5e;font-size:15px}
 
-.msg-bar{flex:0 0 auto;min-height:22px;text-align:center;font-size:12px;font-weight:800;color:#cbd5e1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.msg-bar{flex:0 0 auto;min-height:18px;text-align:center;font-size:11.5px;font-weight:800;color:#cbd5e1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .msg-bar.ok{color:#86efac}.msg-bar.warn{color:#fde047}.msg-bar.bad{color:#fca5a5}
 
-/* Overlays (Chest, Run Summary, Parent Modal) */
+/* Overlays */
 .overlay{position:fixed;inset:0;background:rgba(3,7,18,.92);z-index:80;display:none;align-items:center;justify-content:center;padding:16px}
 .overlay.show{display:flex}
 .chest-modal{
@@ -203,7 +224,7 @@ canvas{display:block;width:100%;height:100%}
   box-shadow:0 0 42px rgba(251,191,36,.55);
 }
 .chest-box{
-  width:128px;height:128px;border-radius:24px;font-size:62px;
+  width:124px;height:124px;border-radius:24px;font-size:60px;
   display:flex;align-items:center;justify-content:center;
   background:linear-gradient(135deg,#d97706,#fbbf24,#ec4899);border:3px solid #fff;
   box-shadow:0 0 32px rgba(251,191,36,.85);cursor:pointer;transition:.2s;
@@ -240,31 +261,44 @@ canvas{display:block;width:100%;height:100%}
 .az-cell.lv3{background:#713f12;border-color:#fbbf24;color:#fef08a}
 .roster-mini{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
 .rm-item{background:#0a1124;border:1px solid #263968;border-radius:8px;padding:5px 2px;text-align:center;font-size:10px}
+.sent-row{background:#0a1124;border:1px solid #243663;border-radius:8px;padding:6px 8px;display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:11px}
 textarea.box-in{width:100%;min-height:56px;background:#080e1f;border:1px solid var(--line);border-radius:8px;color:#fff;padding:7px;font-size:12px}
 </style>
 </head>
 <body>
 
-<!-- 1-Tap Audio Unlock Splash -->
+<audio id="ttsAudio" playsinline preload="auto" referrerpolicy="no-referrer"></audio>
+
+<!-- Opening Mode Selector & Audio Unlock Splash -->
 <div class="start-splash" id="startSplash">
   <div class="splash-logo">🦁👑⚡</div>
-  <div class="splash-title">星座貓咪大戰 v4.2</div>
-  <div class="splash-sub">無盡滾動階級・連擊最高分挑戰<br>小BOSS / 大BOSS 登場即刻觸發「句子突襲」！</div>
-  <div class="splash-best" id="splashBest">🏆 最高紀錄：第 1 階｜0 分｜0 連擊</div>
-  <button class="splash-btn" onclick="unlockAndStart()">🚀 點擊開戰！（開啟音效）</button>
+  <div class="splash-title">星座貓咪大戰 v4.4</div>
+  <div class="splash-mode-row">
+    <button class="mode-pick active" id="sp5yo" onclick="pickSplashTrack('5yo')">
+      <span class="mp-title">🌱 初階版（5歲）</span>
+      <span class="mp-desc">慢速護航・大量口說跟讀<br>6字＋3句滾動記憶</span>
+    </button>
+    <button class="mode-pick" id="spG5" onclick="pickSplashTrack('g5')">
+      <span class="mp-title">🔥 進階版（五上）</span>
+      <span class="mp-desc">高壓倒數・中英雙向口說＋拼字<br>10字＋5句＋文法狂轟</span>
+    </button>
+  </div>
+  <div class="splash-best" id="splashBest">🏆 紀錄：第 1 階｜0 分｜0 連擊｜已記 0 字 0 句</div>
+  <button class="splash-btn" onclick="unlockAndStart()">🚀 點擊開戰！（開啟雙語發音）</button>
+  <div style="font-size:11px;color:#94a3b8">🗣️ 跟讀・聽英說中・聽中說英，強化長期記憶</div>
 </div>
 
 <div class="app" id="appRoot">
-  <!-- 1. Top Strip -->
+  <!-- 1. Thin Top Strip -->
   <div class="topbar" id="topbar">
     <div class="track-sw">
-      <button id="btn5yo" onclick="setTrack('5yo')">5歲</button>
-      <button id="btnG5" onclick="setTrack('g5')">五上</button>
+      <button id="btn5yo" onclick="setTrack('5yo')">🌱初階</button>
+      <button id="btnG5" onclick="setTrack('g5')">🔥進階</button>
     </div>
     <div class="top-mid">
       <span class="combo-pill" id="comboPill">🔥0連 x1</span>
-      <button class="spd-btn" id="btnSpeed" onclick="cycleSpeed()">⚡1.5x</button>
-      <span class="chest-mini">🎁<span class="chest-dots" id="chestDots"></span></span>
+      <button class="spd-btn" id="btnSpeed" onclick="cycleSpeed()">⚡1x</button>
+      <span class="chest-mini" id="chestMini">🎁<span class="chest-dots" id="chestDots"></span></span>
     </div>
     <div class="top-btns">
       <button class="mini-btn" id="btnSfx" onclick="toggleSfx()">🔊</button>
@@ -272,22 +306,22 @@ textarea.box-in{width:100%;min-height:56px;background:#080e1f;border:1px solid v
     </div>
   </div>
 
-  <!-- 2. Explosive Battlefield -->
+  <!-- 2. HALF-SCREEN Explosive Battlefield -->
   <div class="stage-wrap" id="stageWrap" onclick="skipWatchIfActive()">
-    <canvas id="battleCanvas" width="460" height="200"></canvas>
+    <canvas id="battleCanvas" width="460" height="260"></canvas>
     <div class="danger-glow" id="dangerGlow"></div>
     <div class="screen-flash" id="screenFlash"></div>
     <div class="stage-hud">
       <span class="hud-pill tier" id="hudTier">第 1 階・見習</span>
       <span class="hud-pill gold" id="hudScore">分 0｜高 0</span>
-      <span class="hud-pill" id="hudLaser">⚡0%</span>
     </div>
-    <button class="laser-float" id="btnLaser" onclick="event.stopPropagation();fireLaserNow()">⚡ 發射全場雷射！</button>
+    <!-- Single Dedicated Laser Ultimate Button -->
+    <button class="laser-key" id="btnLaser" onclick="event.stopPropagation();fireLaserNow()">⚡ 0%</button>
     <div class="crit-toast" id="critToast"></div>
     <div class="fever-gauge"><div class="fever-fill" id="feverFill"></div></div>
   </div>
 
-  <!-- 3. Giant One-Thumb Play Zone -->
+  <!-- 3. Compact One-Thumb Play Zone -->
   <div class="play-zone" id="playZone">
     <div class="watch-curtain" id="watchCurtain" onclick="skipWatchIfActive()">
       <div class="watch-big" id="watchBig">🦁 獅子焰 衝鋒！</div>
@@ -295,46 +329,48 @@ textarea.box-in{width:100%;min-height:56px;background:#080e1f;border:1px solid v
       <div class="watch-skip">點一下秒進下一題 ▶</div>
     </div>
 
-    <div class="prompt-card" onclick="replayCurrentAudio()">
+    <div class="prompt-card" id="promptCard" onclick="replayCurrentAudio()">
       <div class="phase-row">
         <span class="phase-pill" id="phasePill">1. 聽音破冰</span>
+        <span class="mem-pill" id="memPill">🧠 0字 0句</span>
         <span class="audio-hint" id="audioHint">🔊 點此重聽</span>
       </div>
       <div class="prompt-main" id="promptMain">🔊 專心聽發音</div>
-      <div class="prompt-sub" id="promptSub">答對派貓開火，連擊越高分越爆！</div>
+      <div class="prompt-sub" id="promptSub">答對派貓開火！</div>
+      <div class="pressure-wrap" id="pressureWrap"><div class="pressure-fill" id="pressureFill"></div></div>
     </div>
 
     <div class="answer-area" id="answerArea"></div>
-    <div class="msg-bar" id="msgBar">怪變強了！快靠連擊衝上更高階級！</div>
+    <div class="msg-bar" id="msgBar">多開口說最容易記牢！跟讀→英說中→中說英</div>
   </div>
 </div>
 
 <!-- Slot-Machine 1-Tap Treasure Chest Overlay -->
 <div class="overlay" id="chestOverlay">
   <div class="chest-modal">
-    <div style="font-size:19px;font-weight:900;color:#fde047" id="chestTitle">🎁 集滿 3 碎片！星辰寶箱降臨</div>
+    <div style="font-size:19px;font-weight:900;color:#fde047" id="chestTitle">🎁 星辰寶箱降臨！</div>
     <div class="chest-box" id="chestBox" onclick="openChestNow()">🎁</div>
     <div style="font-size:14px;color:#e2e8f0;font-weight:800;min-height:42px;line-height:1.4" id="chestDesc">點一下拉霸開箱，直接幫貓咪升星暴衝戰力！</div>
     <button class="chest-cta" id="chestCta" onclick="handleChestCta()">🎰 點擊拉霸開箱！</button>
   </div>
 </div>
 
-<!-- Rolling Tier Run-End & High Score Summary Overlay -->
+<!-- Rolling Tier Run-End Summary -->
 <div class="overlay" id="runEndOverlay">
   <div class="chest-modal">
     <div style="font-size:21px;font-weight:900;color:#fde047" id="runEndTitle">⚔️ 戰役結算！</div>
     <div class="run-grid" id="runEndStats"></div>
-    <div style="font-size:12px;color:#bae6fd;line-height:1.4">滾動難度調整：可原階級再拚破紀錄，或退 1 階重整連擊！</div>
+    <div style="font-size:12px;color:#bae6fd;line-height:1.4">滾動難度調整：可原階級再拚破紀錄，或退 1 階熱身！</div>
     <button class="chest-cta" id="btnRetrySame" onclick="restartRun(false)">🔥 再戰本階破紀錄！</button>
     <button class="chest-cta soft" id="btnDropTier" onclick="restartRun(true)">🛡️ 退回上一階熱身</button>
   </div>
 </div>
 
-<!-- Parent-Only War Room & Settings Modal -->
+<!-- Parent War Room & Settings Modal -->
 <div class="overlay" id="parentOverlay">
   <div class="modal-box">
     <div class="modal-head">
-      <h3>⚙️ 家長戰情與階級設定（v4.2）</h3>
+      <h3>⚙️ 家長戰情與設定（v4.4）</h3>
       <button class="mini-btn" onclick="closeParentModal()">✕</button>
     </div>
     <div class="modal-body" id="parentBody"></div>
@@ -384,20 +420,20 @@ const WORDS_100 = [
 ].map(s=>{const [en,zh,emoji,track,th]=s.split('|');return {id:'w_'+en,letter:en[0].toUpperCase(),en,zh,emoji,track,theme:Number(th)};});
 
 const SENTENCES_30 = [
-  'I see a cat.|我看到一隻貓。|5yo','It is a dog.|它是一隻狗。|5yo','I like red apples.|我喜歡紅蘋果。|5yo',
-  'Look at the sun.|看那顆太陽。|5yo','The frog can jump.|青蛙會跳。|5yo','This is my book.|這是我的書。|5yo',
-  'Good morning mom.|媽媽早安。|5yo','Open the blue door.|打開藍色的門。|5yo','I have a ball.|我有一顆球。|5yo',
-  'The bird can fly.|小鳥會飛。|5yo','Come and play now.|現在來玩吧。|5yo','Drink some cold water.|喝一點冷水。|5yo',
-  'Happy birthday to you.|祝你生日快樂。|5yo','That is a big lion.|那是一隻大獅子。|5yo','Good night little star.|晚安小星星。|5yo',
-  'The brave knight has a shield.|勇敢的騎士有盾牌。|g5','We go to school every morning.|我們每天早上去上學。|g5',
-  'Please put your pen on the desk.|請把你的筆放在桌上。|g5','My brother can play the violin.|我哥哥會拉小提琴。|g5',
-  'The fast rabbit runs in the rain.|跑得快的兔子在雨中奔跑。|g5','There is a cute panda at the zoo.|動物園裡有一隻可愛的熊貓。|g5',
-  'She likes to eat hot pizza.|她喜歡吃熱披薩。|g5','Look out the window at the moon.|往窗外看月亮。|g5',
-  'Take an umbrella when it rains.|下雨的時候要帶傘。|g5','The giant whale swims in the sea.|巨大的鯨魚在海裡游泳。|g5',
-  'What time does the train leave?|火車幾點出發？|g5','The yellow tiger sleeps under the tree.|黃色老虎在樹下睡覺。|g5',
-  'Our robot can help clean the room.|我們的機器人會幫忙打掃房間。|g5','The queen has a golden key.|皇后有一把金鑰匙。|g5',
-  'Let us protect the star castle together.|讓我們一起守護星辰城堡。|g5'
-].map((s,i)=>{const [en,zh,track]=s.split('|');return {id:'s_'+(i+1),en,zh,track};});
+  'I see a cat.|我看到一隻貓。|5yo|1','It is a dog.|它是一隻狗。|5yo|1','The frog can jump.|青蛙會跳。|5yo|1',
+  'The bird can fly.|小鳥會飛。|5yo|1','That is a big lion.|那是一隻大獅子。|5yo|1','I like red apples.|我喜歡紅蘋果。|5yo|2',
+  'Drink some cold water.|喝一點冷水。|5yo|2','Come and play now.|現在來玩吧。|5yo|3','This is my book.|這是我的書。|5yo|4',
+  'Good morning mom.|媽媽早安。|5yo|4','Open the blue door.|打開藍色的門。|5yo|4','I have a ball.|我有一顆球。|5yo|4',
+  'Look at the sun.|看那顆太陽。|5yo|5','Good night little star.|晚安小星星。|5yo|5','Happy birthday to you.|祝你生日快樂。|5yo|6',
+  'The fast rabbit runs in the rain.|跑得快的兔子在雨中奔跑。|g5|1','There is a cute panda at the zoo.|動物園裡有一隻可愛的熊貓。|g5|1',
+  'The giant whale swims in the sea.|巨大的鯨魚在海裡游泳。|g5|1','The yellow tiger sleeps under the tree.|黃色老虎在樹下睡覺。|g5|1',
+  'She likes to eat hot pizza.|她喜歡吃熱披薩。|g5|2','Look out the window at the moon.|往窗外看月亮。|g5|4',
+  'Please put your pen on the desk.|請把你的筆放在桌上。|g5|4','Take an umbrella when it rains.|下雨的時候要帶傘。|g5|5',
+  'What time does the train leave?|火車幾點出發？|g5|5','We go to school every morning.|我們每天早上去上學。|g5|6',
+  'The brave knight has a shield.|勇敢的騎士有盾牌。|g5|6','My brother can play the violin.|我哥哥會拉小提琴。|g5|6',
+  'Our robot can help clean the room.|我們的機器人會幫忙打掃房間。|g5|6','The queen has a golden key.|皇后有一把金鑰匙。|g5|6',
+  'Let us protect the star castle together.|讓我們一起守護星辰城堡。|g5|6'
+].map((s,i)=>{const [en,zh,track,th]=s.split('|');return {id:'s_'+(i+1),en,zh,track,theme:Number(th)};});
 
 const GRAMMAR_16 = [
   'The cats ___ fast.|are|am,is,are|複數 cats 配 are',
@@ -429,31 +465,55 @@ const EN_TOLERANCE = {
   tree:['three','free','tea'],van:['fan','man','pan'],yes:['yeah','yet','guess']
 };
 
+const ZH_TOLERANCE = {
+  '書':['書本','看書','一本書','叔','輸','樹','舒','蔬','疏','shu'],
+  '貓':['貓咪','小貓','毛','帽','茂'],'狗':['狗狗','小狗','夠','購'],
+  '魚':['小魚','金魚','雨','語','玉','羽'],'青蛙':['蛙','青花','清華'],
+  '鴨子':['鴨','小鴨','壓子','牙子'],'小鳥':['鳥','鳥兒','小尿'],
+  '蘋果':['平果','平過'],'球':['皮球','足球','籃球','求','秋'],
+  '手':['小手','手掌','首','守'],'手臂':['胳膊','手'],
+  '水':['喝水','開水','睡','誰'],'太陽':['日','大太陽','太羊'],
+  '星星':['星','小星星','新星'],'門':['大門','們','悶'],
+  '筆':['原子筆','鉛筆','比','鼻'],'豬':['小豬','珠','朱','煮'],
+  '樹':['大樹','樹林','書','數'],'花':['花朵','小花','畫','華'],
+  '熊':['小熊','大熊','雄','胸'],'馬':['小馬','嗎','媽','碼'],
+  '綿羊':['羊','小羊','洋','陽'],'山羊':['羊','小羊'],
+  '雞蛋':['蛋','荷包蛋','水煮蛋','但','淡'],'冰塊':['冰','兵'],
+  '跑步':['跑','泡'],'跳躍':['跳','跳起來','條'],'玩耍':['玩','丸'],
+  '紅色':['紅','洪'],'綠色':['綠','律'],'黃色':['黃','皇'],
+  '是的':['是','對','好'],'臉':['臉蛋','小臉','連'],'頭':['腦袋','投'],
+  '腿':['腳','小腿','大腿','退'],'家':['房子','加','佳'],
+  '爸爸':['老爸','爸','把'],'媽媽':['老媽','媽','馬'],
+  '女孩':['女生','小女孩'],'汽車':['車','車子','小汽車'],
+  '火車':['小火車'],'大船':['船','小船'],'鞋子':['鞋','球鞋'],
+  '杯子':['杯','水杯','北子'],'帽子':['帽','毛子'],'書包':['背包','包包'],
+  '蛋糕':['小蛋糕'],'牛奶':['奶','鮮奶'],'披薩':['比薩'],
+  '柳橙':['橘子','柳丁','橙子'],'下雨':['雨','下雨了'],'月亮':['月'],
+  '螞蟻':['馬蟻','媽蟻'],'獅子':['獅','師子'],'猴子':['猴','小猴'],
+  '熊貓':['大熊貓','貓熊'],'兔子':['兔','小兔'],'老虎':['虎','小虎'],
+  '狼':['大野狼','野狼','郎'],'鯨魚':['鯨','大鯨魚'],'斑馬':['班馬'],
+  '動物園':['動物員'],'打開':['開','開門'],'耳朵':['耳'],'眼睛':['眼'],
+  '鼻子':['鼻'],'雨傘':['傘'],'桌子':['桌','書桌'],'椅子':['椅'],
+  '窗戶':['窗','窗子'],'時鐘':['鐘','鬧鐘'],'風箏':['風爭']
+};
+
 function getTierTitle(t){
-  if(t<=2) return '見習';
-  if(t<=4) return '騎士';
-  if(t<=6) return '菁英';
-  if(t<=8) return '戰神';
-  if(t<=10) return '傳說';
-  if(t<=15) return '星辰王';
+  if(t<=2) return '見習'; if(t<=4) return '騎士'; if(t<=6) return '菁英';
+  if(t<=8) return '戰神'; if(t<=10) return '傳說'; if(t<=15) return '星辰王';
   return '無雙霸主';
 }
-function getComboMult(c){
-  if(c >= 15) return 4;
-  if(c >= 10) return 3;
-  if(c >= 5) return 2;
-  if(c >= 3) return 1.5;
-  return 1;
-}
+function getComboMult(c){ return c>=15?4 : c>=10?3 : c>=5?2 : c>=3?1.5 : 1; }
 
-/* ================= STORE (Migrates v4.1 + Adds High Scores & Rolling Tier) ================= */
+/* ================= STORE (Word + Sentence Pools + Configurable Chest) ================= */
 const STORE_KEY = 'CATWAR_AZ_STORE_V1';
 function defaultProfile(){
   const stars={}, shards={}; CATS.forEach(c=>{ stars[c.id]=1; shards[c.id]=0; });
   return {
     totalPoints:0, totalStudyCount:0, progress:{}, mistakes:{}, customWords:[],
     keys:0, keyShards:0, catStars:stars, catShards:shards,
-    pity:{noCrit:0, noSr:0}, wordStage:{}, activePool:[],
+    pity:{noCrit:0, noSr:0},
+    wordStage:{}, activePool:[],
+    sentStage:{}, activeSentPool:[],
     bestScore:0, bestCombo:0, bestTier:1, currentTier:1
   };
 }
@@ -464,15 +524,16 @@ function hydrateProfile(p){
   out.pity=Object.assign(def.pity,p?.pity||{});
   out.wordStage=p?.wordStage||{};
   out.activePool=Array.isArray(p?.activePool)?p.activePool:[];
-  if(!out.bestTier || out.bestTier < 1) out.bestTier = 1;
-  if(!out.currentTier || out.currentTier < 1) out.currentTier = 1;
+  out.sentStage=p?.sentStage||{};
+  out.activeSentPool=Array.isArray(p?.activeSentPool)?p.activeSentPool:[];
+  if(!out.bestTier||out.bestTier<1) out.bestTier=1;
+  if(!out.currentTier||out.currentTier<1) out.currentTier=1;
   return out;
 }
 function loadStore(){
   let d=null; try{ d=JSON.parse(localStorage.getItem(STORE_KEY)); }catch(e){}
-  if(!d||!d.profiles) d={version:4.2,activeTrack:'5yo',settings:{speed:1.5,voiceThreshold:60,escortMode:true,sfxOn:true},profiles:{}};
-  d.settings=Object.assign({speed:1.5,voiceThreshold:60,escortMode:true,sfxOn:true},d.settings||{});
-  if(![1,1.5,2,3].includes(d.settings.speed)) d.settings.speed = 1.5;
+  if(!d||!d.profiles) d={version:4.4,activeTrack:'5yo',settings:{speed5yo:1,speedG5:1.5,voiceThreshold:60,escortMode:true,sfxOn:true,ttsMode:'online',chestTarget:5},profiles:{}};
+  d.settings=Object.assign({speed5yo:1,speedG5:1.5,voiceThreshold:60,escortMode:true,sfxOn:true,ttsMode:'online',chestTarget:5},d.settings||{});
   d.profiles['5yo']=hydrateProfile(d.profiles['5yo']);
   d.profiles['g5']=hydrateProfile(d.profiles['g5']);
   return d;
@@ -490,7 +551,7 @@ const SFX = (() => {
       const AC=window.AudioContext||window.webkitAudioContext; if(!AC) return null;
       if(!ctx){
         ctx=new AC(); const comp=ctx.createDynamicsCompressor();
-        master=ctx.createGain(); master.gain.value=0.88;
+        master=ctx.createGain(); master.gain.value=0.9;
         master.connect(comp); comp.connect(ctx.destination);
         noiseBuf=ctx.createBuffer(1,ctx.sampleRate*0.4,ctx.sampleRate);
         const data=noiseBuf.getChannelData(0); for(let i=0;i<data.length;i++) data[i]=Math.random()*2-1;
@@ -519,30 +580,17 @@ const SFX = (() => {
   }
   return {
     init,
-    startFanfare(){ [523,659,784,1046].forEach((f,i)=>tone(f,0.18,'triangle',0.45,i*0.07)); },
-    combo(n){
-      const f=SCALE[Math.min(SCALE.length-1,Math.max(0,n-1))];
-      tone(f,0.14,'triangle',0.5,0); tone(f*1.5,0.16,'sine',0.35,0.05);
-      if(n>=3) tone(f*2,0.18,'triangle',0.32,0.1);
-    },
-    crit(m){
-      tone(150,0.25,'sawtooth',0.55,0,48); noise(0.18,0.45,0,1200);
-      tone(659,0.12,'square',0.3,0.04); tone(880,0.14,'triangle',0.48,0.09);
-      tone(m>=3?1318:1046,0.28,'triangle',0.55,0.15);
-    },
-    shieldBreak(){
-      noise(0.24,0.55,0,2600);
-      [880,1175,1568].forEach((f,i)=>tone(f,0.18,'sawtooth',0.36,i*0.045));
-    },
+    startFanfare(){ [523,659,784,1046].forEach((f,i)=>tone(f,0.16,'triangle',0.42,i*0.06)); },
+    combo(n){ const f=SCALE[Math.min(SCALE.length-1,Math.max(0,n-1))]; tone(f,0.14,'triangle',0.5,0); tone(f*1.5,0.16,'sine',0.35,0.05); if(n>=3) tone(f*2,0.18,'triangle',0.32,0.1); },
+    crit(m){ tone(150,0.25,'sawtooth',0.55,0,48); noise(0.18,0.45,0,1200); tone(659,0.12,'square',0.3,0.04); tone(880,0.14,'triangle',0.48,0.09); tone(m>=3?1318:1046,0.28,'triangle',0.55,0.15); },
+    shieldBreak(){ noise(0.24,0.55,0,2600); [880,1175,1568].forEach((f,i)=>tone(f,0.18,'sawtooth',0.36,i*0.045)); },
     fever(){ [523,659,784,1046,1318,1568].forEach((f,i)=>tone(f,0.2,'square',0.28,i*0.055)); tone(140,0.3,'sawtooth',0.45,0,55); },
     hit(){ tone(280,0.06,'square',0.2,0,95); noise(0.05,0.18,0,1600); },
-    towerHit(){ tone(110,0.12,'sawtooth',0.32,0,65); },
+    towerHit(){ tone(110,0.12,'sawtooth',0.34,0,65); },
+    rage(){ tone(180,0.18,'sawtooth',0.38,0,320); },
     kill(){ tone(420,0.1,'triangle',0.28,0,880); noise(0.1,0.25,0,2200); },
     laser(){ tone(980,0.55,'sawtooth',0.42,0,140); noise(0.4,0.5,0,1800); },
-    bossWarn(big){
-      tone(big?180:260,0.2,'sawtooth',0.42,0,120);
-      tone(big?180:260,0.24,'sawtooth',0.42,0.24,105);
-    },
+    bossWarn(big){ tone(big?180:260,0.2,'sawtooth',0.42,0,120); tone(big?180:260,0.24,'sawtooth',0.42,0.24,105); },
     slotTick(i){ tone(550+i*35,0.045,'square',0.25,0); },
     chest(r){
       if(r==='SSR'){ noise(0.25,0.5,0,2600); [523,659,784,1046,1318,1568,2093].forEach((f,i)=>tone(f,0.28,'triangle',0.5,i*0.06)); }
@@ -554,63 +602,110 @@ const SFX = (() => {
   };
 })();
 
-/* ================= NATIVE-FIRST INSTANT VOICE ENGINE ================= */
-let playToken=0, curAudio=null, activeRec=null, isRecActive=false, recWatchdog=null, cachedEnVoice=null;
+/* ================= BULLETPROOF BILINGUAL TTS (EN + ZH-TW) ================= */
+const ttsEl = document.getElementById('ttsAudio');
+let playToken=0, activeRec=null, isRecActive=false, recWatchdog=null, cachedEnVoice=null, cachedZhVoice=null;
+
 function loadBestVoices(){
   if(!window.speechSynthesis) return;
-  const vs=window.speechSynthesis.getVoices()||[];
+  const vs = window.speechSynthesis.getVoices() || [];
   cachedEnVoice = vs.find(v=>/en[-_]US/i.test(v.lang)&&/Google|Natural|Aria|Jenny|Samantha/i.test(v.name))
     || vs.find(v=>/en[-_]US/i.test(v.lang)) || vs.find(v=>/^en/i.test(v.lang)) || null;
+  cachedZhVoice = vs.find(v=>/zh[-_]TW/i.test(v.lang)) || vs.find(v=>/^zh/i.test(v.lang)) || null;
 }
 if(window.speechSynthesis){ loadBestVoices(); window.speechSynthesis.onvoiceschanged=loadBestVoices; }
+
+function setAudioIndicator(speaking){
+  const el=document.getElementById('audioHint'); if(!el) return;
+  el.classList.toggle('speaking', speaking);
+  el.textContent = speaking ? '🔊 發音中...' : '🔊 點此重聽';
+}
 function stopAudio(){
   playToken++;
-  if(curAudio){ try{curAudio.pause();curAudio.src='';}catch(e){} curAudio=null; }
-  try{ if(window.speechSynthesis) window.speechSynthesis.cancel(); }catch(e){}
+  try{ ttsEl.pause(); ttsEl.onended=ttsEl.onerror=ttsEl.onplaying=null; }catch(e){}
+  try{ if(window.speechSynthesis && (window.speechSynthesis.speaking||window.speechSynthesis.pending)) window.speechSynthesis.cancel(); }catch(e){}
+  setAudioIndicator(false);
 }
-function speakText(text, lang='en-US'){
+function playAudioUrl(url, tk, timeoutMs=2400){
+  return new Promise((res,rej)=>{
+    if(tk!==playToken) return rej('stale');
+    let settled=false;
+    const finish=(ok)=>{ if(settled) return; settled=true; clearTimeout(timer); ttsEl.onended=ttsEl.onerror=ttsEl.onplaying=null; if(ok) res(); else rej('fail'); };
+    const timer=setTimeout(()=>finish(false), timeoutMs);
+    ttsEl.onplaying=()=>{ clearTimeout(timer); setAudioIndicator(true); };
+    ttsEl.onended=()=>{ setAudioIndicator(false); finish(true); };
+    ttsEl.onerror=()=>{ setAudioIndicator(false); finish(false); };
+    ttsEl.volume=1.0; ttsEl.src=url;
+    const p=ttsEl.play(); if(p&&p.catch) p.catch(()=>finish(false));
+  });
+}
+function playNativeSpeech(text, lang, tk){
+  return new Promise((res,rej)=>{
+    if(tk!==playToken||!window.speechSynthesis) return rej('no-api');
+    const needCancel=window.speechSynthesis.speaking||window.speechSynthesis.pending;
+    if(needCancel) window.speechSynthesis.cancel();
+    const go=()=>{
+      if(tk!==playToken) return rej('stale');
+      try{
+        window.speechSynthesis.resume();
+        const u=new SpeechSynthesisUtterance(text);
+        u.lang=lang; u.volume=1.0; u.rate=lang.startsWith('en')?0.88:1.0;
+        if(lang.startsWith('en')&&cachedEnVoice) u.voice=cachedEnVoice;
+        if(lang.startsWith('zh')&&cachedZhVoice) u.voice=cachedZhVoice;
+        let started=false, done=false;
+        const wd=setTimeout(()=>{ if(!started&&!done){ done=true; rej('timeout'); } },1200);
+        u.onstart=()=>{ started=true; clearTimeout(wd); setAudioIndicator(true); };
+        u.onend=()=>{ done=true; clearTimeout(wd); setAudioIndicator(false); res(); };
+        u.onerror=()=>{ done=true; clearTimeout(wd); setAudioIndicator(false); rej('err'); };
+        window.speechSynthesis.speak(u);
+      }catch(e){ rej('throw'); }
+    };
+    if(needCancel) setTimeout(go,60); else go();
+  });
+}
+async function speakText(text, lang='en-US', onAllFail=null){
   if(!text) return;
   stopAudio();
-  const tk=playToken;
-  if(window.speechSynthesis){
-    try{
-      window.speechSynthesis.cancel(); window.speechSynthesis.resume();
-      const u=new SpeechSynthesisUtterance(text);
-      u.lang=lang; u.volume=1.0; u.rate=lang.startsWith('en')?0.88:1.0; u.pitch=1.04;
-      if(lang.startsWith('en')&&cachedEnVoice) u.voice=cachedEnVoice;
-      let started=false;
-      u.onstart=()=>{started=true;};
-      u.onerror=()=>{ if(!started&&tk===playToken) fallbackMp3(text,tk); };
-      window.speechSynthesis.speak(u);
-      setTimeout(()=>{ if(!started&&tk===playToken&&!window.speechSynthesis.speaking) fallbackMp3(text,tk); },700);
-      return;
-    }catch(e){}
+  const tk=playToken, tl=lang.startsWith('zh')?'zh-TW':'en', clean=text.trim();
+
+  if(store.settings.ttsMode==='native'){
+    try{ await playNativeSpeech(clean, lang, tk); return; }catch(e){ if(tk!==playToken) return; }
   }
-  fallbackMp3(text,tk);
-}
-async function fallbackMp3(text,tk){
-  if(tk!==playToken) return;
-  const clean=text.trim().toLowerCase();
-  if(/^[a-z]+$/.test(clean)){
+  try{
+    await playAudioUrl(`https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=${tl}&q=${encodeURIComponent(clean)}`, tk, 2200);
+    return;
+  }catch(e){ if(tk!==playToken) return; }
+  if(tl==='en'){
+    try{ await playAudioUrl(`https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(clean)}&type=2`, tk, 2200); return; }catch(e){ if(tk!==playToken) return; }
+  }
+  if(tl==='en' && /^[a-zA-Z]+$/.test(clean)){
     try{
-      const r=await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(clean)}`);
+      const r=await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(clean.toLowerCase())}`);
       if(tk!==playToken) return;
       const j=await r.json(), ph=(j[0]?.phonetics||[]).find(p=>p.audio);
-      if(ph&&ph.audio){ const a=new Audio(ph.audio); curAudio=a; a.volume=1.0; a.play().catch(()=>{}); }
-    }catch(e){}
+      if(ph&&ph.audio){ await playAudioUrl(ph.audio, tk, 2400); return; }
+    }catch(e){ if(tk!==playToken) return; }
   }
+  if(store.settings.ttsMode!=='native'){
+    try{ await playNativeSpeech(clean, lang, tk); return; }catch(e){ if(tk!==playToken) return; }
+  }
+  setAudioIndicator(false);
+  if(onAllFail && tk===playToken) onAllFail();
+}
+
+function getMicDefaultHTML(){
+  if(state.qType==='boss_big') return '🗣️ 按一下【跟讀】英文咒語！<span class="mic-sub">唸對播中文＋天降雷擊重創大BOSS！</span>';
+  if(state.qType==='speak_shadow') return '🗣️ 按一下【跟讀】英文單字<span class="mic-sub">跟著剛剛的聲音大聲唸（派2貓＋高分）</span>';
+  if(state.qType==='speak_en2zh') return '🎙️ 按一下說出【中文】意思<span class="mic-sub">看英文・聽英文 → 說出中文（派2貓！）</span>';
+  if(state.qType==='speak_zh2en') return '🎙️ 按一下說出【英文】單字<span class="mic-sub">看中文・聽中文 → 說出英文（派2貓！）</span>';
+  return '🎙️ 按一下開始唸讀';
 }
 function stopVoiceRec(){
   isRecActive=false;
   if(recWatchdog){ clearTimeout(recWatchdog); recWatchdog=null; }
   if(activeRec){ try{activeRec.onstart=activeRec.onresult=activeRec.onerror=activeRec.onend=null; activeRec.abort();}catch(e){} activeRec=null; }
   const b=document.getElementById('micGiant');
-  if(b){
-    b.classList.remove('listening');
-    b.innerHTML = state.qType==='boss_big'
-      ? '🎙️ 按一下唸出破盾咒語！<span class="mic-sub">唸對天降雷擊重創大BOSS＋巨型黃金貓！</span>'
-      : '🎙️ 按一下大聲唸英文<span class="mic-sub">唸對直接派 2 隻貓＋必掉寶箱碎片！</span>';
-  }
+  if(b){ b.classList.remove('listening'); b.innerHTML = getMicDefaultHTML(); }
 }
 
 function normEn(s){ return (s||'').toLowerCase().replace(/[^a-z0-9\s]/g,' ').replace(/\s+/g,' ').trim(); }
@@ -635,6 +730,28 @@ function evalEn(cands, targetEn){
   }
   return best;
 }
+function evalZh(cands, targetZh, promptEn){
+  const allPureEn = cands.length>0 && cands.every(c=>/^[a-zA-Z\s\-']+$/.test((c||'').trim()));
+  const hasEcho = cands.some(c=>normEn(c).includes(normEn(promptEn)));
+  const tgtClean = targetZh.replace(/[，。！？\s]/g,'');
+  const alts = ZH_TOLERANCE[tgtClean] || [];
+  if(allPureEn || hasEcho){
+    if(!cands.find(c=>alts.includes(c.trim().toLowerCase()))) return {echo:true, score:0, heard:cands[0]||''};
+  }
+  let best={echo:false, score:0, heard:cands[0]||''};
+  for(const raw of cands){
+    const h=(raw||'').trim().replace(/[，。！？\s]/g,''); if(!h) continue;
+    let sc=0;
+    if(h===tgtClean || h.includes(tgtClean)) sc=100;
+    else if(alts.some(a=>h.toLowerCase().includes(a.toLowerCase()))) sc=85;
+    else {
+      let hit=0; for(const ch of tgtClean) if(h.includes(ch)) hit++;
+      sc = hit>0 ? Math.max(72, Math.round((hit/tgtClean.length)*100)) : sim(h,tgtClean);
+    }
+    if(sc>best.score) best={echo:false, score:sc, heard:raw};
+  }
+  return best;
+}
 function evalSentence(cands, targetSent){
   const stop=new Set(['a','an','the','is','are','am','to','at','in','on','of']);
   const tgtWords=normEn(targetSent).split(' ').filter(Boolean);
@@ -655,69 +772,101 @@ function evalSentence(cands, targetSent){
 const state = {
   started: false,
   track: store.activeTrack || '5yo',
-  speed: store.settings.speed || 1.5,
+  speed: (store.activeTrack==='g5' ? store.settings.speedG5 : store.settings.speed5yo) || 1,
   tier: curProf().currentTier || 1,
   runScore: 0, displayScore: 0, runMaxCombo: 0,
   brokeScoreRec: false, brokeComboRec: false, brokeTierRec: false,
   combo: 0, feverSec: 0, recentOk: [], qCount: 0,
   wave: 1, stardust: 0, towerLv: 1,
-  towerHp: 1000, towerMaxHp: 1000, enemyHp: 1100, enemyMaxHp: 1100,
+  towerHp: 1000, towerMaxHp: 1000, enemyHp: 1050, enemyMaxHp: 1050,
   laserCharge: 0, laserBeamT: 0, catCursor: 0,
   allies: [], enemies: [], shots: [], particles: [], floats: [], flashes: [],
-  spawnTimer: 0.7, watchTimer: 0,
+  spawnTimer: 0.9, watchTimer: 0,
+  qTimer: 10, qTimerMax: 10, monsterRage: false,
   pendingChest: false, chestOpened: false, parentOpen: false, runEnded: false, lockUntil: 0,
+  // qType: listen | speak_shadow | speak_en2zh | speak_zh2en | read | write | grammar | boss_mini | boss_big
   qType: 'listen', curWord: null, curGrammar: null, curSentence: null,
-  bossRef: null, isGolden: false, tileState: null
+  speakFailOnce: false, isGolden: false, tileState: null
 };
 
-/* ================= START & SPEED ================= */
-function updateSplashBest(){
-  const p = curProf();
-  document.getElementById('splashBest').textContent = `🏆 最高紀錄：第 ${p.bestTier} 階｜${p.bestScore} 分｜${p.bestCombo} 連擊`;
+/* ================= SPLASH & TRACK ================= */
+function pickSplashTrack(t){
+  state.track=t; store.activeTrack=t;
+  state.speed = t==='g5' ? store.settings.speedG5 : store.settings.speed5yo;
+  state.tier = curProf().currentTier || 1;
+  saveStore(); updateSplashUI();
 }
-updateSplashBest();
+function updateSplashUI(){
+  const p=curProf();
+  const wGrad=Object.values(p.wordStage).filter(m=>m.grad).length;
+  const sGrad=Object.values(p.sentStage).filter(m=>m.grad).length;
+  document.getElementById('sp5yo').classList.toggle('active', state.track==='5yo');
+  document.getElementById('spG5').classList.toggle('active', state.track==='g5');
+  document.getElementById('splashBest').textContent=`🏆 第 ${p.bestTier} 階｜最高 ${p.bestScore} 分｜${p.bestCombo} 連｜已記 ${wGrad}字 ${sGrad}句`;
+}
+updateSplashUI();
 
 function unlockAndStart(){
   SFX.init(); SFX.startFanfare(); loadBestVoices();
   document.getElementById('startSplash').classList.add('hide');
-  state.started = true;
-  ensurePool();
+  state.started=true;
+  ensureWordPool(); ensureSentPool();
   initTierBattle(state.tier, true);
   nextQuestion();
 }
 
 function cycleSpeed(){
-  const list = [1, 1.5, 2, 3];
-  state.speed = list[(list.indexOf(state.speed) + 1) % list.length];
-  store.settings.speed = state.speed; saveStore();
-  SFX.tap();
-  updateTopUI();
-  setMsg(`⚡ 戰鬥速度已切換為 ${state.speed}x！`, 'warn');
+  const list = state.track==='5yo' ? [0.75, 1, 1.5, 2] : [1, 1.5, 2, 3];
+  state.speed = list[(list.indexOf(state.speed)+1) % list.length];
+  if(state.track==='g5') store.settings.speedG5=state.speed; else store.settings.speed5yo=state.speed;
+  saveStore(); SFX.tap(); updateTopUI();
+  setMsg(`⚡ 戰鬥速度已切換為 ${state.speed}x！`,'warn');
 }
 
-/* ================= ROLLING POOL & 4-STAGE ENGINE ================= */
+/* ================= DUAL ROLLING MEMORY POOLS (5-STAGE SPEAKING-HEAVY LADDER) ================= */
+// Word Stages: 1=Listen, 2=🗣️ 跟讀, 3=🎙️ 聽英說中, 4=🎙️ 聽中說英, 5=認字(5yo)/拼字(g5) -> Graduate!
 function getAllWords(){
   const custom=(curProf().customWords||[]).map(w=>({id:'c_'+w.en,letter:(w.en[0]||'A').toUpperCase(),en:w.en,zh:w.zh,emoji:'📝',track:state.track,theme:1}));
   return [...WORDS_100,...custom];
 }
-function getMeta(id){
+function getWordMeta(id){
   const p=curProf();
-  if(!p.wordStage[id]) p.wordStage[id]={stage:1,l:0,s:0,r:0,w:0,grad:false,reviewStep:0,nextReviewTs:0,cMiss:0};
-  return p.wordStage[id];
+  if(!p.wordStage[id]) p.wordStage[id]={stage:1,l:0,sh:0,ez:0,ze:0,rw:0,grad:false,reviewStep:0,nextReviewTs:0,cMiss:0};
+  const m=p.wordStage[id];
+  if(typeof m.sh!=='number'){ m.sh=m.s||0; m.ez=0; m.ze=0; m.rw=m.w||m.r||0; }
+  return m;
 }
-function ensurePool(){
+function getSentMeta(id){
+  const p=curProf();
+  if(!p.sentStage[id]) p.sentStage[id]={l:0,s:0,grad:false,reviewStep:0,nextReviewTs:0};
+  return p.sentStage[id];
+}
+function ensureWordPool(){
   const p=curProf(), lim=state.track==='5yo'?6:10;
   const all=getAllWords(), valid=new Set(all.map(w=>w.id));
-  p.activePool=p.activePool.filter(id=>valid.has(id)&&!getMeta(id).grad);
+  p.activePool=p.activePool.filter(id=>valid.has(id)&&!getWordMeta(id).grad);
   if(p.activePool.length<lim){
     const ordered=all.filter(w=>state.track==='5yo'?w.track==='5yo':true)
       .sort((a,b)=>(a.theme-b.theme)||(a.en.length-b.en.length)||a.en.localeCompare(b.en));
     for(const w of ordered){
       if(p.activePool.length>=lim) break;
-      if(!p.activePool.includes(w.id)&&!getMeta(w.id).grad) p.activePool.push(w.id);
+      if(!p.activePool.includes(w.id)&&!getWordMeta(w.id).grad) p.activePool.push(w.id);
     }
   }
   saveStore(); return p.activePool;
+}
+function ensureSentPool(){
+  const p=curProf(), lim=state.track==='5yo'?3:5;
+  const valid=new Set(SENTENCES_30.map(s=>s.id));
+  p.activeSentPool=p.activeSentPool.filter(id=>valid.has(id)&&!getSentMeta(id).grad);
+  if(p.activeSentPool.length<lim){
+    const ordered=SENTENCES_30.filter(s=>state.track==='5yo'?s.track==='5yo':true);
+    for(const s of ordered){
+      if(p.activeSentPool.length>=lim) break;
+      if(!p.activeSentPool.includes(s.id)&&!getSentMeta(s.id).grad) p.activeSentPool.push(s.id);
+    }
+  }
+  saveStore(); return p.activeSentPool;
 }
 function pickWord(excludeId){
   const p=curProf(), all=getAllWords(), byId=Object.fromEntries(all.map(w=>[w.id,w]));
@@ -726,7 +875,7 @@ function pickWord(excludeId){
   if(due.length && state.qCount%4===0){ state.isGolden=true; return due[0]; }
   state.isGolden=false;
 
-  const ids=ensurePool();
+  const ids=ensureWordPool();
   let pool=ids.map(id=>byId[id]).filter(Boolean);
   if(pool.length>1) pool=pool.filter(w=>w.id!==excludeId);
   if(store.settings.escortMode && state.recentOk.length>=4 && (state.recentOk.filter(Boolean).length/state.recentOk.length)<0.65 && pool.length>=3){
@@ -738,19 +887,34 @@ function pickWord(excludeId){
   for(let i=0;i<pool.length;i++){ r-=weights[i]; if(r<=0) return pool[i]; }
   return pool[0];
 }
-function pickSentence(){
-  const pool=SENTENCES_30.filter(s=>state.track==='5yo'?s.track==='5yo':true);
-  const filt=pool.length>1?pool.filter(s=>s.id!==state.curSentence?.id):pool;
-  return filt[Math.floor(Math.random()*filt.length)];
+function pickSentenceFromPool(){
+  const p=curProf(), byId=Object.fromEntries(SENTENCES_30.map(s=>[s.id,s]));
+  const now=Date.now();
+  const due=SENTENCES_30.filter(s=>{ const m=p.sentStage[s.id]; return m&&m.grad&&m.nextReviewTs>0&&m.nextReviewTs<=now; });
+  if(due.length) return due[0];
+  const ids=ensureSentPool();
+  let pool=ids.map(id=>byId[id]).filter(Boolean);
+  if(pool.length>1 && state.curSentence) pool=pool.filter(s=>s.id!==state.curSentence.id);
+  pool.sort((a,b)=>(p.progress[a.id]?.count||0)-(p.progress[b.id]?.count||0));
+  return pool[Math.floor(Math.random()*Math.min(2,pool.length))] || SENTENCES_30[0];
 }
+
 function advanceWord(w, skill){
-  const p=curProf(), m=getMeta(w.id); m.cMiss=0;
-  if(skill==='l') m.l++; if(skill==='s') m.s++; if(skill==='r') m.r++; if(skill==='w') m.w++;
-  if(m.stage===1&&m.l>=2) m.stage=2;
-  if(m.stage===2&&m.s>=1) m.stage=3;
-  if(m.stage===3&&m.r>=2){ if(state.track==='5yo') return graduateWord(w,m); m.stage=4; }
-  if(m.stage===4&&m.w>=2) return graduateWord(w,m);
-  if(state.isGolden&&m.grad){
+  // skill: 'l' | 'sh'(跟讀) | 'ez'(英說中) | 'ze'(中說英) | 'rw'(認字/拼寫)
+  const p=curProf(), m=getWordMeta(w.id); m.cMiss=0;
+  if(skill==='l') m.l++;
+  if(skill==='sh') m.sh++;
+  if(skill==='ez') m.ez++;
+  if(skill==='ze') m.ze++;
+  if(skill==='rw') m.rw++;
+
+  if(m.stage===1 && m.l>=1) m.stage=2;       // Fast into 🗣️ 跟讀!
+  else if(m.stage===2 && m.sh>=1) m.stage=3; // Then 🎙️ 聽英說中!
+  else if(m.stage===3 && m.ez>=1) m.stage=4; // Then 🎙️ 聽中說英!
+  else if(m.stage===4 && m.ze>=1) m.stage=5; // Final Read/Write lock-in!
+  else if(m.stage>=5 && m.rw>=1) return graduateWord(w, m);
+
+  if(state.isGolden && m.grad){
     const days=[1,3,7,14]; m.reviewStep=Math.min(3,(m.reviewStep||0)+1);
     m.nextReviewTs=Date.now()+days[m.reviewStep]*86400000;
   }
@@ -759,62 +923,102 @@ function advanceWord(w, skill){
 function graduateWord(w,m){
   if(m.grad) return null;
   m.grad=true; m.reviewStep=0; m.nextReviewTs=Date.now()+86400000;
-  curProf().keyShards+=1; ensurePool(); saveStore();
-  SFX.chest('SR'); spawnParticles(230,95,'#fde047',30);
-  showToast(`🎖️ 「${w.en}」制霸！解鎖新字！`, true);
+  addChestProgress(1); ensureWordPool(); saveStore();
+  SFX.chest('SR'); spawnParticles(230,120,'#fde047',32);
+  showToast(`🎖️ 單字「${w.en}」記熟制霸！解鎖新字！`, true);
   return true;
 }
+function advanceSentence(s, isSpeak){
+  const p=curProf(), m=getSentMeta(s.id);
+  if(isSpeak) m.s++; else m.l++;
+  const score = m.l + m.s*2;
+  if(!m.grad && score>=3){
+    m.grad=true; m.reviewStep=0; m.nextReviewTs=Date.now()+86400000;
+    addChestProgress(1); ensureSentPool(); saveStore();
+    SFX.chest('SR'); spawnParticles(230,120,'#c084fc',34);
+    showToast(`🎖️ 句子記熟制霸！解鎖下一句！`, true);
+  } else if(m.grad){
+    const days=[1,3,7,14]; m.reviewStep=Math.min(3,(m.reviewStep||0)+1);
+    m.nextReviewTs=Date.now()+days[m.reviewStep]*86400000;
+    saveStore();
+  } else saveStore();
+}
 
-/* ================= QUESTION ROUTER (WITH BOSS SENTENCE INTERRUPT!) ================= */
+/* ================= QUESTION ROUTER ================= */
 function getPendingBoss(){
-  // Prioritize Big Boss, then Mini-Boss that still has sentence challenge unbroken
   return state.enemies.find(e=>e.bossType==='big' && !e.sentCleared)
     || state.enemies.find(e=>e.bossType==='mini' && !e.sentCleared)
     || null;
+}
+function speakPromptAudio(){
+  if(state.qType==='boss_mini'||state.qType==='boss_big'){
+    speakText(state.curSentence.en, 'en-US');
+  } else if(state.qType==='speak_zh2en'){
+    // Show Chinese -> System speaks Chinese -> Player speaks English!
+    speakText(state.curWord.zh, 'zh-TW');
+  } else if(state.qType==='speak_en2zh' || state.qType==='speak_shadow'){
+    // Show English -> System speaks English -> Player speaks Chinese / Shadows English!
+    speakText(state.curWord.en, 'en-US');
+  } else if(state.qType==='listen'){
+    speakText(state.curWord.en, 'en-US', ()=>{
+      if(state.qType==='listen' && state.curWord){
+        document.getElementById('promptMain').textContent = `📖 ${state.curWord.en}`;
+        document.getElementById('promptSub').textContent = '⚠️ 目前無法播音，已顯示英文不卡關';
+      }
+    });
+  } else if(state.qType==='write'){
+    speakText(state.curWord.en, 'en-US');
+  } else if(state.qType==='grammar'){
+    speakText(state.curGrammar.q.replace('___', state.curGrammar.ans), 'en-US');
+  }
 }
 
 function nextQuestion(){
   stopVoiceRec();
   state.qCount++;
-  state.bossRef = null;
+  state.speakFailOnce = false;
+  state.monsterRage = false;
+  state.qTimerMax = state.track==='g5' ? Math.max(7, 11 - Math.floor(state.tier/3)) : 0;
+  state.qTimer = state.qTimerMax;
 
-  // 1. BOSS SENTENCE INTERRUPT!
+  // 1. BOSS SENTENCE INTERRUPT
   const boss = getPendingBoss();
   if(boss){
-    state.bossRef = boss;
-    state.curSentence = pickSentence();
+    state.curSentence = pickSentenceFromPool();
     state.isGolden = false;
-    state.qType = boss.bossType === 'big' ? 'boss_big' : 'boss_mini';
+    state.qType = boss.bossType==='big' ? 'boss_big' : 'boss_mini';
     renderQuestion();
-    if(state.started) setTimeout(()=>speakText(state.curSentence.en, 'en-US'), 140);
+    if(state.started) speakPromptAudio();
     return;
   }
 
-  // 2. G5 Grammar mix every 5th regular question
-  if(state.track==='g5' && state.qCount%5===0){
-    state.qType = 'grammar';
-    state.curGrammar = GRAMMAR_16[Math.floor(Math.random()*GRAMMAR_16.length)];
+  // 2. G5 Grammar every 6th regular question
+  if(state.track==='g5' && state.qCount%6===0){
+    state.qType='grammar';
+    state.curGrammar=GRAMMAR_16[Math.floor(Math.random()*GRAMMAR_16.length)];
     renderQuestion(); return;
   }
 
-  // 3. Rolling 4-Stage Word
+  // 3. 5-Stage Memory Word (Heavy Oral Practice!)
   state.curWord = pickWord(state.curWord?.id);
-  const m = getMeta(state.curWord.id);
-  if(m.stage===1) state.qType='listen';
-  else if(m.stage===2) state.qType='speak';
-  else if(m.stage===3) state.qType='read';
+  const m = getWordMeta(state.curWord.id);
+  if(state.isGolden){
+    // Golden memory review tests active recall speaking (zh->en or en->zh)!
+    state.qType = Math.random()<0.5 ? 'speak_zh2en' : 'speak_en2zh';
+  } else if(m.stage===1) state.qType='listen';
+  else if(m.stage===2) state.qType='speak_shadow';
+  else if(m.stage===3) state.qType='speak_en2zh';
+  else if(m.stage===4) state.qType='speak_zh2en';
   else state.qType = state.track==='g5' ? 'write' : 'read';
 
   if(state.qType==='write') buildTilePuzzle(state.curWord);
   renderQuestion();
-  if(state.started && (state.qType==='listen'||state.qType==='speak'||state.qType==='write')){
-    setTimeout(()=>speakText(state.curWord.en, 'en-US'), 120);
-  }
+  if(state.started && state.qType!=='read') speakPromptAudio();
 }
 
 function buildTilePuzzle(w){
-  const m=getMeta(w.id), chars=w.en.toLowerCase().split('');
-  const useHalf=(store.settings.escortMode&&(m.w===0||m.cMiss>0))||chars.length>=6;
+  const m=getWordMeta(w.id), chars=w.en.toLowerCase().split('');
+  const useHalf=(store.settings.escortMode&&(m.rw===0||m.cMiss>0))||chars.length>=6;
   const slots=chars.map((ch,idx)=>{
     const fixed=useHalf&&(idx===0||(chars.length>=5&&idx===chars.length-1)||(chars.length>=4&&idx%2===0));
     return {ch,fixed,filled:fixed?ch:'',tileIdx:-1};
@@ -827,33 +1031,35 @@ function buildTilePuzzle(w){
   state.tileState={word:w.en.toLowerCase(),slots,tiles:pool.map(ch=>({ch,used:false}))};
 }
 
-function replayCurrentAudio(){
-  SFX.tap();
-  if(state.qType==='boss_mini' || state.qType==='boss_big') speakText(state.curSentence.en,'en-US');
-  else if(state.qType==='grammar') speakText(state.curGrammar.q.replace('___',state.curGrammar.ans),'en-US');
-  else if(state.curWord) speakText(state.curWord.en,'en-US');
-}
+function replayCurrentAudio(){ SFX.tap(); speakPromptAudio(); }
 
 function renderQuestion(){
+  const p=curProf();
+  const wGrad=Object.values(p.wordStage).filter(m=>m.grad).length;
+  const sGrad=Object.values(p.sentStage).filter(m=>m.grad).length;
+  document.getElementById('memPill').textContent = `🧠 ${wGrad}字 ${sGrad}句`;
+
   const zone=document.getElementById('playZone');
-  const isBossQ = (state.qType==='boss_mini' || state.qType==='boss_big');
+  const isBossQ = (state.qType==='boss_mini'||state.qType==='boss_big');
+  const isSpeakQ = ['speak_shadow','speak_en2zh','speak_zh2en','boss_big'].includes(state.qType);
   zone.classList.toggle('golden', state.isGolden && !isBossQ);
   zone.classList.toggle('boss-q', isBossQ);
   document.getElementById('stageWrap').classList.toggle('boss-alert', isBossQ);
+  document.getElementById('pressureWrap').classList.toggle('show', state.track==='g5' && !isSpeakQ);
 
   const pill=document.getElementById('phasePill'), pMain=document.getElementById('promptMain');
   const pSub=document.getElementById('promptSub'), area=document.getElementById('answerArea');
-  pMain.className = 'prompt-main' + (isBossQ ? ' sent' : '');
+  pMain.className='prompt-main'+(isBossQ?' sent':'');
 
-  // MINI-BOSS SENTENCE (Comprehension 3-Choice to shatter shield!)
+  // MINI-BOSS SENTENCE
   if(state.qType==='boss_mini'){
-    const s = state.curSentence;
-    pill.className='phase-pill boss'; pill.textContent='😈 小BOSS 句子破盾！';
-    pMain.textContent = s.en;
-    pSub.textContent = '選出這句話的正確意思，立刻雷擊碎盾＋派2貓！';
-    const others = SENTENCES_30.filter(x=>x.id!==s.id && (state.track==='5yo'?x.track==='5yo':true));
+    const s=state.curSentence, sm=getSentMeta(s.id), prog=Math.min(3,sm.l+sm.s*2);
+    pill.className='phase-pill boss'; pill.textContent=`😈 小BOSS 句子破盾 (${prog}/3)`;
+    pMain.textContent=s.en;
+    pSub.textContent='選出正確中文（答對唸出中文＋雷擊碎盾！）';
+    const others=SENTENCES_30.filter(x=>x.id!==s.id&&(state.track==='5yo'?x.track==='5yo':true));
     const dist=[];
-    while(dist.length<2 && others.length) dist.push(others.splice(Math.floor(Math.random()*others.length),1)[0]);
+    while(dist.length<2&&others.length) dist.push(others.splice(Math.floor(Math.random()*others.length),1)[0]);
     const choices=[s,...dist].sort(()=>Math.random()-0.5);
     area.innerHTML=`<div class="choice-stack">${choices.map(ch=>
       `<button class="big-opt sent-opt" onclick="pickBossSentence('${ch.id}',this)">${ch.zh}</button>`
@@ -861,18 +1067,15 @@ function renderQuestion(){
     return;
   }
 
-  // BIG BOSS SENTENCE (Epic Speak Ult + 1-Tap Quiet Choice Fallback!)
+  // BIG BOSS SENTENCE (Explicitly marked as 跟讀!)
   if(state.qType==='boss_big'){
-    const s = state.curSentence;
-    pill.className='phase-pill boss'; pill.textContent='👑 大BOSS 終極句子詠唱！';
-    pMain.textContent = s.en;
-    pSub.textContent = `${s.zh}（唸出句子直接雷擊破盾＋召喚巨型黃金貓！）`;
+    const s=state.curSentence, sm=getSentMeta(s.id), prog=Math.min(3,sm.l+sm.s*2);
+    pill.className='phase-pill boss'; pill.textContent=`👑 大BOSS【跟讀】破盾 (${prog}/3)`;
+    pMain.textContent=s.en;
+    pSub.textContent=`${s.zh}（唸對播中文＋重創大BOSS！）`;
     area.innerHTML=`<div class="speak-stack">
-      <button class="mic-giant boss-mic" id="micGiant" onclick="startSpeakNow()">
-        🎙️ 按一下唸出破盾咒語！
-        <span class="mic-sub">唸對天降雷擊重創大BOSS＋巨型黃金貓！</span>
-      </button>
-      <button class="quiet-btn" onclick="switchQuietFallback()">🤫 不方便開口？改用選句破盾</button>
+      <button class="mic-giant boss-mic" id="micGiant" onclick="startSpeakNow()">${getMicDefaultHTML()}</button>
+      <div class="speak-foot"><button class="quiet-btn" onclick="switchQuietFallback()">🤫 暫時改用選的</button></div>
     </div>`;
     return;
   }
@@ -885,33 +1088,78 @@ function renderQuestion(){
     return;
   }
 
-  const w=state.curWord, m=getMeta(w.id);
-  const twoCol=store.settings.escortMode && m.cMiss>=2;
+  const w=state.curWord, m=getWordMeta(w.id);
 
+  // SPEAKING 1: 🗣️ 跟讀練習 (Explicitly labeled 跟讀!)
+  if(state.qType==='speak_shadow'){
+    pill.className='phase-pill teal'; pill.textContent='🗣️ 跟讀練習 (派2貓)';
+    pMain.textContent=`${w.emoji} ${w.en}（${w.zh}）`;
+    pSub.textContent='【跟讀】先聽英文發音，再大聲跟著唸英文！';
+    area.innerHTML=`<div class="speak-stack">
+      <button class="mic-giant shadow-mic" id="micGiant" onclick="startSpeakNow()">${getMicDefaultHTML()}</button>
+      <div class="speak-foot"><button class="quiet-btn" onclick="switchQuietFallback()">🤫 暫時改用點的</button></div>
+    </div>`;
+    return;
+  }
+
+  // SPEAKING 2: 🎙️ 聽英說中 (Show EN + Speak EN -> User speaks ZH)
+  if(state.qType==='speak_en2zh'){
+    pill.className='phase-pill gold'; pill.textContent = state.isGolden ? '🎁 複習・聽英說中' : '🎙️ 聽英說中 (派2貓)';
+    pMain.textContent = state.speakFailOnce ? `${w.emoji} ${w.en}` : w.en;
+    pSub.textContent = state.speakFailOnce ? `💡 圖像提示：${w.emoji}，請說出中文！` : '聽英文、看英文 → 按大鈕說出【中文意思】';
+    area.innerHTML=`<div class="speak-stack">
+      <button class="mic-giant" id="micGiant" onclick="startSpeakNow()">${getMicDefaultHTML()}</button>
+      <div class="speak-foot">
+        <button class="quiet-btn" onclick="showSpeakHint()">👀 給點提示</button>
+        <button class="quiet-btn" onclick="switchQuietFallback()">🤫 改用點的</button>
+      </div>
+    </div>`;
+    return;
+  }
+
+  // SPEAKING 3: 🎙️ 聽中說英 (Show ZH + Speak ZH -> User speaks EN)
+  if(state.qType==='speak_zh2en'){
+    pill.className='phase-pill gold'; pill.textContent = state.isGolden ? '🎁 複習・聽中說英' : '🎙️ 聽中說英 (派2貓)';
+    pMain.textContent = `${w.emoji} ${w.zh}`;
+    pSub.textContent = state.speakFailOnce
+      ? `💡 開頭提示：${w.en[0].toUpperCase()} _ _（點「聽英文提示」可偷聽）`
+      : '聽中文、看中文 → 按大鈕說出【英文單字】';
+    area.innerHTML=`<div class="speak-stack">
+      <button class="mic-giant" id="micGiant" onclick="startSpeakNow()">${getMicDefaultHTML()}</button>
+      <div class="speak-foot">
+        <button class="quiet-btn" onclick="showSpeakHint()">🔊 偷聽英文提示</button>
+        <button class="quiet-btn" onclick="switchQuietFallback()">🤫 改用點的</button>
+      </div>
+    </div>`;
+    return;
+  }
+
+  // CHOICE MODES: Listen or Read
+  const twoCol = (state.track==='5yo' && m.l===0 && m.cMiss>=1) || (store.settings.escortMode && m.cMiss>=2);
   if(state.qType==='listen'||state.qType==='read'){
     const isL=state.qType==='listen';
-    pill.className='phase-pill'+(state.isGolden?' gold':'');
-    pill.textContent=state.isGolden?'🎁 黃金寶箱題 x2':(isL?'1. 聽聲音選意思':'3. 看中文找英文');
-    pMain.textContent=isL?'🔊 專心聽發音':`${w.emoji} ${w.zh}`;
-    pSub.textContent=twoCol?'🛡️ 護航二選一！點對開火！':(isL?'點這格再聽一次發音':'點選對應的英文單字');
+    pill.className='phase-pill';
+    pill.textContent = isL ? '1. 聽音破冰' : '5. 認字制霸';
+    pMain.textContent = isL ? '🔊 專心聽發音' : `${w.emoji} ${w.zh}`;
+    pSub.textContent = twoCol ? '🛡️ 輕鬆二選一！點對開火！' : (isL ? '點這格再聽一次英文' : '選出對應的英文單字');
     const needWrong=twoCol?1:2, others=getAllWords().filter(x=>x.id!==w.id), dist=[];
     while(dist.length<needWrong&&others.length) dist.push(others.splice(Math.floor(Math.random()*others.length),1)[0]);
     const choices=[w,...dist].sort(()=>Math.random()-0.5);
     area.innerHTML=`<div class="choice-stack">${choices.map(ch=>
-      `<button class="big-opt" onclick="pickChoice('${ch.id}',this,'${isL?'l':'r'}')">${isL?`${ch.emoji} ${ch.zh}`:ch.en}</button>`
+      `<button class="big-opt" onclick="pickChoice('${ch.id}',this,'${isL?'l':'rw'}')">${isL?`${ch.emoji} ${ch.zh}`:ch.en}</button>`
     ).join('')}</div>`;
-  } else if(state.qType==='speak'){
-    pill.className='phase-pill gold'; pill.textContent='2. 開口唸出來（派2貓＋碎片！）';
-    pMain.textContent=`${w.emoji} ${w.en}`; pSub.textContent=`${w.zh}（先點上格聽，再按大鈕唸）`;
-    area.innerHTML=`<div class="speak-stack">
-      <button class="mic-giant" id="micGiant" onclick="startSpeakNow()">🎙️ 按一下大聲唸英文<span class="mic-sub">唸對直接派 2 隻貓＋必掉寶箱碎片！</span></button>
-      <button class="quiet-btn" onclick="switchQuietFallback()">🤫 不方便開口？改用點的</button>
-    </div>`;
   } else if(state.qType==='write'){
-    pill.className='phase-pill gold'; pill.textContent='4. 點方塊拼字（派3貓！）';
-    pMain.textContent=`${w.emoji} ${w.zh}`; pSub.textContent='點下面字母填滿空格（免開鍵盤）';
+    pill.className='phase-pill gold'; pill.textContent='5. 拼字制霸 (派3貓)';
+    pMain.textContent=`${w.emoji} ${w.zh}`; pSub.textContent='點字母方塊填滿空格（免開鍵盤）';
     renderTilesUI();
   }
+}
+
+function showSpeakHint(){
+  state.speakFailOnce = true;
+  renderQuestion();
+  if(state.qType==='speak_zh2en') speakText(state.curWord.en, 'en-US');
+  else if(state.qType==='speak_en2zh') setMsg(`💡 提示：${state.curWord.emoji}（第1個字是「${state.curWord.zh[0]}」）`,'warn');
 }
 
 function renderTilesUI(isErr=false){
@@ -932,7 +1180,7 @@ function tapTile(tIdx){
   SFX.tap(); renderTilesUI();
   if(ts.slots.every(s=>s.filled)){
     if(ts.slots.map(s=>s.filled).join('')===ts.word){
-      onCorrectAnswer({itemId:state.curWord.id,basePts:35,skill:'w',catCount:3,activeOutput:true,label:`⌨️ 拼對 ${state.curWord.en}！3 貓齊發！`});
+      onCorrectAnswer({itemId:state.curWord.id,basePts:35,skill:'rw',catCount:3,activeOutput:true,label:`⌨️ 拼對 ${state.curWord.en}！3 貓齊發！`});
     } else {
       SFX.miss(); renderTilesUI(true); setMsg('❌ 差一點點，聽一次再試！','bad');
       speakText(state.curWord.en,'en-US');
@@ -952,8 +1200,8 @@ function backspaceTile(){
 }
 function switchQuietFallback(){
   stopVoiceRec();
-  if(state.qType==='boss_big'){ state.qType='boss_mini'; renderQuestion(); setMsg('👌 已切換為選句破盾！','warn'); }
-  else { state.qType='read'; renderQuestion(); setMsg('👌 已換成點擊題！','warn'); }
+  if(state.qType==='boss_big'){ state.qType='boss_mini'; renderQuestion(); setMsg('👌 已切為選句破盾！','warn'); }
+  else { state.qType='read'; renderQuestion(); setMsg('👌 已暫時改用點的！','warn'); }
 }
 
 function pickBossSentence(chosenId, btn){
@@ -962,25 +1210,27 @@ function pickBossSentence(chosenId, btn){
   if(chosenId===s.id){
     btn.classList.add('ok');
     shatterBossShield(false);
-    onCorrectAnswer({itemId:s.id, basePts:45, skill:null, catCount:2, activeOutput:true, forceGiant:true, label:`⚡ 句子破盾成功！雷擊重創 BOSS！`});
+    advanceSentence(s, false);
+    // Speak Chinese translation aloud upon sentence mastery!
+    speakText(s.zh, 'zh-TW');
+    onCorrectAnswer({itemId:s.id, basePts:45, skill:null, catCount:2, activeOutput:true, forceGiant:true, watchSec:2.3, subTxt:`🔊 ${s.zh}`, label:`⚡ 破盾成功！「${s.zh}」`});
   } else {
-    btn.classList.add('bad'); state.lockUntil=Date.now()+1100;
+    btn.classList.add('bad'); state.lockUntil=Date.now()+1000;
     onWrongAnswer(s.id, `❌ 正解：「${s.zh}」，再聽一次！`);
     speakText(s.en,'en-US');
   }
 }
-
 function pickChoice(chosenId, btn, skill){
   if(Date.now()<state.lockUntil) return;
   const w=state.curWord;
   if(chosenId===w.id){
     btn.classList.add('ok');
-    onCorrectAnswer({itemId:w.id, basePts:skill==='l'?15:12, skill, catCount:1, activeOutput:false, label:`✅ ${w.emoji} ${w.en}（${w.zh}）`});
+    onCorrectAnswer({itemId:w.id, basePts:skill==='l'?15:14, skill, catCount:1, activeOutput:false, label:`✅ ${w.emoji} ${w.en}（${w.zh}）`});
   } else {
-    btn.classList.add('bad'); state.lockUntil=Date.now()+1100;
+    btn.classList.add('bad'); state.lockUntil=Date.now()+1050;
     onWrongAnswer(w.id, `❌ 正解「${w.en} / ${w.zh}」，先聽一次！`);
     speakText(w.en,'en-US');
-    if(getMeta(w.id).cMiss>=2 && store.settings.escortMode) setTimeout(()=>renderQuestion(),1120);
+    if(getWordMeta(w.id).cMiss>=2 && store.settings.escortMode) setTimeout(()=>renderQuestion(),1080);
   }
 }
 function pickGrammar(ans, btn){
@@ -997,68 +1247,121 @@ function pickGrammar(ans, btn){
 
 function shatterBossShield(isBigUlt){
   SFX.shieldBreak(); flashScreen('purple');
-  const targets = state.enemies.filter(e=>e.bossType);
-  targets.forEach(b=>{
-    b.sentCleared = true;
-    b.shield = 0;
-    const dmg = Math.round(b.maxHp * (isBigUlt ? 0.55 : 0.45));
-    b.hp -= dmg; b.hitT = 0.3; b.x = Math.min(395, b.x + 65);
-    spawnParticles(b.x, b.y, '#c084fc', 32);
-    state.floats.push({x:b.x, y:b.y-24, text:`⚡破盾 -${dmg}!!`, color:'#fde047', life:1.1, big:true});
+  state.enemies.filter(e=>e.bossType).forEach(b=>{
+    b.sentCleared=true; b.shield=0;
+    const dmg=Math.round(b.maxHp*(isBigUlt?0.55:0.45));
+    b.hp-=dmg; b.hitT=0.3; b.x=Math.min(395,b.x+65);
+    spawnParticles(b.x,b.y,'#c084fc',32);
+    state.floats.push({x:b.x,y:b.y-24,text:`⚡破盾 -${dmg}!!`,color:'#fde047',life:1.1,big:true});
   });
 }
 
-/* ================= VOICE REC ================= */
+/* ================= BILINGUAL VOICE RECOGNITION (ZH-TW & EN-US) ================= */
 function startSpeakNow(){
   if(isRecActive){ stopVoiceRec(); setMsg('⏹ 已停止收音','warn'); return; }
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
   if(!SR){ setMsg('⚠️ 此瀏覽器不支援收音，請點「改用點的」','warn'); return; }
   stopAudio(); stopVoiceRec();
+
+  const expectZh = (state.qType==='speak_en2zh');
+  const lang = expectZh ? 'zh-TW' : 'en-US';
   const b=document.getElementById('micGiant');
   b.classList.add('listening');
   b.innerHTML='🟡 開啟麥克風中...<span class="mic-sub">請稍候</span>';
-  const targetTxt = state.qType==='boss_big' ? state.curSentence.en : state.curWord.en;
+
   try{
     const rec=new SR(); activeRec=rec; isRecActive=true;
-    rec.lang='en-US'; rec.continuous=false; rec.interimResults=true; rec.maxAlternatives=5;
+    rec.lang=lang; rec.continuous=false; rec.interimResults=true; rec.maxAlternatives=5;
     let started=false, handled=false, lastInterim='';
     recWatchdog=setTimeout(()=>{ if(!started&&isRecActive){ stopVoiceRec(); setMsg('⚠️ 麥克風逾時，請確認權限或改用點的','warn'); } },4000);
-    rec.onstart=()=>{ started=true; clearTimeout(recWatchdog); b.innerHTML='🔴 麥克風開了！大聲唸出來<span class="mic-sub">點此取消</span>'; setMsg(`🔴 請唸「${targetTxt}」...`,'warn'); };
+    rec.onstart=()=>{
+      started=true; clearTimeout(recWatchdog);
+      b.innerHTML = expectZh
+        ? '🔴 麥克風開了！大聲說【中文】<span class="mic-sub">點此取消</span>'
+        : '🔴 麥克風開了！大聲說【英文】<span class="mic-sub">點此取消</span>';
+      setMsg(expectZh ? '🔴 收音中：請說出中文意思...' : '🔴 收音中：請說出英文...', 'warn');
+    };
     rec.onresult=ev=>{
       const r=ev.results[ev.results.length-1];
       if(!r.isFinal){ lastInterim=r[0]?.transcript||''; setMsg(`🎙️ 聽見：「${lastInterim}」...`,'warn'); return; }
       handled=true; const cands=[]; for(let i=0;i<r.length;i++) cands.push(r[i].transcript);
       stopVoiceRec(); checkSpoken(cands);
     };
-    rec.onerror=ev=>{ handled=true; const code=ev.error||''; stopVoiceRec(); if(code!=='aborted') setMsg(code==='not-allowed'?'⚠️ 請允許 Chrome 麥克風權限':'⚠️ 沒聽清楚，再試一次（不斷連擊！）','warn'); };
-    rec.onend=()=>{ if(!handled&&isRecActive){ if(lastInterim.trim()){ handled=true; const fb=[lastInterim.trim()]; stopVoiceRec(); checkSpoken(fb); } else { stopVoiceRec(); setMsg('⚠️ 沒偵測到聲音，再試一次（不斷連擊！）','warn'); } } };
+    rec.onerror=ev=>{
+      handled=true; const code=ev.error||''; stopVoiceRec();
+      if(code!=='aborted') setMsg(code==='not-allowed'?'⚠️ 請允許 Chrome 麥克風權限':'⚠️ 沒聽清楚，再試一次（不斷連擊！）','warn');
+    };
+    rec.onend=()=>{
+      if(!handled&&isRecActive){
+        if(lastInterim.trim()){ handled=true; const fb=[lastInterim.trim()]; stopVoiceRec(); checkSpoken(fb); }
+        else { stopVoiceRec(); setMsg('⚠️ 沒偵測到聲音，再試一次（不斷連擊！）','warn'); }
+      }
+    };
     rec.start();
   }catch(e){ stopVoiceRec(); setMsg('⚠️ 麥克風無法啟動，請改用點的','warn'); }
 }
+
 function checkSpoken(cands){
+  const thresh = state.track==='5yo' ? Math.min(50, store.settings.voiceThreshold) : store.settings.voiceThreshold;
+
+  // 1. BIG BOSS SENTENCE SHADOWING -> SPEAK CHINESE ON SUCCESS!
   if(state.qType==='boss_big'){
     const s=state.curSentence, res=evalSentence(cands, s.en);
-    if(res.score>=store.settings.voiceThreshold){
+    if(res.score>=thresh){
       shatterBossShield(true);
-      onCorrectAnswer({itemId:s.id, basePts:70, skill:null, catCount:3, activeOutput:true, forceGiant:true, label:`👑 終極咒語破盾（${res.score}%）！大BOSS重傷！`});
+      advanceSentence(s, true);
+      speakText(s.zh, 'zh-TW'); // Immediately voice Chinese meaning!
+      onCorrectAnswer({itemId:s.id, basePts:70, skill:null, catCount:3, activeOutput:true, forceGiant:true, watchSec:2.5, subTxt:`🔊 ${s.zh}`, label:`👑 跟讀破盾(${res.score}%)！「${s.zh}」`});
+    } else setMsg(`⚠️ 聽到「${res.heard}」(${res.score}%)，點上方聽一次再唸（不斷連擊！）`,'warn');
+    return;
+  }
+
+  const w = state.curWord;
+  // 2. EN -> ZH SPEAKING
+  if(state.qType==='speak_en2zh'){
+    const res = evalZh(cands, w.zh, w.en);
+    if(res.echo){
+      setMsg(`⚠️ 收到英文回音「${res.heard}」，請說中文意思（不斷連擊！）`,'warn');
+      return;
+    }
+    if(res.score>=thresh){
+      onCorrectAnswer({itemId:w.id, basePts:30, skill:'ez', catCount:2, activeOutput:true, label:`🎙️ 說對中文「${w.zh}」(${res.score}%)！雙貓齊發！`});
     } else {
-      setMsg(`⚠️ 聽到「${res.heard}」(${res.score}%)，點上方聽一次再唸（不斷連擊！）`,'warn');
+      state.speakFailOnce=true; renderQuestion();
+      setMsg(`⚠️ 聽到「${res.heard}」(${res.score}%)，再說一次中文（已開圖像提示）`,'warn');
     }
     return;
   }
-  const w=state.curWord, res=evalEn(cands,w.en);
-  if(res.score>=store.settings.voiceThreshold){
-    onCorrectAnswer({itemId:w.id, basePts:28, skill:'s', catCount:2, activeOutput:true, label:`🎙️ 唸超棒「${w.en}」(${res.score}%)！雙貓齊發！`});
+
+  // 3. SHADOWING (跟讀) OR ZH -> EN SPEAKING
+  const res = evalEn(cands, w.en);
+  if(res.score>=thresh){
+    const sk = state.qType==='speak_shadow' ? 'sh' : 'ze';
+    const lbl = state.qType==='speak_shadow'
+      ? `🗣️ 跟讀超棒「${w.en}」(${res.score}%)！雙貓齊發！`
+      : `🎙️ 聽中說英「${w.en}」(${res.score}%)！記憶大加分！`;
+    onCorrectAnswer({itemId:w.id, basePts:sk==='ze'?34:28, skill:sk, catCount:2, activeOutput:true, label:lbl});
   } else {
-    setMsg(`⚠️ 聽到「${res.heard}」(${res.score}%)，點上方聽一次再唸（不斷連擊！）`,'warn');
+    state.speakFailOnce=true; renderQuestion();
+    setMsg(`⚠️ 聽到「${res.heard}」(${res.score}%)，再唸一次英文（不斷連擊！）`,'warn');
   }
 }
 
-/* ================= DOPAMINE OVERDRIVE & RECORD TRACKING ================= */
-function flashScreen(color){
-  const f=document.getElementById('screenFlash'); f.className='screen-flash '+color;
-  setTimeout(()=>{ f.className='screen-flash'; },240);
+/* ================= CONFIGURABLE CHEST PROGRESS ================= */
+function addChestProgress(amount){
+  const target = store.settings.chestTarget;
+  if(!target || target <= 0) return; // Disabled by user
+  const p = curProf();
+  p.keyShards += amount;
+  if(p.keyShards >= target){
+    p.keyShards -= target;
+    p.keys++;
+    state.pendingChest = true;
+  }
 }
+
+/* ================= DOPAMINE OVERDRIVE ================= */
+function flashScreen(color){ const f=document.getElementById('screenFlash'); f.className='screen-flash '+color; setTimeout(()=>{ f.className='screen-flash'; },240); }
 function spawnParticles(x,y,color,count=14){
   for(let i=0;i<count;i++){
     const ang=Math.random()*Math.PI*2, spd=55+Math.random()*175;
@@ -1066,52 +1369,51 @@ function spawnParticles(x,y,color,count=14){
   }
 }
 
-function onCorrectAnswer({itemId, basePts, skill, catCount, activeOutput, forceGiant=false, label}){
+function onCorrectAnswer({itemId, basePts, skill, catCount, activeOutput, forceGiant=false, watchSec=null, subTxt=null, label}){
   const p=curProf(), prevCount=p.progress[itemId]?.count||0, wasMiss=(p.mistakes[itemId]||0)>0;
   state.combo++;
-  if(state.combo > state.runMaxCombo) state.runMaxCombo = state.combo;
+  if(state.combo>state.runMaxCombo) state.runMaxCombo=state.combo;
 
   const feverNeed=state.track==='5yo'?3:5;
   let enteredFever=false;
   if(state.combo>=feverNeed && state.feverSec<=0){ state.feverSec=16; enteredFever=true; }
   else if(state.feverSec>0){ state.feverSec=Math.min(18,state.feverSec+2.5); }
 
+  const fastBonus = (state.track==='g5' && state.qTimerMax>0 && state.qTimer>=state.qTimerMax*0.5 && !activeOutput) ? 1.3 : 1;
+
   let critRate=(prevCount<=2||wasMiss||state.isGolden)?0.45:0.16;
-  if(activeOutput) critRate=Math.min(0.7,critRate+0.15);
+  if(activeOutput||fastBonus>1) critRate=Math.min(0.75,critRate+0.15);
   const forceCrit=state.track==='5yo' && p.pity.noCrit>=2;
   let critMult=1;
-  if(forceGiant || forceCrit || Math.random()<critRate){
-    critMult=(forceGiant || Math.random()<0.3 || state.isGolden)?3:2;
-    p.pity.noCrit=0;
-  } else p.pity.noCrit++;
+  if(forceGiant||forceCrit||Math.random()<critRate){ critMult=(forceGiant||Math.random()<0.3||state.isGolden)?3:2; p.pity.noCrit=0; }
+  else p.pity.noCrit++;
 
-  const tierMult = 1 + (state.tier - 1) * 0.25;
+  const tierMult = 1+(state.tier-1)*0.25;
   const comboMult = getComboMult(state.combo);
-  const pts = Math.round(basePts * tierMult * comboMult * critMult * (state.feverSec>0?2:1) * (state.isGolden?2:1));
+  const pts = Math.round(basePts * tierMult * comboMult * critMult * fastBonus * (state.feverSec>0?2:1) * (state.isGolden?2:1));
 
   state.runScore += pts;
   if(!p.progress[itemId]) p.progress[itemId]={count:0,points:0};
   p.progress[itemId].count++; p.progress[itemId].points+=pts;
   p.totalPoints += pts; p.totalStudyCount++;
 
-  // Live Record Breaking!
   if(state.runScore > p.bestScore){
-    const firstBreak = !state.brokeScoreRec && p.bestScore > 0;
-    p.bestScore = state.runScore; state.brokeScoreRec = true;
+    const firstBreak=!state.brokeScoreRec && p.bestScore>0;
+    p.bestScore=state.runScore; state.brokeScoreRec=true;
     if(firstBreak) showToast(`🏆 打破歷史最高分！${p.bestScore}！`, true);
   }
   if(state.combo > p.bestCombo){
-    const firstCombo = !state.brokeComboRec && p.bestCombo >= 3;
-    p.bestCombo = state.combo; state.brokeComboRec = true;
+    const firstCombo=!state.brokeComboRec && p.bestCombo>=3;
+    p.bestCombo=state.combo; state.brokeComboRec=true;
     if(firstCombo) showToast(`🔥 破最高連擊紀錄！${p.bestCombo} 連！`, true);
   }
 
   if(wasMiss){ p.mistakes[itemId]--; if(p.mistakes[itemId]<=0) delete p.mistakes[itemId]; }
-  if(activeOutput||wasMiss||state.isGolden||critMult>=2||Math.random()<0.4) p.keyShards++;
-  if(p.keyShards>=3){ p.keyShards-=3; p.keys++; state.pendingChest=true; }
+  // Clean transparent chest progress: +1 per answer (active speaking/crit bonus if target>=5)
+  addChestProgress(1);
 
   state.recentOk.push(true); if(state.recentOk.length>6) state.recentOk.shift();
-  state.laserCharge=Math.min(100,state.laserCharge+(activeOutput?28:22));
+  state.laserCharge=Math.min(100,state.laserCharge+(activeOutput?28:20));
   state.stardust += 55*catCount;
   autoUpgradeTowerIfReady();
 
@@ -1119,20 +1421,18 @@ function onCorrectAnswer({itemId, basePts, skill, catCount, activeOutput, forceG
   saveStore();
 
   if(enteredFever){
-    SFX.fever(); flashScreen('gold'); spawnParticles(230,100,'#fde047',36);
-    showToast(`🔥 FEVER 狂熱！連擊倍率 x${comboMult*2}！`, true);
+    SFX.fever(); flashScreen('gold'); spawnParticles(230,125,'#fde047',36);
+    showToast(`🔥 FEVER 狂熱！倍率 x${comboMult*2}！`, true);
   } else if(critMult>=2){
-    SFX.crit(critMult); flashScreen('gold'); spawnParticles(90,110,'#fde047',28);
+    SFX.crit(critMult); flashScreen('gold'); spawnParticles(90,145,'#fde047',28);
     showToast(critMult>=3?`💥 超大暴擊 x3！+${pts}`:`⚡ 靈光暴擊 x2！+${pts}`, true);
-  } else {
-    SFX.combo(state.combo);
-  }
+  } else SFX.combo(state.combo);
 
   const names=[];
   const totalSpawn = catCount + (critMult>=3?1:0);
   for(let k=0;k<totalSpawn;k++){
     const cIdx=(state.catCursor++)%CATS.length;
-    const isGiant=(forceGiant || critMult>=2) && k===0;
+    const isGiant=(forceGiant||critMult>=2)&&k===0;
     names.push(`${isGiant?'👑巨型':''}${CATS[cIdx].emoji}${CATS[cIdx].name}`);
     setTimeout(()=>spawnAlly(cIdx,isGiant), k*100);
   }
@@ -1140,25 +1440,22 @@ function onCorrectAnswer({itemId, basePts, skill, catCount, activeOutput, forceG
   updateTopUI();
   setMsg(`${label} +${pts}分`,'ok');
 
-  state.watchTimer = 1.45;
+  state.watchTimer = watchSec || (state.track==='5yo' ? 1.65 : 1.3);
   document.getElementById('watchBig').textContent = critMult>=2 ? `💥 暴擊 x${critMult}！${names[0]} 降臨！` : `${names.join(' ')} 開火！`;
-  document.getElementById('watchSub').textContent = state.feverSec>0 ? `🔥 FEVER 狂轟中（目前 ${state.combo} 連擊）` : `快看上方激戰！（目前第 ${state.tier} 階）`;
+  document.getElementById('watchSub').textContent = subTxt || (state.feverSec>0 ? `🔥 FEVER 狂轟中（目前 ${state.combo} 連擊）` : `快看上方半屏激戰！（第 ${state.tier} 階）`);
   document.getElementById('watchCurtain').classList.add('show');
 }
 
 function onWrongAnswer(itemId, tipMsg){
   SFX.miss(); flashScreen('red');
   const p=curProf(); p.mistakes[itemId]=2;
-  if(itemId.startsWith('w_')||itemId.startsWith('c_')) getMeta(itemId).cMiss++;
+  if(itemId.startsWith('w_')||itemId.startsWith('c_')) getWordMeta(itemId).cMiss++;
   state.recentOk.push(false); if(state.recentOk.length>6) state.recentOk.shift();
   state.combo = state.track==='5yo' ? Math.max(0, state.combo-1) : 0;
   saveStore(); updateTopUI(); setMsg(tipMsg,'bad');
 }
 
-function skipWatchIfActive(){
-  if(state.watchTimer<=0) return;
-  state.watchTimer=0; finishWatchWindow();
-}
+function skipWatchIfActive(){ if(state.watchTimer<=0) return; state.watchTimer=0; finishWatchWindow(); }
 function finishWatchWindow(){
   document.getElementById('watchCurtain').classList.remove('show');
   if(state.runEnded) return;
@@ -1169,9 +1466,9 @@ function finishWatchWindow(){
 /* ================= SLOT-MACHINE 1-TAP TREASURE CHEST ================= */
 function showChestOverlay(){
   state.chestOpened=false;
-  document.getElementById('chestTitle').textContent='🎁 集滿 3 碎片！星辰寶箱降臨';
+  document.getElementById('chestTitle').textContent='🎁 星辰寶箱降臨！';
   const box=document.getElementById('chestBox'); box.className='chest-box'; box.textContent='🎁';
-  document.getElementById('chestDesc').textContent='點一下拉霸開箱，直接幫貓咪升星變強！';
+  document.getElementById('chestDesc').textContent='點一下拉霸開箱，直接幫貓咪升星暴衝戰力！';
   const cta=document.getElementById('chestCta'); cta.disabled=false; cta.textContent='🎰 點擊拉霸開箱！';
   document.getElementById('chestOverlay').classList.add('show');
 }
@@ -1203,7 +1500,7 @@ function openChestNow(){
     if(step>=9){
       clearInterval(spin);
       box.className='chest-box '+rarity; box.textContent=cat.emoji;
-      SFX.chest(rarity); spawnParticles(230,100,rarity==='SSR'?'#fde047':'#c084fc',40);
+      SFX.chest(rarity); spawnParticles(230,130,rarity==='SSR'?'#fde047':'#c084fc',40);
       document.getElementById('chestTitle').textContent=`✨【${rarity}】${cat.name} ${'★'.repeat(lv)} ✨`;
       document.getElementById('chestDesc').textContent=leveledUp
         ? `🎉 碎片爆滿！自動升星到 ★${lv}（戰力大暴漲！）`
@@ -1216,148 +1513,122 @@ function openChestNow(){
 
 /* ================= ROLLING TIER BATTLE & RUN END ================= */
 function initTierBattle(tier, resetRunScore=false){
-  state.tier = Math.max(1, tier);
-  curProf().currentTier = state.tier;
-  if(state.tier > curProf().bestTier){
-    curProf().bestTier = state.tier;
-    state.brokeTierRec = true;
-  }
+  state.tier=Math.max(1,tier); curProf().currentTier=state.tier;
+  if(state.tier>curProf().bestTier){ curProf().bestTier=state.tier; state.brokeTierRec=true; }
   saveStore();
-
   if(resetRunScore){
-    state.runScore = 0; state.displayScore = 0; state.runMaxCombo = 0;
-    state.combo = 0; state.feverSec = 0; state.towerLv = 1; state.stardust = 0;
-    state.towerMaxHp = 1000; state.towerHp = 1000;
-    state.brokeScoreRec = state.brokeComboRec = state.brokeTierRec = false;
+    state.runScore=0; state.displayScore=0; state.runMaxCombo=0;
+    state.combo=0; state.feverSec=0; state.towerLv=1; state.stardust=0;
+    state.towerMaxHp = state.track==='5yo' ? 1200 : 1000;
+    state.towerHp = state.towerMaxHp;
+    state.brokeScoreRec=state.brokeComboRec=state.brokeTierRec=false;
   } else {
-    state.towerHp = Math.min(state.towerMaxHp, state.towerHp + Math.round(state.towerMaxHp * 0.45));
+    state.towerHp = Math.min(state.towerMaxHp, state.towerHp + Math.round(state.towerMaxHp*0.45));
   }
-
-  state.wave = 1;
-  state.enemyMaxHp = Math.round(1050 * (1 + (state.tier - 1) * 0.38));
+  state.wave=1;
+  const baseTower = state.track==='5yo' ? 850 : 1150;
+  state.enemyMaxHp = Math.round(baseTower * (1 + (state.tier-1)*0.38));
   state.enemyHp = state.enemyMaxHp;
-  state.allies = []; state.enemies = []; state.shots = [];
-  state.spawnTimer = 0.6;
+  state.allies=[]; state.enemies=[]; state.shots=[];
+  state.spawnTimer = state.track==='5yo' ? 1.1 : 0.6;
   spawnEnemy();
   updateTopUI();
 }
-
 function advanceTier(){
-  const clearBonus = state.tier * 120;
-  state.runScore += clearBonus;
-  const p = curProf();
-  p.totalPoints += clearBonus;
-  if(state.runScore > p.bestScore){ p.bestScore = state.runScore; state.brokeScoreRec = true; }
-  SFX.chest('SSR'); flashScreen('gold'); spawnParticles(410,95,'#fde047',50);
-  const nextT = state.tier + 1;
+  const clearBonus=state.tier*120; state.runScore+=clearBonus;
+  const p=curProf(); p.totalPoints+=clearBonus;
+  if(state.runScore>p.bestScore){ p.bestScore=state.runScore; state.brokeScoreRec=true; }
+  SFX.chest('SSR'); flashScreen('gold'); spawnParticles(410,130,'#fde047',50);
+  const nextT=state.tier+1;
   showToast(`🎉 第 ${state.tier} 階制霸！+${clearBonus}分 → 進軍第 ${nextT} 階！`, true);
   initTierBattle(nextT, false);
 }
-
 function showRunEndModal(){
   stopAudio(); stopVoiceRec();
-  state.runEnded = true;
-  state.watchTimer = 0;
+  state.runEnded=true; state.watchTimer=0;
   document.getElementById('watchCurtain').classList.remove('show');
-  const p = curProf();
+  const p=curProf();
   document.getElementById('runEndTitle').textContent = state.brokeScoreRec ? '🏆 破紀錄！傳奇戰役結算！' : `💥 止步第 ${state.tier} 階（${getTierTitle(state.tier)}）`;
-  document.getElementById('runEndStats').innerHTML = `
+  document.getElementById('runEndStats').innerHTML=`
     <div class="run-cell"><div class="run-val">${state.runScore}</div><div class="run-sub">本局分數<br>(高 ${p.bestScore})</div>${state.brokeScoreRec?'<span class="new-tag">NEW!</span>':''}</div>
     <div class="run-cell"><div class="run-val">${state.runMaxCombo}連</div><div class="run-sub">最高連擊<br>(高 ${p.bestCombo})</div>${state.brokeComboRec?'<span class="new-tag">NEW!</span>':''}</div>
-    <div class="run-cell"><div class="run-val">第${state.tier}階</div><div class="run-sub">到達階級<br>(高 第${p.bestTier}階)</div>${state.brokeTierRec?'<span class="new-tag">NEW!</span>':''}</div>
-  `;
-  document.getElementById('btnRetrySame').textContent = `🔥 再挑戰 第 ${state.tier} 階！`;
-  const dropBtn = document.getElementById('btnDropTier');
-  if(state.tier > 1){
-    dropBtn.style.display = 'block';
-    dropBtn.textContent = `🛡️ 滾動退回 第 ${state.tier - 1} 階熱身`;
-  } else dropBtn.style.display = 'none';
+    <div class="run-cell"><div class="run-val">第${state.tier}階</div><div class="run-sub">到達階級<br>(高 第${p.bestTier}階)</div>${state.brokeTierRec?'<span class="new-tag">NEW!</span>':''}</div>`;
+  document.getElementById('btnRetrySame').textContent=`🔥 再挑戰 第 ${state.tier} 階！`;
+  const dropBtn=document.getElementById('btnDropTier');
+  if(state.tier>1){ dropBtn.style.display='block'; dropBtn.textContent=`🛡️ 滾動退回 第 ${state.tier-1} 階熱身`; }
+  else dropBtn.style.display='none';
   document.getElementById('runEndOverlay').classList.add('show');
 }
-
 function restartRun(dropOne){
   document.getElementById('runEndOverlay').classList.remove('show');
-  state.runEnded = false;
-  SFX.startFanfare();
-  initTierBattle(dropOne ? Math.max(1, state.tier - 1) : state.tier, true);
+  state.runEnded=false; SFX.startFanfare();
+  initTierBattle(dropOne?Math.max(1,state.tier-1):state.tier, true);
   nextQuestion();
 }
 
-/* ================= STRONGER MONSTERS & BOSSES ================= */
+/* ================= MONSTERS & HALF-SCREEN CANVAS UNITS ================= */
 function spawnAlly(catIdx, isGiant=false){
   const c=CATS[catIdx], p=curProf(), star=p.catStars[c.id]||1;
   const mult=(1+(state.towerLv-1)*0.14)*(1+(star-1)*0.18)*(state.feverSec>0?1.35:1)*(isGiant?1.85:1);
-  const y=116+(Math.random()*38-19);
+  const y = 152 + (Math.random()*58 - 29);
   state.allies.push({
-    x:58, y, hp:c.hp*mult, maxHp:c.hp*mult, atk:c.atk*mult,
-    spd:c.spd*(isGiant?1.15:1), range:c.range, atkCd:0,
-    emoji:c.emoji, color:isGiant?'#facc15':c.color, shot:isGiant?'#fde047':c.shot,
-    star, fever:state.feverSec>0, giant:isGiant, r:isGiant?20:14, hitT:0
+    x:58,y,hp:c.hp*mult,maxHp:c.hp*mult,atk:c.atk*mult,spd:c.spd*(isGiant?1.15:1),range:c.range,atkCd:0,
+    emoji:c.emoji,color:isGiant?'#facc15':c.color,shot:isGiant?'#fde047':c.shot,
+    star,fever:state.feverSec>0,giant:isGiant,r:isGiant?22:15,hitT:0
   });
-  state.flashes.push({x:64,y,r:14,life:0.4,color:isGiant?'#fde047':c.color});
+  state.flashes.push({x:64,y,r:16,life:0.4,color:isGiant?'#fde047':c.color});
   spawnParticles(64,y,isGiant?'#fde047':c.color,isGiant?24:10);
   state.enemies.forEach(e=>{ if(e.x<150) e.x+=isGiant?42:20; });
-  state.floats.push({x:74,y:y-24,text:isGiant?`👑巨型${c.emoji}!`:`${c.emoji}出擊!`,color:'#fde047',life:0.9,big:isGiant});
+  state.floats.push({x:74,y:y-26,text:isGiant?`👑巨型${c.emoji}!`:`${c.emoji}出擊!`,color:'#fde047',life:0.9,big:isGiant});
 }
-
 function spawnEnemy(){
-  const isBig = (state.wave % 6 === 0);
-  const isMini = (!isBig && state.wave % 3 === 0);
+  const isBig=(state.wave%6===0), isMini=(!isBig && state.wave%3===0);
   const bossType = isBig ? 'big' : (isMini ? 'mini' : null);
-
-  // Rolling infinite scaling per tier!
-  const tierScale = 1 + (state.tier - 1) * 0.34 + Math.pow(Math.max(0, state.tier - 1), 1.18) * 0.09;
-  const waveScale = 1 + (state.wave - 1) * 0.08;
-  const sc = tierScale * waveScale;
-  const y = 116 + (Math.random()*36 - 18);
-
-  const baseHp = isBig ? 540 : (isMini ? 300 : 145);
-  const baseAtk = isBig ? 34 : (isMini ? 22 : 16);
-  const baseSpd = isBig ? 28 : (isMini ? 36 : 46 + Math.random()*12);
+  const modeMult = state.track==='5yo' ? 0.72 : 1.15;
+  const sc = (1+(state.tier-1)*0.32+Math.pow(Math.max(0,state.tier-1),1.15)*0.08)*modeMult*(1+(state.wave-1)*0.07);
+  const y = 152 + (Math.random()*56 - 28);
+  const baseHp=isBig?540:(isMini?300:140), baseAtk=isBig?32:(isMini?20:15);
+  const baseSpd=(isBig?26:(isMini?34:44+Math.random()*10))*(state.track==='5yo'?0.78:1.12);
 
   state.enemies.push({
-    x: 404, y,
-    hp: baseHp * sc, maxHp: baseHp * sc,
-    shield: isBig ? 280 * sc : (isMini ? 140 * sc : 0),
-    atk: baseAtk * sc,
-    spd: baseSpd * (1 + Math.min(0.9, (state.tier - 1) * 0.07)),
-    range: isBig ? 36 : (isMini ? 30 : 24),
-    atkCd: 0, bossType, sentCleared: false,
-    r: isBig ? 24 : (isMini ? 18 : 14), hitT: 0
+    x:404,y,hp:baseHp*sc,maxHp:baseHp*sc,shield:isBig?260*sc:(isMini?130*sc:0),
+    atk:baseAtk*sc,spd:baseSpd*(1+Math.min(0.9,(state.tier-1)*0.07)),
+    range:isBig?38:(isMini?32:26),atkCd:0,bossType,sentCleared:false,
+    r:isBig?26:(isMini?20:15),hitT:0
   });
-
   if(bossType){
     SFX.bossWarn(isBig); flashScreen('red');
-    showToast(isBig ? '👑 大BOSS降臨！準備唸句子破盾！' : '😈 小BOSS來襲！下一題句子破盾！', true);
+    showToast(isBig?'👑 大BOSS降臨！跟讀句子破盾！':'😈 小BOSS來襲！句子破盾！', true);
   }
 }
-
 function autoUpgradeTowerIfReady(){
-  const cost = state.towerLv * 180;
-  if(state.stardust >= cost){
-    state.stardust -= cost; state.towerLv++; state.towerMaxHp += 220;
-    state.towerHp = Math.min(state.towerMaxHp, state.towerHp + 350);
-    spawnParticles(34,95,'#38bdf8',20);
-    state.floats.push({x:58,y:48,text:`🏰 塔升 Lv.${state.towerLv}!`,color:'#38bdf8',life:1.1,big:true});
+  const cost=state.towerLv*180;
+  if(state.stardust>=cost){
+    state.stardust-=cost; state.towerLv++; state.towerMaxHp+=220;
+    state.towerHp=Math.min(state.towerMaxHp,state.towerHp+350);
+    spawnParticles(34,130,'#38bdf8',20);
+    state.floats.push({x:58,y:62,text:`🏰 塔升 Lv.${state.towerLv}!`,color:'#38bdf8',life:1.1,big:true});
   }
 }
-
 function fireLaserNow(){
-  if(state.laserCharge<100) return;
-  state.laserCharge=0; state.laserBeamT=0.9;
+  if(state.laserCharge<100){
+    SFX.tap(); setMsg(`⚡ 雷射充能中（${Math.floor(state.laserCharge)}%），集滿 100% 一鍵發射！`,'warn');
+    return;
+  }
+  state.laserCharge=0; state.laserBeamT=0.95;
   SFX.laser(); flashScreen('gold');
-  const dmg = Math.round((460 + state.towerLv*95) * (1 + (state.tier-1)*0.22));
+  const dmg=Math.round((480+state.towerLv*95)*(1+(state.tier-1)*0.22));
   state.enemies.forEach(e=>{
-    e.shield=0; e.hp-=dmg; e.hitT=0.25; e.x=Math.min(395,e.x+75);
+    e.shield=0; e.hp-=dmg; e.hitT=0.25; e.x=Math.min(395,e.x+80);
     spawnParticles(e.x,e.y,'#fde047',18);
-    state.floats.push({x:e.x,y:e.y-20,text:`-${dmg}!!`,color:'#fde047',life:0.95,big:true});
+    state.floats.push({x:e.x,y:e.y-22,text:`-${dmg}!!`,color:'#fde047',life:0.95,big:true});
   });
-  state.enemyHp = Math.max(0, state.enemyHp - Math.round(dmg*0.42));
+  state.enemyHp=Math.max(0,state.enemyHp-Math.round(dmg*0.42));
   showToast(`⚡ 星座雷射貫穿全場！-${dmg}`, true);
   updateTopUI();
 }
 
-/* ================= UI HELPERS & PARENT MODAL ================= */
+/* ================= UI HELPERS & PARENT WAR ROOM ================= */
 let toastTimer=null;
 function showToast(txt, hard=false){
   const el=document.getElementById('critToast'); el.textContent=txt; el.classList.add('show');
@@ -1370,83 +1641,119 @@ function setMsg(txt, cls=''){ const el=document.getElementById('msgBar'); el.tex
 function updateTopUI(){
   const p=curProf(), isF=state.feverSec>0;
   const feverNeed=state.track==='5yo'?3:5;
-  const cMult = getComboMult(state.combo) * (isF ? 2 : 1);
-  document.getElementById('btn5yo').classList.toggle('active', state.track==='5yo');
-  document.getElementById('btnG5').classList.toggle('active', state.track==='g5');
+  const cMult=getComboMult(state.combo)*(isF?2:1);
+  document.getElementById('btn5yo').className = state.track==='5yo'?'active':'';
+  document.getElementById('btnG5').className = state.track==='g5'?'active adv':'';
   document.getElementById('btnSfx').textContent = store.settings.sfxOn?'🔊':'🔇';
   document.getElementById('topbar').classList.toggle('fever', isF);
   document.getElementById('stageWrap').classList.toggle('fever', isF);
-  document.getElementById('comboPill').textContent = isF ? `🔥FEVER x${cMult}` : `🔥${state.combo}連 x${cMult}`;
+  document.getElementById('comboPill').textContent = isF?`🔥FEVER x${cMult}`:`🔥${state.combo}連 x${cMult}`;
 
-  const sb = document.getElementById('btnSpeed');
-  sb.textContent = `⚡${state.speed}x`;
-  sb.classList.toggle('fast', state.speed >= 2);
+  const sb=document.getElementById('btnSpeed');
+  sb.textContent=`⚡${state.speed}x`; sb.classList.toggle('fast', state.speed>=2);
 
-  document.getElementById('chestDots').innerHTML=[0,1,2].map(i=>`<span class="chest-dot ${i<p.keyShards?'on':''}"></span>`).join('');
-  document.getElementById('feverFill').style.width = isF ? `${(state.feverSec/16)*100}%` : `${Math.min(100,(state.combo/feverNeed)*100)}%`;
+  // Configurable Chest Indicator
+  const ct = store.settings.chestTarget;
+  const cMini = document.getElementById('chestMini');
+  if(!ct || ct<=0){
+    cMini.style.display='none';
+  } else {
+    cMini.style.display='flex';
+    const cur = Math.min(ct, p.keyShards);
+    if(ct <= 5){
+      document.getElementById('chestDots').innerHTML = Array.from({length:ct},(_,i)=>`<span class="chest-dot ${i<cur?'on':''}"></span>`).join('');
+    } else {
+      document.getElementById('chestDots').innerHTML = `<span style="font-size:11px;font-weight:900">${cur}/${ct}</span>`;
+    }
+  }
+
+  document.getElementById('feverFill').style.width = isF?`${(state.feverSec/16)*100}%`:`${Math.min(100,(state.combo/feverNeed)*100)}%`;
   document.getElementById('hudTier').textContent = `第 ${state.tier} 階・${getTierTitle(state.tier)}`;
   document.getElementById('hudScore').textContent = `分 ${Math.round(state.displayScore)}｜高 ${p.bestScore}`;
-  document.getElementById('hudLaser').textContent = `⚡${Math.floor(state.laserCharge)}%`;
-  document.getElementById('btnLaser').classList.toggle('show', state.laserCharge>=100);
+
+  // Single Dedicated Laser Button
+  const lb = document.getElementById('btnLaser');
+  if(state.laserCharge>=100){ lb.classList.add('ready'); lb.textContent='⚡ 雷射大絕！'; }
+  else { lb.classList.remove('ready'); lb.textContent=`⚡ 雷射 ${Math.floor(state.laserCharge)}%`; }
 }
 
 function setTrack(t){
   if(state.track===t) return;
-  SFX.tap(); state.track=t; store.activeTrack=t; saveStore();
-  ensurePool(); initTierBattle(curProf().currentTier||1, true); nextQuestion();
+  SFX.tap(); state.track=t; store.activeTrack=t;
+  state.speed = t==='g5'?store.settings.speedG5:store.settings.speed5yo;
+  saveStore(); ensureWordPool(); ensureSentPool();
+  initTierBattle(curProf().currentTier||1, true);
+  nextQuestion();
 }
 function toggleSfx(){ store.settings.sfxOn=!store.settings.sfxOn; saveStore(); if(store.settings.sfxOn) SFX.tap(); updateTopUI(); }
+function setChestTarget(n){
+  store.settings.chestTarget = n;
+  if(n>0 && curProf().keyShards>=n) curProf().keyShards = n-1;
+  saveStore(); updateTopUI(); renderParentModal();
+}
 
 function openParentModal(){ stopAudio(); stopVoiceRec(); state.parentOpen=true; document.getElementById('parentOverlay').classList.add('show'); renderParentModal(); }
 function closeParentModal(){ state.parentOpen=false; document.getElementById('parentOverlay').classList.remove('show'); }
-function jumpTier(t){
-  state.tier = Math.max(1, t); curProf().currentTier = state.tier; saveStore();
-  initTierBattle(state.tier, true); closeParentModal(); nextQuestion();
-}
+function jumpTier(t){ state.tier=Math.max(1,t); curProf().currentTier=state.tier; saveStore(); initTierBattle(state.tier,true); closeParentModal(); nextQuestion(); }
+
 function renderParentModal(){
-  const p=curProf();
-  const grad=Object.values(p.wordStage).filter(m=>m.grad).length;
-  const learned=WORDS_100.filter(w=>(p.progress[w.id]?.count||0)>0).length;
+  const p=curProf(), ct=store.settings.chestTarget;
+  const wGrad=Object.values(p.wordStage).filter(m=>m.grad).length;
+  const sGrad=Object.values(p.sentStage).filter(m=>m.grad).length;
   const activeWs=p.activePool.map(id=>getAllWords().find(w=>w.id===id)).filter(Boolean);
+  const activeSs=p.activeSentPool.map(id=>SENTENCES_30.find(s=>s.id===id)).filter(Boolean);
   const azHtml='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map(L=>{
     const sum=WORDS_100.filter(w=>w.letter===L).reduce((a,w)=>a+(p.progress[w.id]?.count||0),0);
     const lv=sum===0?'':sum<3?'lv1':sum<8?'lv2':'lv3';
     return `<div class="az-cell ${lv}">${L}<br>${sum}</div>`;
   }).join('');
+  const stNames = ['','聽','跟讀','英→中','中→英','認/拼'];
 
   document.getElementById('parentBody').innerHTML=`
     <div class="sec">
-      <div class="sec-title">🏆 ${state.track==='5yo'?'5歲軌':'五上軌'} 最高紀錄（無盡階級）</div>
+      <div class="sec-title">🎁 寶箱出現頻率設定（答對幾題出 1 次寶箱）</div>
+      <div class="chip-row">
+        ${[3,5,8,12,0].map(n=>`<button class="chip ${ct===n?'active':''}" onclick="setChestTarget(${n})">${n===0?'關閉寶箱':'每 '+n+' 題出箱'}</button>`).join('')}
+      </div>
+    </div>
+    <div class="sec">
+      <div class="sec-title">🏆 ${state.track==='5yo'?'🌱 初階版（5歲）':'🔥 進階版（五上）'} 最高紀錄</div>
       <div class="stat-grid">
         <div class="stat-box"><div class="stat-val">${p.bestScore}</div><div class="stat-lbl">歷史最高分</div></div>
         <div class="stat-box"><div class="stat-val">${p.bestCombo}連</div><div class="stat-lbl">最高連擊</div></div>
-        <div class="stat-box"><div class="stat-val">第${p.bestTier}階</div><div class="stat-lbl">最高到達階級</div></div>
+        <div class="stat-box"><div class="stat-val">第${p.bestTier}階</div><div class="stat-lbl">最高階級</div></div>
       </div>
+    </div>
+    <div class="sec">
+      <div class="sec-title">🔊 雙語發音與語音門檻設定</div>
+      <div class="chip-row">
+        <button class="chip ${store.settings.ttsMode==='online'?'active':''}" onclick="store.settings.ttsMode='online';saveStore();renderParentModal()">線上真人優先</button>
+        <button class="chip ${store.settings.ttsMode==='native'?'active':''}" onclick="store.settings.ttsMode='native';saveStore();renderParentModal()">系統內建優先</button>
+        <button class="chip active" onclick="speakText('I see a cat.','en-US')">🔊 測英文</button>
+        <button class="chip active" onclick="speakText('我看到一隻貓。','zh-TW')">🔊 測中文</button>
+      </div>
+    </div>
+    <div class="sec">
+      <div class="sec-title">🌱 單字滾動池（已制霸 ${wGrad} 字｜聽→跟讀→英說中→中說英→拼）</div>
+      <div class="chip-row">${activeWs.map(w=>`<span class="chip active" onclick="speakText('${w.en}','en-US')">${w.emoji} ${w.en}・${stNames[getWordMeta(w.id).stage]||'完'}</span>`).join('')}</div>
+    </div>
+    <div class="sec">
+      <div class="sec-title">💬 句子滾動池（已制霸 ${sGrad} 句｜BOSS 登場出這些句）</div>
+      ${activeSs.map(s=>{
+        const sm=getSentMeta(s.id), prog=Math.min(3,sm.l+sm.s*2);
+        return `<div class="sent-row"><span>${s.en}<br><small style="color:#94a3b8">${s.zh}（記憶 ${prog}/3）</small></span><button class="chip" onclick="speakText('${s.en.replace(/'/g,"\\'")}','en-US')">🔊</button></div>`;
+      }).join('')}
     </div>
     <div class="sec">
       <div class="sec-title">🎚️ 自由跳階測試（目前第 ${state.tier} 階）</div>
-      <div class="chip-row">
-        ${[1,2,3,5,8,10,15].map(t=>`<button class="chip ${state.tier===t?'active':''}" onclick="jumpTier(${t})">第${t}階</button>`).join('')}
-        <button class="chip" onclick="jumpTier(state.tier+1)">+1階</button>
-      </div>
-    </div>
-    <div class="sec">
-      <div class="sec-title">🌱 學習進度（已制霸 ${grad} 字｜已接觸 ${learned}/100）</div>
-      <div class="chip-row">${activeWs.map(w=>`<span class="chip active">${w.emoji} ${w.en} Lv.${getMeta(w.id).stage}</span>`).join('')}</div>
-    </div>
-    <div class="sec">
-      <div class="sec-title">🛡️ 護航開關與音效測試</div>
-      <div class="chip-row">
-        <button class="chip ${store.settings.escortMode?'active':''}" onclick="store.settings.escortMode=!store.settings.escortMode;saveStore();renderParentModal()">${store.settings.escortMode?'✅ 安心護航：開':'⬜ 安心護航：關'}</button>
-        <button class="chip active" onclick="SFX.crit(3);speakText('Awesome! Super Cat!','en-US')">🔊 測試音效與發音</button>
-      </div>
+      <div class="chip-row">${[1,2,3,5,8,10,15].map(t=>`<button class="chip ${state.tier===t?'active':''}" onclick="jumpTier(${t})">第${t}階</button>`).join('')}</div>
     </div>
     <div class="sec">
       <div class="sec-title">🐱 12 星座貓星級</div>
       <div class="roster-mini">${CATS.map(c=>`<div class="rm-item">${c.emoji} ${c.name}<br><span style="color:#fde047">${'★'.repeat(p.catStars[c.id]||1)}</span></div>`).join('')}</div>
     </div>
     <div class="sec">
-      <div class="sec-title">🗺️ A-Z 學習熱力圖</div>
+      <div class="sec-title">🗺️ A-Z 學習次數熱力圖</div>
       <div class="az-grid">${azHtml}</div>
     </div>
     <div class="sec">
@@ -1469,92 +1776,104 @@ function importWords(){
 function exportBackup(){ const t=JSON.stringify(store); navigator.clipboard?.writeText(t).then(()=>alert('已複製備份！')).catch(()=>prompt('複製備份：',t)); }
 function importBackup(){
   const t=prompt('貼上備份 JSON：'); if(!t) return;
-  try{ const d=JSON.parse(t); if(d?.profiles){ store=d; store.profiles['5yo']=hydrateProfile(d.profiles['5yo']); store.profiles['g5']=hydrateProfile(d.profiles['g5']); saveStore(); alert('還原成功！'); ensurePool(); renderParentModal(); updateTopUI(); } }catch(e){ alert('格式錯誤'); }
+  try{ const d=JSON.parse(t); if(d?.profiles){ store=d; store.profiles['5yo']=hydrateProfile(d.profiles['5yo']); store.profiles['g5']=hydrateProfile(d.profiles['g5']); saveStore(); alert('還原成功！'); ensureWordPool(); ensureSentPool(); renderParentModal(); updateTopUI(); } }catch(e){ alert('格式錯誤'); }
 }
 
-/* ================= 60FPS CANVAS LOOP (HIGH-TENSION & SPEED SCALING) ================= */
+/* ================= 60FPS CANVAS LOOP (460 x 260 HALF-SCREEN STAGE) ================= */
 const canvas=document.getElementById('battleCanvas');
 const ctx=canvas.getContext('2d');
-const stars=Array.from({length:42},()=>({x:Math.random()*460,y:Math.random()*165,r:Math.random()*1.8+0.5,s:24+Math.random()*65}));
+const stars=Array.from({length:48},()=>({x:Math.random()*460,y:Math.random()*215,r:Math.random()*1.8+0.5,s:24+Math.random()*65}));
 let lastTs=performance.now(), uiTick=0, hitSfxCd=0, towerSfxCd=0;
 
 function loop(ts){
   const rawDt=Math.min(0.05,(ts-lastTs)/1000);
   lastTs=ts;
 
-  if(state.displayScore < state.runScore){
-    state.displayScore = Math.min(state.runScore, state.displayScore + Math.max(2,(state.runScore-state.displayScore)*12*rawDt));
-  } else state.displayScore = state.runScore;
+  if(state.displayScore<state.runScore){
+    state.displayScore=Math.min(state.runScore,state.displayScore+Math.max(2,(state.runScore-state.displayScore)*12*rawDt));
+  } else state.displayScore=state.runScore;
 
   const modalPaused = !state.started || state.parentOpen || state.runEnded || document.getElementById('chestOverlay').classList.contains('show');
   if(!modalPaused){
-    // High-tension thinking speed (scales with player's speed setting!) + blistering watch speed
-    let baseThink = state.track==='5yo' ? 0.14 : 0.24;
-    if(isRecActive) baseThink = 0.04; // Fair pause while speaking into mic
+    const isSpeakQ = ['speak_shadow','speak_en2zh','speak_zh2en','boss_big'].includes(state.qType);
+    let baseThink = state.track==='5yo' ? 0.04 : 0.30;
+    if(isRecActive || isSpeakQ) baseThink = state.track==='5yo' ? 0.03 : 0.12; // Fair breathing room during oral recall!
+
+    if(state.track==='g5' && state.watchTimer<=0 && !isSpeakQ && state.qTimerMax>0){
+      if(state.qTimer>0){
+        state.qTimer=Math.max(0,state.qTimer-rawDt);
+        document.getElementById('pressureFill').style.width=`${(state.qTimer/state.qTimerMax)*100}%`;
+        if(state.qTimer===0 && !state.monsterRage){
+          state.monsterRage=true; SFX.rage(); flashScreen('red');
+          setMsg('💢 思考太久！敵軍狂暴加速逼近中！快答題！','bad');
+        }
+      }
+      if(state.monsterRage) baseThink=0.65;
+    }
+
     let timeScale = baseThink * state.speed;
-    if(state.watchTimer > 0){
+    if(state.watchTimer>0){
       timeScale = 1.65 * state.speed;
       state.watchTimer = Math.max(0, state.watchTimer - rawDt);
-      if(state.watchTimer === 0) finishWatchWindow();
+      if(state.watchTimer===0) finishWatchWindow();
     }
     const dt = rawDt * timeScale;
     hitSfxCd = Math.max(0, hitSfxCd - rawDt);
     towerSfxCd = Math.max(0, towerSfxCd - rawDt);
-    if(state.feverSec > 0 && state.watchTimer > 0) state.feverSec = Math.max(0, state.feverSec - rawDt);
+    if(state.feverSec>0 && state.watchTimer>0) state.feverSec=Math.max(0,state.feverSec-rawDt);
 
     stars.forEach(s=>{
-      s.x -= s.s * (state.feverSec>0 ? 5.2 : 0.55 * state.speed) * rawDt;
-      if(s.x < 0){ s.x=460; s.y=Math.random()*160; }
+      s.x -= s.s * (state.feverSec>0?5.2:0.55*state.speed) * rawDt;
+      if(s.x<0){ s.x=460; s.y=Math.random()*210; }
     });
 
     state.spawnTimer -= dt;
-    if(state.spawnTimer <= 0){
+    if(state.spawnTimer<=0){
       spawnEnemy(); state.wave++;
-      state.spawnTimer = Math.max(1.25, 2.9 - (state.tier - 1) * 0.14);
+      const minGap = state.track==='5yo'?2.1:1.15, baseGap = state.track==='5yo'?3.8:2.7;
+      state.spawnTimer = Math.max(minGap, baseGap - (state.tier-1)*0.13);
     }
 
     state.allies.forEach(a=>{
-      a.atkCd = Math.max(0, a.atkCd - dt);
-      a.hitT = Math.max(0, a.hitT - rawDt);
+      a.atkCd=Math.max(0,a.atkCd-dt); a.hitT=Math.max(0,a.hitT-rawDt);
       let tgt=null, minD=9999;
       for(const e of state.enemies){ const d=e.x-a.x; if(d>=-12&&d<minD){ minD=d; tgt=e; } }
       if(tgt && minD<=a.range){
         if(a.atkCd<=0){
           a.atkCd=0.62;
-          state.shots.push({x:a.x+10,y:a.y-2,tx:tgt.x,ty:tgt.y,color:a.shot,r:a.giant?7:4.5,life:0.15});
+          state.shots.push({x:a.x+10,y:a.y-2,tx:tgt.x,ty:tgt.y,color:a.shot,r:a.giant?7.5:5,life:0.15});
           let dmg=a.atk;
           if(tgt.shield>0){ const sd=Math.min(tgt.shield,dmg); tgt.shield-=sd; dmg-=sd; }
-          tgt.hp-=dmg; tgt.hitT=0.13; tgt.x=Math.min(395,tgt.x+(a.giant?13:4));
+          tgt.hp-=dmg; tgt.hitT=0.13; tgt.x=Math.min(395,tgt.x+(a.giant?14:4));
           spawnParticles(tgt.x,tgt.y,a.shot,a.giant?12:5);
-          state.floats.push({x:tgt.x,y:tgt.y-18,text:`-${Math.round(a.atk)}`,color:a.giant?'#fde047':'#fff',life:0.52,big:a.giant});
+          state.floats.push({x:tgt.x,y:tgt.y-20,text:`-${Math.round(a.atk)}`,color:a.giant?'#fde047':'#fff',life:0.52,big:a.giant});
           if(hitSfxCd<=0){ SFX.hit(); hitSfxCd=0.1; }
         }
       } else if(404-a.x<=a.range){
         if(a.atkCd<=0){
           a.atkCd=0.68;
-          state.shots.push({x:a.x+10,y:a.y-2,tx:415,ty:100,color:a.shot,r:6,life:0.15});
+          state.shots.push({x:a.x+10,y:a.y-2,tx:415,ty:140,color:a.shot,r:6,life:0.15});
           state.enemyHp-=a.atk;
-          spawnParticles(412,100,'#38bdf8',10);
-          state.floats.push({x:412,y:62,text:`-${Math.round(a.atk)}`,color:'#38bdf8',life:0.52,big:true});
+          spawnParticles(412,140,'#38bdf8',10);
+          state.floats.push({x:412,y:76,text:`-${Math.round(a.atk)}`,color:'#38bdf8',life:0.52,big:true});
           if(hitSfxCd<=0){ SFX.hit(); hitSfxCd=0.11; }
         }
       } else a.x += a.spd * dt;
     });
 
-    let inDanger = false;
+    let inDanger=false;
     state.enemies.forEach(e=>{
-      e.atkCd = Math.max(0, e.atkCd - dt);
-      e.hitT = Math.max(0, e.hitT - rawDt);
-      if(e.x < 160) inDanger = true;
+      e.atkCd=Math.max(0,e.atkCd-dt); e.hitT=Math.max(0,e.hitT-rawDt);
+      if(e.x<160) inDanger=true;
       let tgt=null, minD=9999;
       for(const a of state.allies){ const d=e.x-a.x; if(d>=-12&&d<minD){ minD=d; tgt=a; } }
       if(tgt && minD<=e.range){
-        if(e.atkCd<=0){ e.atkCd=0.82; tgt.hp-=e.atk; tgt.hitT=0.12; state.floats.push({x:tgt.x,y:tgt.y-16,text:`-${Math.round(e.atk)}`,color:'#f87171',life:0.42}); }
+        if(e.atkCd<=0){ e.atkCd=0.82; tgt.hp-=e.atk; tgt.hitT=0.12; state.floats.push({x:tgt.x,y:tgt.y-18,text:`-${Math.round(e.atk)}`,color:'#f87171',life:0.42}); }
       } else if(e.x-54<=e.range){
         if(e.atkCd<=0){
           e.atkCd=0.88; state.towerHp-=e.atk;
-          state.floats.push({x:44,y:62,text:`-${Math.round(e.atk)}`,color:'#ef4444',life:0.48,big:true});
-          spawnParticles(52,115,'#ef4444',8);
+          state.floats.push({x:44,y:76,text:`-${Math.round(e.atk)}`,color:'#ef4444',life:0.48,big:true});
+          spawnParticles(52,148,'#ef4444',8);
           if(towerSfxCd<=0){ SFX.towerHit(); towerSfxCd=0.35; }
         }
       } else e.x -= e.spd * dt;
@@ -1568,14 +1887,12 @@ function loop(ts){
       else {
         SFX.kill();
         spawnParticles(e.x,e.y,e.bossType?'#fde047':'#f43f5e',e.bossType==='big'?42:(e.bossType==='mini'?26:14));
-        const killBonus = e.bossType==='big'?120:(e.bossType==='mini'?60:15);
-        state.runScore += killBonus;
-        if(state.runScore > curProf().bestScore){ curProf().bestScore = state.runScore; state.brokeScoreRec=true; }
+        const killBonus=e.bossType==='big'?120:(e.bossType==='mini'?60:15);
+        state.runScore+=killBonus;
+        if(state.runScore>curProf().bestScore){ curProf().bestScore=state.runScore; state.brokeScoreRec=true; }
         if(e.bossType){
-          curProf().keyShards += (e.bossType==='big'?2:1);
-          while(curProf().keyShards>=3){ curProf().keyShards-=3; curProf().keys++; state.pendingChest=true; }
-          saveStore();
-          showToast(e.bossType==='big'?'👑 擊殺大BOSS！+120分・碎片+2！':'😈 擊殺小BOSS！+60分・碎片+1！', true);
+          addChestProgress(e.bossType==='big'?2:1); saveStore();
+          showToast(e.bossType==='big'?'👑 擊殺大BOSS！+120分！':'😈 擊殺小BOSS！+60分！', true);
         }
       }
     }
@@ -1584,7 +1901,7 @@ function loop(ts){
     state.shots.forEach(s=>{ s.life-=rawDt; }); state.shots=state.shots.filter(s=>s.life>0);
     state.particles.forEach(pt=>{ pt.x+=pt.vx*rawDt; pt.y+=pt.vy*rawDt; pt.vy+=260*rawDt; pt.life-=rawDt; });
     state.particles=state.particles.filter(pt=>pt.life>0);
-    state.floats.forEach(f=>{ f.y-=36*rawDt; f.life-=rawDt; }); state.floats=state.floats.filter(f=>f.life>0);
+    state.floats.forEach(f=>{ f.y-=38*rawDt; f.life-=rawDt; }); state.floats=state.floats.filter(f=>f.life>0);
     state.flashes.forEach(fl=>{ fl.r+=95*rawDt; fl.life-=rawDt; }); state.flashes=state.flashes.filter(fl=>fl.life>0);
     if(state.laserBeamT>0) state.laserBeamT=Math.max(0,state.laserBeamT-rawDt);
 
@@ -1600,33 +1917,34 @@ function loop(ts){
 
 function draw(){
   ctx.fillStyle = state.feverSec>0 ? '#1b0f36' : '#080e20';
-  ctx.fillRect(0,0,460,200);
+  ctx.fillRect(0,0,460,260);
   stars.forEach(s=>{
     ctx.fillStyle = state.feverSec>0 ? '#fde047' : 'rgba(226,232,240,.7)';
-    if(state.feverSec>0) ctx.fillRect(s.x,s.y,18,2);
+    if(state.feverSec>0) ctx.fillRect(s.x,s.y,20,2);
     else { ctx.beginPath(); ctx.arc(s.x,s.y,s.r,0,Math.PI*2); ctx.fill(); }
   });
 
-  // Ground & 1/3 Defense Warning Line
+  // Ground Strip (Leaves clean bottom band for Laser button!)
+  ctx.fillStyle = '#0c152e'; ctx.fillRect(0,214,460,46);
   ctx.strokeStyle = state.feverSec>0 ? '#fbbf24' : '#334e8d'; ctx.lineWidth=3;
-  ctx.beginPath(); ctx.moveTo(0,166); ctx.lineTo(460,166); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(0,214); ctx.lineTo(460,214); ctx.stroke();
   ctx.setLineDash([5,5]); ctx.strokeStyle='rgba(248,113,113,.38)'; ctx.lineWidth=1.5;
-  ctx.beginPath(); ctx.moveTo(155,26); ctx.lineTo(155,166); ctx.stroke(); ctx.setLineDash([]);
+  ctx.beginPath(); ctx.moveTo(155,34); ctx.lineTo(155,214); ctx.stroke(); ctx.setLineDash([]);
 
   // Player Tower
   ctx.fillStyle='#1d4ed8'; ctx.strokeStyle='#fbbf24'; ctx.lineWidth=3;
-  ctx.fillRect(14,50,40,116); ctx.strokeRect(14,50,40,116);
-  ctx.fillStyle='#1e293b'; ctx.fillRect(14,38,40,7);
-  ctx.fillStyle='#22c55e'; ctx.fillRect(14,38,40*Math.max(0,state.towerHp/state.towerMaxHp),7);
-  ctx.fillStyle='#fff'; ctx.font='bold 10px sans-serif'; ctx.textAlign='center';
-  ctx.fillText(`Lv.${state.towerLv}`, 34, 112);
+  ctx.fillRect(14,76,42,138); ctx.strokeRect(14,76,42,138);
+  ctx.fillStyle='#1e293b'; ctx.fillRect(14,62,42,8);
+  ctx.fillStyle='#22c55e'; ctx.fillRect(14,62,42*Math.max(0,state.towerHp/state.towerMaxHp),8);
+  ctx.fillStyle='#fff'; ctx.font='bold 11px sans-serif'; ctx.textAlign='center';
+  ctx.fillText(`Lv.${state.towerLv}`, 35, 148);
 
   // Enemy Tower
   ctx.fillStyle='#6b21a8'; ctx.strokeStyle='#f472b6'; ctx.lineWidth=3;
-  ctx.fillRect(406,50,40,116); ctx.strokeRect(406,50,40,116);
-  ctx.fillStyle='#1e293b'; ctx.fillRect(406,38,40,7);
-  ctx.fillStyle='#ef4444'; ctx.fillRect(406,38,40*Math.max(0,state.enemyHp/state.enemyMaxHp),7);
-  ctx.fillStyle='#fbcfe8'; ctx.fillText(`T${state.tier}`, 426, 112);
+  ctx.fillRect(404,76,42,138); ctx.strokeRect(404,76,42,138);
+  ctx.fillStyle='#1e293b'; ctx.fillRect(404,62,42,8);
+  ctx.fillStyle='#ef4444'; ctx.fillRect(404,62,42*Math.max(0,state.enemyHp/state.enemyMaxHp),8);
+  ctx.fillStyle='#fbcfe8'; ctx.fillText(`T${state.tier}`, 425, 148);
 
   state.flashes.forEach(fl=>{
     ctx.strokeStyle=fl.color; ctx.globalAlpha=Math.max(0,fl.life*2.5); ctx.lineWidth=4;
@@ -1636,25 +1954,25 @@ function draw(){
   state.allies.forEach(a=>{
     if(a.fever||a.giant||a.star>=2){ ctx.strokeStyle='#fde047'; ctx.lineWidth=a.giant?3.5:2.5; ctx.beginPath(); ctx.arc(a.x,a.y,a.r+4,0,Math.PI*2); ctx.stroke(); }
     ctx.fillStyle=a.hitT>0?'#fff':a.color; ctx.beginPath(); ctx.arc(a.x,a.y,a.r,0,Math.PI*2); ctx.fill();
-    ctx.font=(a.giant?'26px':'18px')+' sans-serif'; ctx.textAlign='center';
-    ctx.fillText(a.emoji,a.x,a.y+(a.giant?9:6));
-    ctx.fillStyle='#1e293b'; ctx.fillRect(a.x-14,a.y-a.r-9,28,4);
-    ctx.fillStyle='#4ade80'; ctx.fillRect(a.x-14,a.y-a.r-9,28*Math.max(0,a.hp/a.maxHp),4);
+    ctx.font=(a.giant?'28px':'20px')+' sans-serif'; ctx.textAlign='center';
+    ctx.fillText(a.emoji,a.x,a.y+(a.giant?10:7));
+    ctx.fillStyle='#1e293b'; ctx.fillRect(a.x-15,a.y-a.r-10,30,4.5);
+    ctx.fillStyle='#4ade80'; ctx.fillRect(a.x-15,a.y-a.r-10,30*Math.max(0,a.hp/a.maxHp),4.5);
   });
 
   state.enemies.forEach(e=>{
     ctx.fillStyle = e.hitT>0 ? '#fff' : (e.bossType==='big'?'#9333ea':(e.bossType==='mini'?'#ea580c':'#ef4444'));
     ctx.beginPath(); ctx.arc(e.x,e.y,e.r,0,Math.PI*2); ctx.fill();
     if(e.bossType){
-      ctx.font = e.bossType==='big'?'22px sans-serif':'17px sans-serif'; ctx.textAlign='center';
-      ctx.fillText(e.bossType==='big'?'👑':'😈', e.x, e.y + (e.bossType==='big'?7:6));
+      ctx.font=e.bossType==='big'?'24px sans-serif':'18px sans-serif'; ctx.textAlign='center';
+      ctx.fillText(e.bossType==='big'?'👑':'😈', e.x, e.y+(e.bossType==='big'?8:6));
     }
     if(e.shield>0){
-      ctx.strokeStyle = e.bossType==='big'?'#fde047':'#38bdf8'; ctx.lineWidth=3.5;
+      ctx.strokeStyle=e.bossType==='big'?'#fde047':'#38bdf8'; ctx.lineWidth=3.5;
       ctx.beginPath(); ctx.arc(e.x,e.y,e.r+5,0,Math.PI*2); ctx.stroke();
     }
-    ctx.fillStyle='#1e293b'; ctx.fillRect(e.x-16,e.y-e.r-10,32,4);
-    ctx.fillStyle='#f87171'; ctx.fillRect(e.x-16,e.y-e.r-10,32*Math.max(0,e.hp/e.maxHp),4);
+    ctx.fillStyle='#1e293b'; ctx.fillRect(e.x-16,e.y-e.r-11,32,4.5);
+    ctx.fillStyle='#f87171'; ctx.fillRect(e.x-16,e.y-e.r-11,32*Math.max(0,e.hp/e.maxHp),4.5);
   });
 
   state.shots.forEach(s=>{
@@ -1671,10 +1989,10 @@ function draw(){
 
   if(state.laserBeamT>0){
     ctx.save(); ctx.globalAlpha=Math.min(1,state.laserBeamT*1.4);
-    const g=ctx.createLinearGradient(54,0,446,0);
+    const g=ctx.createLinearGradient(56,0,444,0);
     g.addColorStop(0,'#fde047'); g.addColorStop(0.5,'#38bdf8'); g.addColorStop(1,'#f43f5e');
-    ctx.fillStyle=g; ctx.fillRect(54,84,392,48);
-    ctx.fillStyle='#fff'; ctx.fillRect(54,98,392,20);
+    ctx.fillStyle=g; ctx.fillRect(56,118,388,58);
+    ctx.fillStyle='#fff'; ctx.fillRect(56,134,388,24);
     ctx.restore();
   }
 
