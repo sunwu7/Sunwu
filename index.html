@@ -25,4 +25,1939 @@ button:active{transform:scale(.96)}
 .track-sw button{font-size:11px;font-weight:700;padding:4px 8px;border-radius:99px;background:transparent;color:var(--muted)}
 .track-sw button.active{background:linear-gradient(135deg,#0284c7,#38bdf8);color:#fff}
 .icon-btn{background:#1b2a52;border:1px solid var(--line);border-radius:9px;padding:5px 8px;font-size:12px;font-weight:700;display:flex;align-items:center;gap:3px}
-.icon-btn.gold{background:linear-gradient(135deg,#d97706,#fb
+.icon-btn.gold{background:linear-gradient(135deg,#d97706,#fbbf24);color:#111827;border-color:#fde68a}
+
+/* HUD Row */
+.hud{display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap;background:rgba(16,25,50,.85);border:1px solid var(--line);border-radius:11px;padding:5px 7px}
+.speed-group{display:flex;gap:3px}
+.speed-group button{background:#0b1329;border:1px solid var(--line);border-radius:7px;padding:4px 7px;font-size:11px;font-weight:700;color:var(--muted)}
+.speed-group button.active{background:var(--gold);color:#0f172a;border-color:#fef08a}
+.hud-stats{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:700;flex-wrap:wrap}
+.pill{background:#0c152d;border:1px solid var(--line);border-radius:8px;padding:3px 7px;white-space:nowrap}
+.pill.gold{border-color:rgba(251,191,36,.6);color:var(--gold)}
+.pill.btn{background:#1d2e5c;border-color:var(--gold);color:#fef08a}
+.laser-btn{background:#1e293b;border:1px solid #475569;border-radius:8px;padding:4px 8px;font-size:11px;font-weight:800;color:#94a3b8}
+.laser-btn.ready{background:linear-gradient(135deg,#f59e0b,#ef4444);color:#fff;border-color:#fde047;box-shadow:0 0 12px rgba(245,158,11,.6);animation:pulse 1.2s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+
+/* Canvas Stage */
+.stage-wrap{position:relative;border:1.5px solid var(--cyan);border-radius:14px;overflow:hidden;background:#080e20;box-shadow:0 0 16px rgba(56,189,248,.16)}
+canvas{display:block;width:100%;height:142px}
+.stage-banner{position:absolute;top:7px;left:50%;transform:translateX(-50%);background:rgba(15,23,42,.9);border:1px solid var(--gold);color:var(--gold);font-size:12px;font-weight:800;padding:4px 12px;border-radius:99px;display:none;white-space:nowrap;pointer-events:none}
+.stage-banner.show{display:block}
+
+/* Cat Strip */
+.cat-strip{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 5px;scrollbar-width:none}
+.cat-strip::-webkit-scrollbar{display:none}
+.cat-card{flex:0 0 74px;background:var(--panel);border:1.5px solid var(--line);border-radius:12px;padding:6px 4px;text-align:center;position:relative}
+.cat-card.selected{border-color:var(--gold);background:linear-gradient(180deg,#243466,#141e3c);box-shadow:0 0 10px rgba(251,191,36,.4)}
+.cat-card.picked{border-color:#22c55e;background:linear-gradient(180deg,#14532d,#0f2922);box-shadow:0 0 12px rgba(34,197,94,.6)}
+.cat-emoji{font-size:21px;line-height:1.15}
+.cat-name{font-size:11px;font-weight:800;margin-top:2px;white-space:nowrap}
+.cat-cost{font-size:10px;color:var(--gold);font-weight:700;margin-top:1px}
+.cat-badge{position:absolute;top:-5px;right:-4px;font-size:9px;font-weight:800;padding:1px 5px;border-radius:99px;background:#16a34a;color:#fff}
+.cat-badge.cd{background:#475569;color:#e2e8f0}
+.cat-q{position:absolute;top:-5px;left:-4px;font-size:9px;font-weight:800;padding:1px 5px;border-radius:99px;background:#0284c7;color:#fff}
+.cat-pick-num{position:absolute;inset:auto 0 -6px 0;margin:auto;width:22px;height:18px;line-height:18px;font-size:11px;font-weight:900;border-radius:99px;background:#22c55e;color:#052e16}
+
+/* Warmup Strip */
+.warmup-bar{background:linear-gradient(90deg,#0f2c2a,#10233d);border:1px solid #14b8a6;border-radius:11px;padding:6px 9px;display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:11px}
+.warmup-text{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#ccfbf1;font-weight:700}
+.warmup-bar button{background:#10b981;color:#052e16;font-size:11px;font-weight:800;padding:4px 9px;border-radius:8px;white-space:nowrap}
+.warmup-bar button.active{background:#f59e0b;color:#111827}
+
+/* Pick Mode Banner */
+.pick-panel{display:none;background:linear-gradient(135deg,#14532d,#1e3a8a);border:1.5px solid #4ade80;border-radius:12px;padding:8px 10px;text-align:center}
+.pick-panel.show{display:block}
+.pick-title{font-size:13px;font-weight:900;color:#bbf7d0}
+.pick-sub{font-size:11px;color:#e2e8f0;margin-top:3px}
+
+/* Main Challenge Card */
+.card{background:linear-gradient(180deg,#121c38,#0c1328);border:1.5px solid var(--gold);border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:8px;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+.mode-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.mode-tabs button{background:#0b1226;border:1px solid var(--line);border-radius:10px;padding:7px 3px;font-size:11px;font-weight:800;color:var(--muted);line-height:1.25}
+.mode-tabs button.active{background:linear-gradient(135deg,#f59e0b,#fbbf24);color:#111827;border-color:#fef08a;box-shadow:0 0 10px rgba(251,191,36,.4)}
+.meta-row{display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap;font-size:11px}
+.tag{background:#16254b;border:1px solid var(--cyan);color:#bae6fd;border-radius:99px;padding:2px 8px;font-weight:700}
+.tag.gold{border-color:var(--gold);color:#fde68a}
+.prompt-box{background:#0a1124;border:1px solid #283d73;border-radius:13px;padding:12px 10px;text-align:center}
+.prompt-main{font-size:24px;font-weight:900;letter-spacing:.3px;color:#fff;word-break:break-word}
+.prompt-sub{font-size:12px;color:var(--muted);margin-top:4px}
+.audio-row{display:flex;justify-content:center;gap:7px;margin-top:8px;flex-wrap:wrap}
+.audio-row button{background:#1e3a8a;border:1px solid var(--cyan);border-radius:99px;padding:5px 11px;font-size:11px;font-weight:800;color:#e0f2fe}
+
+/* Options & Inputs */
+.opts-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.opt-btn{background:#16244a;border:1.5px solid #354f8f;border-radius:11px;padding:11px 5px;font-size:14px;font-weight:800;color:#fff;word-break:break-word}
+.opt-btn:hover{border-color:var(--cyan)}
+.opt-btn.ok{background:#16a34a;border-color:#86efac}
+.opt-btn.bad{background:#b91c1c;border-color:#fca5a5}
+
+.voice-box,.type-box{display:none;flex-direction:column;gap:7px}
+.voice-box.show,.type-box.show{display:flex}
+.action-row{display:flex;gap:6px}
+.btn-primary{flex:1;background:linear-gradient(135deg,#f59e0b,#fbbf24);color:#111827;font-size:13px;font-weight:900;padding:11px 10px;border-radius:11px}
+.btn-primary.listening{background:linear-gradient(135deg,#ef4444,#f97316);color:#fff;animation:pulse 1s infinite}
+.btn-danger{background:linear-gradient(135deg,#be123c,#e11d48);color:#fff;font-size:12px;font-weight:800;padding:10px 10px;border-radius:11px;white-space:nowrap}
+.input-row{display:flex;gap:6px}
+.text-in{flex:1;background:#080e1f;border:1.5px solid #38bdf8;border-radius:10px;padding:10px 10px;color:#fff;font-size:14px;font-weight:700;outline:none}
+.text-in:focus{border-color:var(--gold);box-shadow:0 0 0 2px rgba(251,191,36,.25)}
+.btn-cyan{background:linear-gradient(135deg,#0284c7,#38bdf8);color:#082f49;font-size:12px;font-weight:900;padding:0 12px;border-radius:10px;white-space:nowrap}
+.status-msg{background:#0b1329;border:1px dashed #334e8d;border-radius:10px;padding:7px 9px;font-size:12px;line-height:1.45;color:#cbd5e1}
+.status-msg.ok{border-color:#22c55e;color:#bbf7d0;background:rgba(20,83,45,.35)}
+.status-msg.warn{border-color:#f59e0b;color:#fde68a;background:rgba(120,53,15,.35)}
+.status-msg.bad{border-color:#ef4444;color:#fecaca;background:rgba(127,29,29,.35)}
+
+/* G5 Grammar Card */
+.gram-card{display:none;background:linear-gradient(180deg,#152042,#0d152e);border:1.5px solid var(--purple);border-radius:14px;padding:10px;flex-direction:column;gap:8px}
+.gram-card.show{display:flex}
+.gram-head{display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap}
+.gram-title{font-size:12px;font-weight:900;color:#e9d5ff}
+.gram-sw{display:flex;gap:4px}
+.gram-sw button{background:#0b1226;border:1px solid #581c87;border-radius:8px;padding:4px 7px;font-size:11px;font-weight:800;color:#c084fc}
+.gram-sw button.active{background:linear-gradient(135deg,#9333ea,#c084fc);color:#fff}
+.gram-q{font-size:16px;font-weight:800;color:#fff;background:#0a1024;padding:9px 10px;border-radius:10px;border:1px solid #3b2a66}
+
+/* Modals (War Room & Laser) */
+.modal{position:fixed;inset:0;background:rgba(3,7,18,.88);z-index:90;display:none;align-items:center;justify-content:center;padding:10px}
+.modal.show{display:flex}
+.modal-box{width:100%;max-width:460px;max-height:90vh;background:#0e1730;border:1.5px solid var(--gold);border-radius:16px;display:flex;flex-direction:column;overflow:hidden}
+.modal-head{padding:11px 12px;background:#162347;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.modal-head h3{margin:0;font-size:15px;color:var(--gold)}
+.modal-tabs{display:grid;grid-template-columns:repeat(3,1fr);background:#0a1124;border-bottom:1px solid var(--line)}
+.modal-tabs button{padding:9px 4px;font-size:12px;font-weight:800;background:transparent;color:var(--muted);border-bottom:2px solid transparent}
+.modal-tabs button.active{color:var(--gold);border-bottom-color:var(--gold);background:#121e3f}
+.modal-body{padding:11px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;font-size:12px}
+.sec{background:#121e3d;border:1px solid var(--line);border-radius:12px;padding:9px;display:flex;flex-direction:column;gap:7px}
+.sec-title{font-size:12px;font-weight:900;color:var(--cyan)}
+.chip-row{display:flex;flex-wrap:wrap;gap:5px}
+.chip{background:#0b1226;border:1px solid var(--line);border-radius:8px;padding:5px 9px;font-size:11px;font-weight:700;color:var(--muted)}
+.chip.active{background:var(--gold);color:#0f172a;border-color:#fef08a}
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.stat-box{background:#0a1124;border:1px solid var(--line);border-radius:10px;padding:8px 5px;text-align:center}
+.stat-val{font-size:18px;font-weight:900;color:var(--gold)}
+.stat-lbl{font-size:10px;color:var(--muted);margin-top:2px}
+.az-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.az-cell{background:#0a1124;border:1px solid #243663;border-radius:7px;padding:4px 2px;text-align:center;font-size:10px;font-weight:800}
+.az-cell.lv1{background:#172554;border-color:#38bdf8;color:#bae6fd}
+.az-cell.lv2{background:#14532d;border-color:#22c55e;color:#bbf7d0}
+.az-cell.lv3{background:#713f12;border-color:#fbbf24;color:#fef08a}
+.lib-list{display:flex;flex-direction:column;gap:5px;max-height:260px;overflow-y:auto}
+.lib-item{background:#0a1124;border:1px solid #233560;border-radius:9px;padding:7px 9px;display:flex;align-items:center;justify-content:space-between;gap:6px}
+.lib-left{flex:1}
+.lib-en{font-size:13px;font-weight:800;color:#fff}
+.lib-zh{font-size:11px;color:var(--muted)}
+.log-row{background:#0a1124;border:1px solid #233560;border-radius:8px;padding:6px 8px;display:flex;justify-content:space-between;gap:6px;font-size:11px}
+textarea.box-in{width:100%;min-height:66px;background:#080e1f;border:1px solid var(--line);border-radius:8px;color:#fff;padding:7px;font-size:12px}
+.modal-foot{padding:9px 11px;background:#121d3b;border-top:1px solid var(--line);display:flex;gap:7px}
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- Top Bar -->
+  <div class="topbar">
+    <div class="brand">🌟 星座貓咪大戰</div>
+    <div class="top-right">
+      <div class="track-sw">
+        <button id="btnTrack5" onclick="setTrack('5yo')">5歲</button>
+        <button id="btnTrackG5" onclick="setTrack('g5')">五上</button>
+      </div>
+      <button class="icon-btn" id="btnPause" onclick="toggleManualPause()">⏸</button>
+      <button class="icon-btn gold" onclick="openWarRoom()">📊 戰情室</button>
+    </div>
+  </div>
+
+  <!-- HUD -->
+  <div class="hud">
+    <div class="speed-group" id="speedGroup">
+      <button data-spd="0.5" onclick="setSpeed(0.5)">0.5x</button>
+      <button data-spd="1" onclick="setSpeed(1)">1x</button>
+      <button data-spd="2" onclick="setSpeed(2)">2x</button>
+      <button data-spd="3" onclick="setSpeed(3)">3x</button>
+    </div>
+    <div class="hud-stats">
+      <span class="pill gold" id="hudDust">✨120</span>
+      <button class="pill btn" id="btnUpg" onclick="upgradeTower()">升(100)</button>
+      <span class="pill" id="hudTower">塔1000</span>
+      <span class="pill" id="hudStage">場1・波1</span>
+      <button class="laser-btn" id="btnLaser" onclick="openLaserModal()">雷射 0%</button>
+    </div>
+  </div>
+
+  <!-- Battlefield -->
+  <div class="stage-wrap">
+    <canvas id="battleCanvas" width="460" height="142"></canvas>
+    <div class="stage-banner" id="stageBanner">⏸ 戰場暫停中</div>
+  </div>
+
+  <!-- 12 Constellation Cats -->
+  <div class="cat-strip" id="catStrip"></div>
+
+  <!-- Pick Mode Banner (for 3-cat typing / 5-cat combo) -->
+  <div class="pick-panel" id="pickPanel">
+    <div class="pick-title" id="pickTitle">🎯 戰場暫停中！請點選 3 隻不重複星座貓咪免 CD 出陣</div>
+    <div class="pick-sub" id="pickSub">已選 0 / 3（點滿立刻全部上陣並恢復戰鬥）</div>
+  </div>
+
+  <!-- Mistake Warmup -->
+  <div class="warmup-bar" id="warmupBar">
+    <div class="warmup-text" id="warmupText">🌱 錯題暖身：目前無錯題，表現超棒！</div>
+    <button id="btnWarmup" onclick="toggleWarmup()">開始暖身</button>
+  </div>
+
+  <!-- Main Challenge Card -->
+  <div class="card">
+    <div class="mode-tabs" id="modeTabs">
+      <button data-m="queue" onclick="setMode('queue')">⏳ 一般排隊</button>
+      <button data-m="voice" onclick="setMode('voice')">🎙️ 雙向免CD</button>
+      <button data-m="typing" onclick="setMode('typing')">⌨️ 打字出3隻</button>
+      <button data-m="combo5" onclick="setMode('combo5')">⚡ 五連發特攻</button>
+    </div>
+
+    <div class="meta-row">
+      <div style="display:flex;gap:4px;flex-wrap:wrap;align-items:center">
+        <span class="tag" id="modeBadge">第1場・單數場</span>
+        <span class="tag gold" id="studyBadge">學 0 次</span>
+        <span class="tag" id="threshBadge" onclick="cycleThreshold()" style="cursor:pointer">門檻 60%</span>
+      </div>
+      <span class="pill" id="queueStat">英 0｜已出 0｜排隊 0</span>
+    </div>
+
+    <div class="meta-row">
+      <span id="targetCatInfo" style="font-weight:800;color:#fde68a">目標：🐑 牡羊盾 (READY)</span>
+      <span id="filterTag" style="color:var(--muted)">A-Z・自動調頻</span>
+    </div>
+
+    <div class="prompt-box">
+      <div class="prompt-main" id="promptMain">cat</div>
+      <div class="prompt-sub" id="promptSub">請選出對應的答案</div>
+      <div class="audio-row">
+        <button onclick="speakCurrentEn()">🔊 唸英文</button>
+        <button onclick="speakCurrentBoth()">🌐 中英連播</button>
+        <button onclick="nextChallenge(true)">🔀 換一題</button>
+      </div>
+    </div>
+
+    <!-- Mode 1: Options -->
+    <div class="opts-grid" id="optsGrid"></div>
+
+    <!-- Mode 2 & 4: Voice -->
+    <div class="voice-box" id="voiceBox">
+      <div class="action-row">
+        <button class="btn-primary" id="btnRec" onclick="startVoiceRec()">🎙️ 開始唸讀（免CD出兵）</button>
+        <button class="btn-danger" id="btnFallbackQueue" onclick="setMode('queue')">↩ 切回排隊</button>
+      </div>
+      <div class="input-row">
+        <input class="text-in" id="voiceManualIn" placeholder="備援手動輸入（英文或中文）">
+        <button class="btn-cyan" onclick="submitVoiceManual()">驗證</button>
+      </div>
+    </div>
+
+    <!-- Mode 3: Typing 3 Cats -->
+    <div class="type-box" id="typeBox">
+      <div class="input-row">
+        <input class="text-in" id="typeInput" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="打字輸入英文單字（打字時自動暫停）">
+        <button class="btn-cyan" onclick="submitTypingWord()">送出出3隻</button>
+      </div>
+      <div style="font-size:11px;color:#93c5fd">💡 打對後進入選角暫停，可免 CD 自選 3 隻不重複貓咪！</div>
+    </div>
+
+    <div class="status-msg" id="statusMsg">準備出擊！答對題目召喚星座貓咪守護星辰塔。</div>
+  </div>
+
+  <!-- G5 Grammar Card -->
+  <div class="gram-card" id="gramCard">
+    <div class="gram-head">
+      <span class="gram-title" id="gramTitle">🧩 五上文法小試（選項答對 +30✨ 並排隊出兵）</span>
+      <div class="gram-sw">
+        <button id="btnGramOpt" class="active" onclick="setGramMode('opt')">選項出兵</button>
+        <button id="btnGramType" onclick="setGramMode('type')">⌨️ 打字出3隻</button>
+        <button onclick="nextGrammar()">換句</button>
+      </div>
+    </div>
+    <div class="gram-q" id="gramQ">The cats ___ fast.</div>
+    <div class="opts-grid" id="gramOpts"></div>
+    <div class="input-row" id="gramTypeRow" style="display:none">
+      <input class="text-in" id="gramTypeIn" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="輸入空格單字（聚焦自動暫停）">
+      <button class="btn-cyan" onclick="submitGramType()">驗證出3隻</button>
+    </div>
+    <div class="status-msg" id="gramMsg">答對文法也會同步排隊派兵；切換打字模式可免 CD 自選 3 隻！</div>
+  </div>
+</div>
+
+<!-- War Room Modal -->
+<div class="modal" id="warRoomModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>📊 戰情室・暫停匯報所</h3>
+      <button class="icon-btn" onclick="closeWarRoom()">✕</button>
+    </div>
+    <div class="modal-tabs">
+      <button id="wrTabPrep" class="active" onclick="switchWrTab('prep')">⚔️ 整備</button>
+      <button id="wrTabReport" onclick="switchWrTab('report')">📈 戰報</button>
+      <button id="wrTabLib" onclick="switchWrTab('lib')">📚 圖鑑庫</button>
+    </div>
+    <div class="modal-body" id="wrBody"></div>
+    <div class="modal-foot">
+      <button class="btn-primary" onclick="closeWarRoom()">▶ 繼續戰鬥</button>
+      <button class="btn-danger" onclick="restartBattleFromWr()">↺ 重開本場</button>
+    </div>
+  </div>
+</div>
+
+<!-- Laser Ultimate Modal -->
+<div class="modal" id="laserModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>⚡ 星座雷射大絕（不限時語音門檻）</h3>
+      <button class="icon-btn" onclick="closeLaserModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="prompt-box">
+        <div class="prompt-main" id="laserSentence" style="font-size:19px">The brave knight has a shield.</div>
+        <div class="prompt-sub" id="laserZh">勇敢的騎士有盾牌。</div>
+        <div class="audio-row">
+          <button onclick="speakText(state.laserTarget.en,'en-US')">🔊 聽咒語示範</button>
+        </div>
+      </div>
+      <div class="action-row">
+        <button class="btn-primary" id="btnLaserRec" onclick="startLaserVoice()">🎙️ 開始詠唱發射雷射</button>
+      </div>
+      <div class="input-row">
+        <input class="text-in" id="laserManualIn" placeholder="麥克風異常時可手動輸入關鍵字">
+        <button class="btn-cyan" onclick="submitLaserManual()">驗證發射</button>
+      </div>
+      <div class="status-msg" id="laserStatus">戰場已完全暫停，唸對關鍵字達標立即發射貫穿全場的星座雷射！</div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ================= DATA BANKS (A-Z 26 + 100 Words + 30 Sentences + 16 Grammar) ================= */
+const CATS = [
+  {id:'aries',name:'牡羊盾',emoji:'🐑',cost:60,cd:3.2,hp:210,atk:18,spd:34,range:22,color:'#f87171',buff:'護盾+120'},
+  {id:'taurus',name:'金牛槌',emoji:'🐂',cost:90,cd:4.2,hp:320,atk:28,spd:26,range:24,color:'#fb923c',buff:'血量+15%'},
+  {id:'gemini',name:'雙子槍',emoji:'♊',cost:110,cd:4.0,hp:155,atk:24,spd:42,range:78,color:'#38bdf8',buff:'全體攻+30%'},
+  {id:'cancer',name:'巨蟹衛',emoji:'🦀',cost:120,cd:4.8,hp:380,atk:22,spd:24,range:24,color:'#ef4444',buff:'塔回血+80'},
+  {id:'leo',name:'獅子焰',emoji:'🦁',cost:150,cd:5.2,hp:260,atk:46,spd:36,range:32,color:'#facc15',buff:'爆擊+25%'},
+  {id:'virgo',name:'處女癒',emoji:'🧚',cost:130,cd:5.0,hp:170,atk:20,spd:32,range:86,color:'#4ade80',buff:'群體治療'},
+  {id:'libra',name:'天秤箭',emoji:'⚖️',cost:140,cd:4.6,hp:165,atk:34,spd:38,range:110,color:'#60a5fa',buff:'射程提升'},
+  {id:'scorpio',name:'天蠍毒',emoji:'🦂',cost:160,cd:5.5,hp:210,atk:44,spd:40,range:46,color:'#c084fc',buff:'破盾增傷'},
+  {id:'sagittarius',name:'射手狙',emoji:'🏹',cost:180,cd:5.8,hp:180,atk:56,spd:36,range:135,color:'#f472b6',buff:'遠距狙擊'},
+  {id:'capricorn',name:'摩羯岩',emoji:'🐐',cost:190,cd:6.0,hp:460,atk:34,spd:22,range:26,color:'#a8a29e',buff:'鋼鐵防線'},
+  {id:'aquarius',name:'水瓶冰',emoji:'🏺',cost:200,cd:6.2,hp:220,atk:40,spd:34,range:100,color:'#22d3ee',buff:'冰凍緩速'},
+  {id:'pisces',name:'雙魚浪',emoji:'🐟',cost:220,cd:6.5,hp:250,atk:52,spd:38,range:92,color:'#818cf8',buff:'星海浪潮'}
+];
+
+const AZ_LETTERS = [
+  'A|a /æ/|ant 螞蟻','B|b /b/|ball 球','C|c /k/|cat 貓','D|d /d/|dog 狗','E|e /ɛ/|egg 蛋',
+  'F|f /f/|fish 魚','G|g /g/|goat 山羊','H|h /h/|hat 帽子','I|i /ɪ/|ink 墨水','J|j /dʒ/|jam 果醬',
+  'K|k /k/|kite 風箏','L|l /l/|lion 獅子','M|m /m/|moon 月亮','N|n /n/|nose 鼻子','O|o /ɑ/|owl 貓頭鷹',
+  'P|p /p/|pig 豬','Q|q /kw/|queen 皇后','R|r /r/|run 跑','S|s /s/|sun 太陽','T|t /t/|tiger 老虎',
+  'U|u /ʌ/|under 在下面','V|v /v/|van 廂型車','W|w /w/|water 水','X|x /ks/|x-ray X光','Y|y /j/|yellow 黃色','Z|z /z/|zoo 動物園'
+].map(s=>{const [l,ph,ex]=s.split('|');return {id:'az_'+l.toLowerCase(),letter:l,en:l,phonics:ph,zh:ex};});
+
+// Exact 100 A-Z Words: en|zh|emoji|track(5yo/g5)
+const WORDS_100 = [
+  'ant|螞蟻|🐜|5yo','apple|蘋果|🍎|5yo','arm|手臂|💪|5yo','ask|詢問|🙋|g5',
+  'bag|書包|🎒|5yo','ball|球|⚽|5yo','bear|熊|🐻|5yo','bird|小鳥|🐦|5yo','book|書|📖|5yo',
+  'cake|蛋糕|🎂|5yo','car|汽車|🚗|5yo','cat|貓|🐱|5yo','clock|時鐘|⏰|g5','cup|杯子|🥤|5yo',
+  'dad|爸爸|👨|5yo','desk|書桌|🪑|g5','dog|狗|🐶|5yo','door|門|🚪|5yo','duck|鴨子|🦆|5yo',
+  'ear|耳朵|👂|5yo','egg|雞蛋|🥚|5yo','elephant|大象|🐘|g5','eye|眼睛|👀|5yo',
+  'face|臉|😊|5yo','fan|電風扇|🌀|g5','fish|魚|🐟|5yo','flower|花|🌸|5yo','frog|青蛙|🐸|5yo',
+  'game|遊戲|🎮|g5','girl|女孩|👧|5yo','goat|山羊|🐐|g5','green|綠色|💚|5yo',
+  'hand|手|✋|5yo','hat|帽子|👒|5yo','head|頭|🙂|5yo','home|家|🏠|5yo','horse|馬|🐴|g5',
+  'ice|冰塊|🧊|5yo','ink|墨水|🖋️|g5',
+  'jam|果醬|🍓|g5','jeep|吉普車|🚙|g5','jump|跳躍|🦘|5yo',
+  'key|鑰匙|🔑|g5','king|國王|👑|g5','kite|風箏|🪁|5yo','knight|騎士|🛡️|g5',
+  'lamp|檯燈|💡|g5','leaf|葉子|🍃|g5','leg|腿|🦵|5yo','lion|獅子|🦁|5yo',
+  'map|地圖|🗺️|g5','milk|牛奶|🥛|5yo','mom|媽媽|👩|5yo','monkey|猴子|🐵|5yo','moon|月亮|🌙|5yo',
+  'name|名字|🏷️|g5','nest|鳥巢|🪹|g5','night|夜晚|🌃|g5','nose|鼻子|👃|5yo',
+  'octopus|章魚|🐙|g5','open|打開|📂|5yo','orange|柳橙|🍊|5yo','owl|貓頭鷹|🦉|g5',
+  'panda|熊貓|🐼|5yo','pen|筆|🖊️|5yo','pig|豬|🐷|5yo','pizza|披薩|🍕|5yo','play|玩耍|🎠|5yo',
+  'queen|皇后|👸|g5','quick|快速的|⚡|g5',
+  'rabbit|兔子|🐰|5yo','rain|下雨|🌧️|5yo','red|紅色|❤️|5yo','robot|機器人|🤖|g5','run|跑步|🏃|5yo',
+  'school|學校|🏫|g5','sheep|綿羊|🐑|5yo','ship|大船|🚢|g5','shoe|鞋子|👟|5yo','star|星星|⭐|5yo','sun|太陽|☀️|5yo',
+  'table|桌子|🛋️|g5','tiger|老虎|🐯|5yo','time|時間|⏳|g5','train|火車|🚆|5yo','tree|樹|🌳|5yo',
+  'umbrella|雨傘|☂️|g5','uncle|叔叔|🧑|g5','under|在下面|⬇️|g5',
+  'van|廂型車|🚐|g5','violin|小提琴|🎻|g5',
+  'water|水|💧|5yo','whale|鯨魚|🐋|g5','window|窗戶|🪟|g5','wolf|狼|🐺|g5',
+  'xray|X光|🩻|g5',
+  'yellow|黃色|💛|5yo','yes|是的|✅|5yo',
+  'zebra|斑馬|🦓|g5','zoo|動物園|🦁|5yo'
+].map(s=>{const [en,zh,emoji,track]=s.split('|');return {id:'w_'+en,letter:en[0].toUpperCase(),en,zh,emoji,track};});
+
+// Exact 30 Sentences
+const SENTENCES_30 = [
+  'I see a cat.|我看到一隻貓。|5yo','It is a dog.|它是一隻狗。|5yo','I like red apples.|我喜歡紅蘋果。|5yo',
+  'Look at the sun.|看那顆太陽。|5yo','The frog can jump.|青蛙會跳。|5yo','This is my book.|這是我的書。|5yo',
+  'Good morning mom.|媽媽早安。|5yo','Open the blue door.|打開藍色的門。|5yo','I have a ball.|我有一顆球。|5yo',
+  'The bird can fly.|小鳥會飛。|5yo','Come and play now.|現在來玩吧。|5yo','Drink some cold water.|喝一點冷水。|5yo',
+  'Happy birthday to you.|祝你生日快樂。|5yo','That is a big lion.|那是一隻大獅子。|5yo','Good night little star.|晚安小星星。|5yo',
+  'The brave knight has a shield.|勇敢的騎士有盾牌。|g5','We go to school every morning.|我們每天早上去上學。|g5',
+  'Please put your pen on the desk.|請把你的筆放在桌上。|g5','My brother can play the violin.|我哥哥會拉小提琴。|g5',
+  'The fast rabbit runs in the rain.|跑得快的兔子在雨中奔跑。|g5','There is a cute panda at the zoo.|動物園裡有一隻可愛的熊貓。|g5',
+  'She likes to eat hot pizza.|她喜歡吃熱披薩。|g5','Look out the window at the moon.|往窗外看月亮。|g5',
+  'Take an umbrella when it rains.|下雨的時候要帶傘。|g5','The giant whale swims in the sea.|巨大的鯨魚在海裡游泳。|g5',
+  'What time does the train leave?|火車幾點出發？|g5','The yellow tiger sleeps under the tree.|黃色老虎在樹下睡覺。|g5',
+  'Our robot can help clean the room.|我們的機器人會幫忙打掃房間。|g5','The queen has a golden key.|皇后有一把金鑰匙。|g5',
+  'Let us protect the star castle together.|讓我們一起守護星辰城堡。|g5'
+].map((s,i)=>{const [en,zh,track]=s.split('|');return {id:'s_'+(i+1),en,zh,track};});
+
+// 16 G5 Grammar Items
+const GRAMMAR_16 = [
+  'The cats ___ fast.|are|am,is,are|複數名詞 cats 搭配 are',
+  'She ___ a red book.|has|have,has,having|第三人稱單數 She 用 has',
+  'I ___ to school every day.|go|go,goes,going|主詞 I 搭配原形動詞 go',
+  'He ___ playing a game.|is|am,is,are|單數 He 搭配 is',
+  'There ___ two dogs in the park.|are|is,are,am|複數 two dogs 用 There are',
+  'Do you ___ apples?|like|like,likes,liked|助動詞 Do 後面接原形動詞',
+  'The bird can ___ high.|fly|fly,flies,flying|情態動詞 can 後面接原形',
+  'This is ___ umbrella.|an|a,an,the|母音開頭 umbrella 用 an',
+  'My dad ___ milk every morning.|drinks|drink,drinks,drinking|第三人稱單數動詞加 s',
+  'We ___ happy today.|are|am,is,are|複數 We 搭配 are',
+  'Does she ___ a rabbit?|have|have,has,had|助動詞 Does 後面用原形 have',
+  'The cat sleeps ___ the tree.|under|under,into,over|在樹下用 under',
+  'Look at ___ stars in the sky.|those|this,that,those|複數名詞 stars 搭配 those',
+  'I ___ a student.|am|am,is,are|主詞 I 搭配 am',
+  'They ___ football after school.|play|play,plays,playing|複數 They 用原形動詞',
+  'What ___ is it now?|time|time,clock,watch|問時間固定用 What time'
+].map((s,i)=>{const [q,ans,opts,tip]=s.split('|');return {id:'gr_'+i,q,ans,opts:opts.split(','),tip};});
+
+// Accent & Homophone Tolerance Dictionaries
+const EN_TOLERANCE = {
+  duck:['talk','dark','dock','dog','tuck','buck','luck'],
+  cat:['cut','hat','ket','kit','cad'],
+  dog:['duck','dock','log','talk'],
+  book:['look','cook','back','buck','took'],
+  frog:['fog','flag','blog','rock','log'],
+  pig:['big','pick','peg','peak'],
+  pen:['pan','pain','pin','ten'],
+  run:['wrong','one','lung','sun'],
+  sun:['son','some','song','run'],
+  bag:['back','big','beg','bug'],
+  cup:['cap','cop','cut','up'],
+  hat:['hot','hit','cat','at'],
+  ship:['sheep','chip','shop'],
+  sheep:['ship','cheap','sleep'],
+  xray:['x ray','x-ray','ex ray','ray'],
+  knight:['night','nice','light'],
+  ant:['and','aunt','end'],
+  bear:['pear','beer','bare'],
+  ear:['year','here','hear'],
+  eye:['i','hi','high'],
+  red:['read','rat','led'],
+  tree:['three','free','tea'],
+  van:['fan','man','pan'],
+  yes:['yeah','yet','guess']
+};
+const ZH_TOLERANCE = {
+  '書':['書本','看書','一本書','叔','輸','樹','舒','蔬','疏','shu'],
+  '貓':['貓咪','小貓','毛','帽','茂'],
+  '狗':['狗狗','小狗','夠','購'],
+  '魚':['小魚','金魚','雨','語','玉','羽'],
+  '青蛙':['蛙','青花','清華'],
+  '鴨子':['鴨','小鴨','壓子','牙子'],
+  '小鳥':['鳥','鳥兒','小尿'],
+  '蘋果':['平果','平過'],
+  '球':['皮球','足球','求','秋'],
+  '手':['小手','首','守'],
+  '水':['喝水','開水','睡','誰'],
+  '太陽':['日','太羊','太亮'],
+  '星星':['星','新星','心心'],
+  '門':['大門','們','悶'],
+  '筆':['原子筆','鉛筆','比','鼻'],
+  '豬':['小豬','珠','朱','煮'],
+  '樹':['大樹','書','數','束'],
+  '花':['花朵','小花','畫','華'],
+  '熊':['小熊','大熊','雄','胸'],
+  '馬':['小馬','嗎','媽','碼'],
+  '羊':['綿羊','山羊','小羊','洋','陽'],
+  '蛋':['雞蛋','但','淡','彈'],
+  '冰塊':['冰','兵'],
+  '跑步':['跑','泡'],
+  '跳躍':['跳','條','調'],
+  '紅色':['紅','洪'],
+  '綠色':['綠','律','慮'],
+  '黃色':['黃','皇','王'],
+  '是的':['是','對','有']
+};
+
+/* ================= CORE STORE (Unified Cross-Game Ready Schema) ================= */
+const STORE_KEY = 'CATWAR_AZ_STORE_V1';
+const BASE_TIME_SCALE = 0.5; // New 1x = Old 0.5x
+
+function defaultProfile(){
+  return {totalPoints:0,totalStudyCount:0,progress:{},mistakes:{},sessions:[],customWords:[]};
+}
+function loadStore(){
+  try{
+    const raw = localStorage.getItem(STORE_KEY);
+    if(raw){
+      const d = JSON.parse(raw);
+      if(d && d.profiles && d.profiles['5yo'] && d.profiles['g5']) return d;
+    }
+  }catch(e){}
+  return {
+    version:1,
+    activeTrack:'5yo',
+    settings:{speed:1,voiceThreshold:60,azFilter:'ALL',autoWeight:true},
+    profiles:{'5yo':defaultProfile(),'g5':defaultProfile()}
+  };
+}
+let store = loadStore();
+function saveStore(){ try{localStorage.setItem(STORE_KEY,JSON.stringify(store));}catch(e){} }
+function curProf(){ return store.profiles[store.activeTrack]; }
+
+/* ================= GAME STATE ================= */
+const state = {
+  track: store.activeTrack || '5yo',
+  speed: store.settings.speed || 1,
+  voiceThreshold: store.settings.voiceThreshold || 60,
+  mode: 'queue', // queue | voice | typing | combo5
+  voiceDir: 'en2zh', // en2zh | zh2en
+  gramMode: 'opt', // opt | type
+  manualPaused: false,
+  warRoomOpen: false,
+  laserOpen: false,
+  voicePaused: false,
+  typingPaused: false,
+  warmupActive: false,
+  pickNeeded: 0,
+  pickedCats: [],
+
+  // Battle numbers
+  stage: 1,
+  wave: 1,
+  stardust: 120,
+  towerLevel: 1,
+  towerHp: 1000,
+  towerMaxHp: 1000,
+  enemyHp: 1200,
+  enemyMaxHp: 1200,
+  laserCharge: 0,
+  selectedCat: 0,
+  catCDs: CATS.map(()=>0),
+  deployQueue: [],
+  qAnswered: 0,
+  qDeployed: 0,
+  sessionPoints: 0,
+  sessionStudy: 0,
+  sessionMiss: 0,
+
+  // Entities
+  allies: [],
+  enemies: [],
+  floats: [],
+  flashes: [],
+  laserBeamT: 0,
+  spawnTimer: 1.5,
+  dustTimer: 0,
+
+  // Current Challenge
+  currentWord: null,
+  currentSentence: null,
+  currentGrammar: null,
+  laserTarget: SENTENCES_30[0],
+  voiceFailStreak: 0,
+  wrTab: 'prep',
+  libSub: 'words',
+  libFilter: 'all'
+};
+
+function isBattlePaused(){
+  return state.manualPaused || state.warRoomOpen || state.laserOpen || state.voicePaused || state.typingPaused || state.pickNeeded > 0;
+}
+
+/* ================= 3-LAYER AUDIO ENGINE & VOICE LIFECYCLE ================= */
+let playToken = 0;
+let currentAudio = null;
+let activeRec = null;
+let voiceStartTimer = null;
+
+function stopAudio(){
+  playToken++;
+  if(currentAudio){
+    try{currentAudio.pause();currentAudio.src='';}catch(e){}
+    currentAudio = null;
+  }
+  try{ if(window.speechSynthesis) window.speechSynthesis.cancel(); }catch(e){}
+}
+function stopVoiceRec(){
+  if(voiceStartTimer){ clearTimeout(voiceStartTimer); voiceStartTimer = null; }
+  if(activeRec){
+    try{ activeRec.onresult=null; activeRec.onerror=null; activeRec.onend=null; activeRec.abort(); }catch(e){}
+    activeRec = null;
+  }
+  const b = document.getElementById('btnRec');
+  if(b){ b.classList.remove('listening'); b.textContent = state.mode==='combo5' ? '🎙️ 開始詠唱咒語（五連發）' : '🎙️ 開始唸讀（免CD出兵）'; }
+  const lb = document.getElementById('btnLaserRec');
+  if(lb){ lb.classList.remove('listening'); lb.textContent = '🎙️ 開始詠唱發射雷射'; }
+}
+
+function playUrl(url, token){
+  return new Promise((res,rej)=>{
+    if(token !== playToken) return rej('stale');
+    const a = new Audio();
+    a.referrerPolicy = 'no-referrer';
+    a.src = url;
+    currentAudio = a;
+    a.onended = ()=>res();
+    a.onerror = ()=>rej('err');
+    a.play().catch(()=>rej('playfail'));
+  });
+}
+async function speakText(text, lang='en-US'){
+  stopAudio();
+  const tk = playToken;
+  const tl = lang.startsWith('zh') ? 'zh-TW' : 'en';
+  const gUrl = `https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=${tl}&q=${encodeURIComponent(text)}`;
+  try{
+    await playUrl(gUrl, tk);
+    return;
+  }catch(e){ if(tk !== playToken) return; }
+
+  // Layer 2: dictionaryapi.dev for single English words
+  if(tl==='en' && /^[a-zA-Z]+$/.test(text.trim())){
+    try{
+      const r = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(text.trim().toLowerCase())}`);
+      if(tk !== playToken) return;
+      const j = await r.json();
+      const ph = (j[0]?.phonetics||[]).find(p=>p.audio);
+      if(ph && ph.audio){ await playUrl(ph.audio, tk); return; }
+    }catch(e){ if(tk !== playToken) return; }
+  }
+
+  // Layer 3: speechSynthesis
+  try{
+    if(window.speechSynthesis && tk === playToken){
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = lang;
+      u.rate = tl==='en' ? 0.9 : 1.0;
+      window.speechSynthesis.speak(u);
+    }
+  }catch(e){}
+}
+function speakCurrentEn(){
+  const txt = state.mode==='combo5' ? state.currentSentence.en : state.currentWord.en;
+  speakText(txt,'en-US');
+}
+async function speakCurrentBoth(){
+  const en = state.mode==='combo5' ? state.currentSentence.en : state.currentWord.en;
+  const zh = state.mode==='combo5' ? state.currentSentence.zh : state.currentWord.zh;
+  await speakText(en,'en-US');
+  const tk = playToken;
+  setTimeout(()=>{ if(tk===playToken) speakText(zh,'zh-TW'); }, 350);
+}
+
+/* ================= VOICE MATCHING ENGINE (60% Default + Echo Filter) ================= */
+function normEn(s){ return (s||'').toLowerCase().replace(/[^a-z0-9\s]/g,' ').replace(/\s+/g,' ').trim(); }
+function phoneticSkeleton(w){
+  return w.toLowerCase().replace(/[^a-z]/g,'')
+    .replace(/ph/g,'f').replace(/ck/g,'k').replace(/th/g,'s')
+    .replace(/[dt]/g,'t').replace(/[bp]/g,'p').replace(/[gk]/g,'k')
+    .replace(/[vf]/g,'f').replace(/[rl]/g,'l').replace(/[sz]/g,'s')
+    .replace(/[aeiouy]+/g,'a').replace(/(.)\1+/g,'$1');
+}
+function levenshtein(a,b){
+  const m=a.length,n=b.length;
+  if(!m) return n; if(!n) return m;
+  const dp = Array.from({length:m+1},(_,i)=>[i,...Array(n).fill(0)]);
+  for(let j=1;j<=n;j++) dp[0][j]=j;
+  for(let i=1;i<=m;i++){
+    for(let j=1;j<=n;j++){
+      dp[i][j]=a[i-1]===b[j-1]?dp[i-1][j-1]:1+Math.min(dp[i-1][j],dp[i][j-1],dp[i-1][j-1]);
+    }
+  }
+  return dp[m][n];
+}
+function simScore(a,b){
+  if(!a || !b) return 0;
+  if(a===b) return 100;
+  const d = levenshtein(a,b);
+  return Math.max(0, Math.round((1 - d / Math.max(a.length,b.length)) * 100));
+}
+
+function evaluateEnglishWord(candidates, targetEn){
+  const tgt = normEn(targetEn);
+  const alts = EN_TOLERANCE[tgt] || [];
+  let best = {score:0, heard:candidates[0]||''};
+  for(const raw of candidates){
+    const h = normEn(raw);
+    if(!h) continue;
+    const tokens = h.split(' ');
+    for(const tk of [h, ...tokens]){
+      let sc = 0;
+      if(tk === tgt) sc = 100;
+      else if(alts.includes(tk)) sc = 85;
+      else {
+        const s1 = simScore(tk, tgt);
+        const s2 = simScore(phoneticSkeleton(tk), phoneticSkeleton(tgt));
+        sc = Math.max(s1, Math.round(s2 * 0.92));
+      }
+      if(sc > best.score) best = {score:sc, heard:raw};
+    }
+  }
+  return best;
+}
+
+function evaluateChinese(candidates, targetZh, promptEn){
+  // Strict pure-English echo filter in zh-TW mode
+  const allPureEn = candidates.length > 0 && candidates.every(c => /^[a-zA-Z\s\-']+$/.test((c||'').trim()));
+  const hasPromptEcho = candidates.some(c => normEn(c).includes(normEn(promptEn)));
+  if(allPureEn || hasPromptEcho){
+    // Allow pinyin only if explicitly in ZH_TOLERANCE (e.g., 'shu')
+    const alts = ZH_TOLERANCE[targetZh] || [];
+    const matchedAlt = candidates.find(c => alts.includes(c.trim().toLowerCase()));
+    if(!matchedAlt) return {echo:true, score:0, heard:candidates[0]||''};
+  }
+
+  const tgtClean = targetZh.replace(/[，。！？\s]/g,'');
+  const alts = ZH_TOLERANCE[tgtClean] || [];
+  let best = {echo:false, score:0, heard:candidates[0]||''};
+
+  for(const raw of candidates){
+    const h = (raw||'').trim().replace(/[，。！？\s]/g,'');
+    if(!h) continue;
+    let sc = 0;
+    if(h === tgtClean || h.includes(tgtClean)) sc = 100;
+    else if(alts.some(a => h.toLowerCase().includes(a.toLowerCase()))) sc = 85;
+    else {
+      // Partial character overlap for multi-char Chinese
+      let hit = 0;
+      for(const ch of tgtClean){ if(h.includes(ch)) hit++; }
+      if(hit > 0) sc = Math.max(70, Math.round((hit / tgtClean.length) * 100));
+      else sc = simScore(h, tgtClean);
+    }
+    if(sc > best.score) best = {echo:false, score:sc, heard:raw};
+  }
+  return best;
+}
+
+function evaluateSentence(candidates, targetSentence){
+  const stop = new Set(['a','an','the','is','are','am','to','at','in','on','of']);
+  const tgtWords = normEn(targetSentence).split(' ').filter(Boolean);
+  const keyWords = tgtWords.filter(w=>!stop.has(w));
+  const checkList = keyWords.length ? keyWords : tgtWords;
+  let best = {score:0, heard:candidates[0]||''};
+
+  for(const raw of candidates){
+    const h = normEn(raw);
+    if(!h) continue;
+    const hTokens = h.split(' ');
+    let matched = 0;
+    for(const kw of checkList){
+      const ev = evaluateEnglishWord(hTokens, kw);
+      if(ev.score >= 65) matched++;
+    }
+    const kwRatio = Math.round((matched / checkList.length) * 100);
+    const fullSim = simScore(h, normEn(targetSentence));
+    const sc = Math.max(kwRatio, fullSim);
+    if(sc > best.score) best = {score:sc, heard:raw};
+  }
+  return best;
+}
+
+function runSpeechRecognition(lang, onResultCb, onErrorCb){
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!SR){ onErrorCb('no-api','瀏覽器不支援語音辨識，請改用下方手動輸入或獨立 Chrome'); return; }
+  stopAudio();
+  stopVoiceRec();
+  // 450ms buffer to eliminate speaker echo before opening mic
+  voiceStartTimer = setTimeout(()=>{
+    voiceStartTimer = null;
+    try{
+      const rec = new SR();
+      activeRec = rec;
+      rec.lang = lang;
+      rec.continuous = false;
+      rec.interimResults = false;
+      rec.maxAlternatives = 5;
+      let handled = false;
+      rec.onresult = (ev)=>{
+        handled = true;
+        const last = ev.results[ev.results.length - 1];
+        const cands = [];
+        for(let i=0;i<last.length;i++) cands.push(last[i].transcript);
+        stopVoiceRec();
+        onResultCb(cands);
+      };
+      rec.onerror = (ev)=>{
+        handled = true;
+        stopVoiceRec();
+        onErrorCb(ev.error||'unknown', `收音錯誤碼：${ev.error||'unknown'}`);
+      };
+      rec.onend = ()=>{
+        if(!handled){ stopVoiceRec(); onErrorCb('no-speech','未偵測到語音，請靠近麥克風再試一次'); }
+      };
+      rec.start();
+    }catch(err){
+      stopVoiceRec();
+      onErrorCb('start-fail', '啟動麥克風失敗：' + err.message);
+    }
+  }, 450);
+}
+
+/* ================= LEARNING PROGRESS & FREQUENCY WEIGHTING ================= */
+function getAllWords(){
+  const custom = (curProf().customWords || []).map(w=>({
+    id:'c_'+w.en, letter:(w.en[0]||'A').toUpperCase(), en:w.en, zh:w.zh, emoji:'📝', track:state.track
+  }));
+  return [...WORDS_100, ...custom];
+}
+function getPoolWords(){
+  const prof = curProf();
+  let list = getAllWords();
+  // Warmup filter
+  if(state.warmupActive){
+    const mIds = Object.keys(prof.mistakes).filter(id => prof.mistakes[id] > 0);
+    const mWords = list.filter(w => mIds.includes(w.id));
+    if(mWords.length) return mWords;
+    state.warmupActive = false;
+  }
+  // A-Z filter
+  if(store.settings.azFilter && store.settings.azFilter !== 'ALL'){
+    const byAz = list.filter(w => w.letter === store.settings.azFilter);
+    if(byAz.length) list = byAz;
+  } else if(state.track === '5yo'){
+    const t5 = list.filter(w => w.track === '5yo');
+    if(t5.length) list = t5;
+  }
+  return list;
+}
+function pickWeightedWord(excludeId){
+  const list = getPoolWords();
+  const prof = curProf();
+  const pool = list.length > 1 ? list.filter(w=>w.id !== excludeId) : list;
+  if(!store.settings.autoWeight) return pool[Math.floor(Math.random()*pool.length)];
+  // Lower learning count = higher frequency weight
+  const weights = pool.map(w=>{
+    const c = prof.progress[w.id]?.count || 0;
+    const m = prof.mistakes[w.id] || 0;
+    return (1 / (1 + c * 0.65)) + (m > 0 ? 1.2 : 0);
+  });
+  const total = weights.reduce((a,b)=>a+b,0);
+  let r = Math.random() * total;
+  for(let i=0;i<pool.length;i++){
+    r -= weights[i];
+    if(r <= 0) return pool[i];
+  }
+  return pool[0];
+}
+function recordSuccess(itemId, pts, isWarmupHit=false){
+  const prof = curProf();
+  if(!prof.progress[itemId]) prof.progress[itemId] = {count:0, points:0};
+  prof.progress[itemId].count += 1;
+  prof.progress[itemId].points += pts;
+  prof.totalPoints += pts;
+  prof.totalStudyCount += 1;
+  state.sessionPoints += pts;
+  state.sessionStudy += 1;
+  state.laserCharge = Math.min(100, state.laserCharge + 15);
+  if(prof.mistakes[itemId] && prof.mistakes[itemId] > 0){
+    prof.mistakes[itemId] = Math.max(0, prof.mistakes[itemId] - 1);
+    if(prof.mistakes[itemId] === 0) delete prof.mistakes[itemId];
+  }
+  saveStore();
+  renderWarmup();
+  updateHUD();
+}
+function recordMistake(itemId){
+  const prof = curProf();
+  prof.mistakes[itemId] = 2; // Needs 2 hits to clear
+  state.sessionMiss += 1;
+  saveStore();
+  renderWarmup();
+}
+function logSession(resultLabel){
+  if(state.sessionStudy === 0 && state.sessionPoints === 0) return;
+  const prof = curProf();
+  prof.sessions.unshift({
+    ts: new Date().toLocaleString('zh-TW',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}),
+    stage: state.stage,
+    result: resultLabel,
+    pts: state.sessionPoints,
+    study: state.sessionStudy,
+    miss: state.sessionMiss
+  });
+  if(prof.sessions.length > 15) prof.sessions.length = 15;
+  saveStore();
+}
+
+/* ================= CHALLENGE FLOW & UI ================= */
+function setStatus(msg, cls=''){
+  const el = document.getElementById('statusMsg');
+  el.textContent = msg;
+  el.className = 'status-msg ' + cls;
+}
+function nextChallenge(forceNew=false){
+  stopVoiceRec();
+  state.voiceFailStreak = 0;
+  if(!state.currentWord || forceNew){
+    state.currentWord = pickWeightedWord(state.currentWord?.id);
+  }
+  if(!state.currentSentence || forceNew){
+    const sPool = SENTENCES_30.filter(s => state.track==='5yo' ? s.track==='5yo' : true);
+    state.currentSentence = sPool[Math.floor(Math.random()*sPool.length)];
+  }
+  if(state.mode === 'voice'){
+    state.voiceDir = state.voiceDir === 'en2zh' ? 'zh2en' : 'en2zh';
+  }
+  renderChallenge();
+  // Auto play English audio in queue/typing/combo5 or en2zh
+  if(state.mode==='queue' || state.mode==='combo5' || (state.mode==='voice' && state.voiceDir==='en2zh')){
+    speakCurrentEn();
+  }
+}
+
+function renderChallenge(){
+  const w = state.currentWord;
+  const s = state.currentSentence;
+  const prof = curProf();
+  const isEvenStage = state.stage % 2 === 0;
+  const cnt = state.mode==='combo5' ? (prof.progress[s.id]?.count||0) : (prof.progress[w.id]?.count||0);
+
+  document.querySelectorAll('#modeTabs button').forEach(b=>b.classList.toggle('active', b.dataset.m===state.mode));
+  document.getElementById('studyBadge').textContent = `學 ${cnt} 次`;
+  document.getElementById('threshBadge').textContent = `門檻 ${state.voiceThreshold}%`;
+  document.getElementById('filterTag').textContent = (store.settings.azFilter==='ALL'?'A-Z':store.settings.azFilter) + (store.settings.autoWeight?'・自動調頻':'・隨機');
+  document.getElementById('queueStat').textContent = `英 ${state.qAnswered}｜已出 ${state.qDeployed}｜排隊 ${state.deployQueue.length}`;
+
+  const cat = CATS[state.selectedCat];
+  const cd = state.catCDs[state.selectedCat];
+  document.getElementById('targetCatInfo').textContent = `目標：${cat.emoji} ${cat.name} (${cd<=0?'READY':cd.toFixed(1)+'s'})`;
+
+  const pMain = document.getElementById('promptMain');
+  const pSub = document.getElementById('promptSub');
+  const optsGrid = document.getElementById('optsGrid');
+  const voiceBox = document.getElementById('voiceBox');
+  const typeBox = document.getElementById('typeBox');
+  const modeBadge = document.getElementById('modeBadge');
+
+  optsGrid.style.display = 'none';
+  voiceBox.classList.remove('show');
+  typeBox.classList.remove('show');
+
+  if(state.mode === 'queue'){
+    optsGrid.style.display = 'grid';
+    if(isEvenStage){
+      modeBadge.textContent = `第${state.stage}場・雙數場(聽音選義)`;
+      pMain.textContent = '🔊 聽音辨字';
+      pSub.textContent = '聽發音選出對應的中文意思';
+    } else {
+      modeBadge.textContent = `第${state.stage}場・單數場(看中選英)`;
+      pMain.textContent = `${w.emoji} ${w.zh}`;
+      pSub.textContent = '選出對應的英文單字（答對自動排隊出兵）';
+    }
+    const all = getAllWords().filter(x=>x.id !== w.id);
+    const distractors = [];
+    while(distractors.length < 2 && all.length){
+      const idx = Math.floor(Math.random()*all.length);
+      distractors.push(all.splice(idx,1)[0]);
+    }
+    const choices = [w, ...distractors].sort(()=>Math.random()-0.5);
+    optsGrid.innerHTML = '';
+    choices.forEach(ch=>{
+      const b = document.createElement('button');
+      b.className = 'opt-btn';
+      b.textContent = isEvenStage ? `${ch.emoji} ${ch.zh}` : ch.en;
+      b.onclick = ()=>handleQueueOption(ch.id === w.id, b);
+      optsGrid.appendChild(b);
+    });
+  } else if(state.mode === 'voice'){
+    voiceBox.classList.add('show');
+    if(state.voiceDir === 'en2zh'){
+      modeBadge.textContent = '🎙️ 看英唸中 (免CD)';
+      pMain.textContent = w.en;
+      pSub.textContent = '請唸出對應的中文意思 (zh-TW)';
+    } else {
+      modeBadge.textContent = '🎙️ 看中唸英 (免CD)';
+      pMain.textContent = `${w.emoji} ${w.zh}`;
+      pSub.textContent = '請唸出對應的英文單字 (en-US)';
+    }
+    document.getElementById('btnRec').textContent = '🎙️ 開始唸讀（免CD出兵）';
+    document.getElementById('voiceManualIn').value = '';
+  } else if(state.mode === 'typing'){
+    typeBox.classList.add('show');
+    modeBadge.textContent = '⌨️ 打字拼寫 (免CD出3隻)';
+    pMain.textContent = `${w.emoji} ${w.zh}`;
+    pSub.textContent = `提示：${w.en[0].toUpperCase()} _ _ （共 ${w.en.length} 字母，不顯示選項）`;
+    document.getElementById('typeInput').value = '';
+  } else if(state.mode === 'combo5'){
+    voiceBox.classList.add('show');
+    modeBadge.textContent = '⚡ 五連發特攻 (自選5隻)';
+    pMain.textContent = s.en;
+    pSub.textContent = `${s.zh}（唸對達標暫停選 5 隻免CD齊發）`;
+    document.getElementById('btnRec').textContent = '🎙️ 開始詠唱咒語（五連發）';
+    document.getElementById('voiceManualIn').value = '';
+  }
+}
+
+function handleQueueOption(isCorrect, btn){
+  const w = state.currentWord;
+  if(isCorrect){
+    btn.classList.add('ok');
+    const pts = (state.stage % 2 === 0) ? 15 : 10;
+    recordSuccess(w.id, pts);
+    state.stardust += 35;
+    enqueueCat(state.selectedCat, false);
+    setStatus(`✅ 答對「${w.en} / ${w.zh}」+${pts}分・+${35}✨！已加入出兵排隊`, 'ok');
+    setTimeout(()=>nextChallenge(true), 320);
+  } else {
+    btn.classList.add('bad');
+    recordMistake(w.id);
+    setStatus(`❌ 正解是「${w.en}（${w.zh}）」，已加入錯題暖身`, 'bad');
+    speakCurrentEn();
+  }
+}
+
+function startVoiceRec(){
+  if(state.track === '5yo') state.voicePaused = true;
+  updateStageBanner();
+  const isEnTarget = (state.mode === 'combo5') || (state.voiceDir === 'zh2en');
+  const lang = isEnTarget ? 'en-US' : 'zh-TW';
+  const b = document.getElementById('btnRec');
+  b.classList.add('listening');
+  b.textContent = '🔴 準備收音中（請說話）...';
+  setStatus(`🎙️ 已停止播音並緩衝 450ms，請唸出${isEnTarget?'英文':'中文'}...`, 'warn');
+
+  runSpeechRecognition(lang, (cands)=>{
+    verifyVoiceCandidates(cands);
+  }, (code, msg)=>{
+    state.voiceFailStreak++;
+    setStatus(`⚠️ ${msg}（可重試或點「↩ 切回排隊」）`, 'warn');
+  });
+}
+
+function submitVoiceManual(){
+  const val = document.getElementById('voiceManualIn').value.trim();
+  if(!val) return;
+  verifyVoiceCandidates([val], true);
+}
+
+function verifyVoiceCandidates(cands, isManual=false){
+  if(state.mode === 'combo5'){
+    const s = state.currentSentence;
+    const res = evaluateSentence(cands, s.en);
+    if(res.score >= state.voiceThreshold || (isManual && normEn(cands[0]) === normEn(s.en))){
+      state.voicePaused = false;
+      recordSuccess(s.id, 40);
+      state.stardust += 60;
+      setStatus(`⚡ 咒語通過（相似度 ${res.score}% ≥ ${state.voiceThreshold}%）！請在上方選 5 隻不重複貓咪！`, 'ok');
+      enterPickMode(5);
+      nextChallenge(true);
+    } else {
+      state.voiceFailStreak++;
+      setStatus(`❌ 咒語未達標（聽到「${res.heard}」・相似度 ${res.score}% < ${state.voiceThreshold}%）`, 'bad');
+    }
+    return;
+  }
+
+  const w = state.currentWord;
+  if(state.voiceDir === 'en2zh'){
+    const res = evaluateChinese(cands, w.zh, w.en);
+    if(res.echo){
+      // Never pollute mistakes on English echo!
+      setStatus(`⚠️ 偵測到英文回音／語系未切（聽到「${res.heard}」），請唸中文「${w.zh}」（不計入錯題）`, 'warn');
+      return;
+    }
+    if(res.score >= state.voiceThreshold){
+      state.voicePaused = false;
+      recordSuccess(w.id, 25);
+      state.stardust += 45;
+      enqueueCat(state.selectedCat, true);
+      setStatus(`✅ 免CD出兵！聽到「${res.heard}」（相似度 ${res.score}% ≥ ${state.voiceThreshold}%）+25分`, 'ok');
+      nextChallenge(true);
+    } else {
+      state.voiceFailStreak++;
+      recordMistake(w.id);
+      setStatus(`❌ 未通過（聽到「${res.heard}」・相似度 ${res.score}% < ${state.voiceThreshold}%，目標「${w.zh}」）`, 'bad');
+    }
+  } else {
+    const res = evaluateEnglishWord(cands, w.en);
+    if(res.score >= state.voiceThreshold){
+      state.voicePaused = false;
+      recordSuccess(w.id, 25);
+      state.stardust += 45;
+      enqueueCat(state.selectedCat, true);
+      setStatus(`✅ 免CD出兵！聽到「${res.heard}」（相似度 ${res.score}% ≥ ${state.voiceThreshold}%）+25分`, 'ok');
+      nextChallenge(true);
+    } else {
+      state.voiceFailStreak++;
+      recordMistake(w.id);
+      setStatus(`❌ 未通過（聽到「${res.heard}」・相似度 ${res.score}% < ${state.voiceThreshold}%，目標「${w.en}」）`, 'bad');
+    }
+  }
+  updateStageBanner();
+}
+
+function submitTypingWord(){
+  const inp = document.getElementById('typeInput');
+  const val = normEn(inp.value);
+  const w = state.currentWord;
+  if(!val) return;
+  if(val === normEn(w.en)){
+    inp.blur();
+    state.typingPaused = false;
+    recordSuccess(w.id, 30);
+    state.stardust += 50;
+    setStatus(`⌨️ 拼字全對「${w.en}」！+30分，請任選 3 隻不重複貓咪免 CD 出陣！`, 'ok');
+    enterPickMode(3);
+    nextChallenge(true);
+  } else {
+    recordMistake(w.id);
+    setStatus(`❌ 拼錯囉！你輸入「${val}」，提示首字 ${w.en[0].toUpperCase()}（共 ${w.en.length} 字母）`, 'bad');
+    speakCurrentEn();
+  }
+}
+
+/* ================= G5 GRAMMAR (Option Deploy + Typing 3-Cat Mode) ================= */
+function setGramMode(m){
+  state.gramMode = m;
+  document.getElementById('btnGramOpt').classList.toggle('active', m==='opt');
+  document.getElementById('btnGramType').classList.toggle('active', m==='type');
+  document.getElementById('gramTitle').textContent = m==='opt'
+    ? '🧩 五上文法小試（答對 +30✨ 並排隊出兵）'
+    : '⌨️ 五上文法打字（免選項・答對免CD自選3隻）';
+  renderGrammar();
+}
+function nextGrammar(){
+  const pool = GRAMMAR_16.filter(g => g.id !== state.currentGrammar?.id);
+  state.currentGrammar = pool[Math.floor(Math.random()*pool.length)];
+  renderGrammar();
+}
+function renderGrammar(){
+  const g = state.currentGrammar;
+  if(!g) return;
+  document.getElementById('gramQ').textContent = g.q;
+  const optBox = document.getElementById('gramOpts');
+  const typeRow = document.getElementById('gramTypeRow');
+  if(state.gramMode === 'opt'){
+    optBox.style.display = 'grid';
+    typeRow.style.display = 'none';
+    optBox.innerHTML = '';
+    g.opts.forEach(o=>{
+      const b = document.createElement('button');
+      b.className = 'opt-btn';
+      b.textContent = o;
+      b.onclick = ()=>{
+        if(o === g.ans){
+          b.classList.add('ok');
+          recordSuccess(g.id, 15);
+          state.stardust += 30;
+          enqueueCat(state.selectedCat, false); // Fixed: Grammar option properly deploys via CD queue!
+          setGramMsg(`✅ 文法答對「${g.ans}」！+30✨・+15分，已派 ${CATS[state.selectedCat].name} 進場！`, 'ok');
+          setTimeout(nextGrammar, 420);
+        } else {
+          b.classList.add('bad');
+          setGramMsg(`❌ 再想想！提示：${g.tip}`, 'bad');
+        }
+      };
+      optBox.appendChild(b);
+    });
+  } else {
+    optBox.style.display = 'none';
+    typeRow.style.display = 'flex';
+    document.getElementById('gramTypeIn').value = '';
+  }
+}
+function submitGramType(){
+  const inp = document.getElementById('gramTypeIn');
+  const val = normEn(inp.value);
+  const g = state.currentGrammar;
+  if(!val) return;
+  if(val === normEn(g.ans)){
+    inp.blur();
+    state.typingPaused = false;
+    recordSuccess(g.id, 30);
+    state.stardust += 45;
+    setGramMsg(`⌨️ 文法打字全對「${g.ans}」！進入選角暫停，任選 3 隻貓咪免 CD 出陣！`, 'ok');
+    enterPickMode(3);
+    nextGrammar();
+  } else {
+    setGramMsg(`❌ 還沒對喔！提示：${g.tip}`, 'bad');
+  }
+}
+function setGramMsg(msg, cls=''){
+  const el = document.getElementById('gramMsg');
+  el.textContent = msg;
+  el.className = 'status-msg ' + cls;
+}
+
+/* ================= PICK MODE (3-Cat Typing / 5-Cat Combo) ================= */
+function enterPickMode(count){
+  state.pickNeeded = count;
+  state.pickedCats = [];
+  updatePickUI();
+  renderCatStrip();
+  updateStageBanner();
+}
+function updatePickUI(){
+  const p = document.getElementById('pickPanel');
+  if(state.pickNeeded > 0){
+    p.classList.add('show');
+    document.getElementById('pickTitle').textContent = `🎯 戰場暫停中！請點選 ${state.pickNeeded} 隻不重複貓咪免 CD 出陣`;
+    document.getElementById('pickSub').textContent = `已選 ${state.pickedCats.length} / ${state.pickNeeded}（點滿立刻全部上陣並恢復戰鬥）`;
+  } else {
+    p.classList.remove('show');
+  }
+}
+function onCatClick(idx){
+  if(state.pickNeeded > 0){
+    const pos = state.pickedCats.indexOf(idx);
+    if(pos >= 0){
+      state.pickedCats.splice(pos, 1);
+    } else {
+      state.pickedCats.push(idx);
+      if(state.pickedCats.length >= state.pickNeeded){
+        const chosen = [...state.pickedCats];
+        state.pickNeeded = 0;
+        state.pickedCats = [];
+        chosen.forEach((cIdx, k)=> setTimeout(()=>spawnAlly(cIdx, true), k*70));
+        setStatus(`🚀 特攻齊發！${chosen.map(i=>CATS[i].name).join('、')} 免 CD 上陣！`, 'ok');
+      }
+    }
+    updatePickUI();
+    renderCatStrip();
+    updateStageBanner();
+    return;
+  }
+  state.selectedCat = idx;
+  renderCatStrip();
+  renderChallenge();
+}
+
+/* ================= DEPLOY QUEUE & BATTLE ENGINE ================= */
+function enqueueCat(catIdx, ignoreCD=false){
+  state.qAnswered++;
+  if(ignoreCD){
+    // Also deduct 1 queued slot if pending
+    if(state.deployQueue.length > 0) state.deployQueue.shift();
+    spawnAlly(catIdx, true);
+  } else {
+    state.deployQueue.push(catIdx);
+    processDeployQueue();
+  }
+  document.getElementById('queueStat').textContent = `英 ${state.qAnswered}｜已出 ${state.qDeployed}｜排隊 ${state.deployQueue.length}`;
+  renderCatStrip();
+}
+
+function processDeployQueue(){
+  if(!state.deployQueue.length) return;
+  const nextIdx = state.deployQueue[0];
+  if(state.catCDs[nextIdx] <= 0){
+    state.deployQueue.shift();
+    spawnAlly(nextIdx, false);
+    document.getElementById('queueStat').textContent = `英 ${state.qAnswered}｜已出 ${state.qDeployed}｜排隊 ${state.deployQueue.length}`;
+    renderCatStrip();
+  }
+}
+
+function spawnAlly(catIdx, ignoreCD){
+  const c = CATS[catIdx];
+  if(!ignoreCD) state.catCDs[catIdx] = c.cd;
+  state.qDeployed++;
+  const dmgBoost = 1 + (state.towerLevel - 1) * 0.12;
+  state.allies.push({
+    x: 56 + Math.random()*10,
+    y: 82 + (Math.random()*26 - 13),
+    hp: c.hp * dmgBoost,
+    maxHp: c.hp * dmgBoost,
+    atk: c.atk * dmgBoost,
+    spd: c.spd,
+    range: c.range,
+    atkCd: 0,
+    emoji: c.emoji,
+    color: c.color
+  });
+  // Visible spawn flash + micro knockback on enemies hugging player tower
+  state.flashes.push({x:62, y:85, r:10, life:0.35, color:c.color});
+  state.enemies.forEach(e=>{ if(e.x < 115) e.x += 18; });
+  state.floats.push({x:66, y:56, text:`${c.emoji}出擊!`, color:'#fde047', life:0.9});
+}
+
+function spawnEnemy(){
+  const isBoss = state.wave % 5 === 0;
+  const scale = 1 + (state.stage - 1) * 0.28 + (state.wave - 1) * 0.08;
+  state.enemies.push({
+    x: 404,
+    y: 82 + (Math.random()*24 - 12),
+    hp: (isBoss ? 360 : 120) * scale,
+    maxHp: (isBoss ? 360 : 120) * scale,
+    shield: isBoss ? 120 * scale : 0,
+    atk: (isBoss ? 28 : 14) * scale,
+    spd: isBoss ? 16 : 24 + Math.random()*6,
+    range: isBoss ? 30 : 22,
+    atkCd: 0,
+    boss: isBoss,
+    r: isBoss ? 16 : 11
+  });
+}
+
+function upgradeTower(){
+  const cost = state.towerLevel * 100;
+  if(state.stardust < cost){
+    setStatus(`✨ 星塵不足，升級需要 ${cost} 星塵`, 'warn');
+    return;
+  }
+  state.stardust -= cost;
+  state.towerLevel++;
+  state.towerMaxHp += 200;
+  state.towerHp = Math.min(state.towerMaxHp, state.towerHp + 250);
+  state.floats.push({x:48, y:44, text:`塔Lv.${state.towerLevel}!`, color:'#38bdf8', life:1.1});
+  updateHUD();
+}
+
+/* ================= LASER ULTIMATE (Unlimited Time Voice Gate) ================= */
+function openLaserModal(){
+  if(state.laserCharge < 100){
+    setStatus(`⚡ 雷射充能中（目前 ${Math.floor(state.laserCharge)}%），答題即可快速充能！`, 'warn');
+    return;
+  }
+  stopAudio(); stopVoiceRec();
+  state.laserOpen = true;
+  const pool = SENTENCES_30.filter(s => state.track==='5yo' ? s.track==='5yo' : true);
+  state.laserTarget = pool[Math.floor(Math.random()*pool.length)];
+  document.getElementById('laserSentence').textContent = state.laserTarget.en;
+  document.getElementById('laserZh').textContent = state.laserTarget.zh;
+  document.getElementById('laserManualIn').value = '';
+  document.getElementById('laserStatus').textContent = '戰場已完全暫停，唸對句子達標立即發射全場貫穿雷射！';
+  document.getElementById('laserModal').classList.add('show');
+  updateStageBanner();
+  speakText(state.laserTarget.en,'en-US');
+}
+function closeLaserModal(){
+  stopVoiceRec();
+  state.laserOpen = false;
+  document.getElementById('laserModal').classList.remove('show');
+  updateStageBanner();
+}
+function startLaserVoice(){
+  const lb = document.getElementById('btnLaserRec');
+  lb.classList.add('listening');
+  lb.textContent = '🔴 聆聽咒語中...';
+  runSpeechRecognition('en-US', (cands)=>verifyLaser(cands), (code,msg)=>{
+    document.getElementById('laserStatus').textContent = `⚠️ ${msg}，可重試或使用下方手動輸入`;
+  });
+}
+function submitLaserManual(){
+  const v = document.getElementById('laserManualIn').value.trim();
+  if(!v) return;
+  verifyLaser([v], true);
+}
+function verifyLaser(cands, isManual=false){
+  const res = evaluateSentence(cands, state.laserTarget.en);
+  if(res.score >= state.voiceThreshold || (isManual && res.score >= 50)){
+    recordSuccess(state.laserTarget.id, 40);
+    state.laserCharge = 0;
+    closeLaserModal();
+    fireLaserBeam();
+  } else {
+    document.getElementById('laserStatus').textContent = `❌ 聽到「${res.heard}」（相似度 ${res.score}% < ${state.voiceThreshold}%），不限時間可再試一次！`;
+  }
+}
+function fireLaserBeam(){
+  state.laserBeamT = 0.85;
+  const dmg = 340 + state.towerLevel * 60;
+  state.enemies.forEach(e=>{
+    e.shield = 0;
+    e.hp -= dmg;
+    e.x = Math.min(395, e.x + 55);
+    state.floats.push({x:e.x, y:e.y-14, text:`-${dmg}`, color:'#fde047', life:0.9});
+  });
+  state.enemyHp = Math.max(0, state.enemyHp - Math.round(dmg * 0.45));
+  setStatus(`⚡ 星座雷射貫穿全場！造成 ${dmg} 傷害並擊退敵軍！`, 'ok');
+  updateHUD();
+}
+
+/* ================= CONTROLS & WAR ROOM ================= */
+function setTrack(t){
+  if(state.track === t) return;
+  state.track = t;
+  store.activeTrack = t;
+  saveStore();
+  // Lock current word when switching track!
+  updateTrackUI();
+  renderWarmup();
+  renderChallenge();
+  if(state.warRoomOpen) renderWarRoom();
+}
+function updateTrackUI(){
+  document.getElementById('btnTrack5').classList.toggle('active', state.track==='5yo');
+  document.getElementById('btnTrackG5').classList.toggle('active', state.track==='g5');
+  document.getElementById('gramCard').classList.toggle('show', state.track==='g5');
+}
+function setSpeed(spd){
+  state.speed = spd;
+  store.settings.speed = spd;
+  saveStore();
+  document.querySelectorAll('#speedGroup button').forEach(b=>b.classList.toggle('active', Number(b.dataset.spd)===spd));
+}
+function setMode(m){
+  stopVoiceRec();
+  state.voicePaused = false;
+  state.typingPaused = false;
+  state.mode = m;
+  renderChallenge();
+  updateStageBanner();
+  if(m==='queue' || m==='combo5' || (m==='voice' && state.voiceDir==='en2zh')) speakCurrentEn();
+}
+function cycleThreshold(){
+  const list = [50,60,70,80];
+  const next = list[(list.indexOf(state.voiceThreshold)+1) % list.length];
+  state.voiceThreshold = next;
+  store.settings.voiceThreshold = next;
+  saveStore();
+  renderChallenge();
+}
+function toggleManualPause(){
+  state.manualPaused = !state.manualPaused;
+  document.getElementById('btnPause').textContent = state.manualPaused ? '▶' : '⏸';
+  updateStageBanner();
+}
+function toggleWarmup(){
+  const prof = curProf();
+  const count = Object.keys(prof.mistakes).length;
+  if(!count){ setStatus('目前沒有錯題需要暖身！','ok'); return; }
+  state.warmupActive = !state.warmupActive;
+  renderWarmup();
+  nextChallenge(true);
+}
+function renderWarmup(){
+  const prof = curProf();
+  const keys = Object.keys(prof.mistakes);
+  const btn = document.getElementById('btnWarmup');
+  const txt = document.getElementById('warmupText');
+  if(!keys.length){
+    state.warmupActive = false;
+    txt.textContent = '🌱 錯題暖身：目前無錯題，繼續保持！';
+    btn.textContent = '無錯題';
+    btn.classList.remove('active');
+    return;
+  }
+  const all = getAllWords();
+  const labels = keys.slice(0,4).map(id=>{
+    const w = all.find(x=>x.id===id);
+    const rem = prof.mistakes[id];
+    return `${w ? w.en : id}(${2-rem}/2)`;
+  });
+  txt.textContent = `🌱 錯題暖身：${labels.join('、')}${keys.length>4?'…':''}`;
+  btn.textContent = state.warmupActive ? '暖身中' : '開始暖身';
+  btn.classList.toggle('active', state.warmupActive);
+}
+function updateStageBanner(){
+  const b = document.getElementById('stageBanner');
+  if(state.pickNeeded > 0){ b.textContent = `🎯 選角暫停中（選 ${state.pickNeeded} 隻免CD）`; b.classList.add('show'); }
+  else if(state.warRoomOpen){ b.textContent = '📊 戰情室暫停中'; b.classList.add('show'); }
+  else if(state.laserOpen){ b.textContent = '⚡ 雷射詠唱暫停中'; b.classList.add('show'); }
+  else if(state.typingPaused){ b.textContent = '⌨️ 打字暫停中'; b.classList.add('show'); }
+  else if(state.voicePaused){ b.textContent = '🎙️ 語音作答暫停中'; b.classList.add('show'); }
+  else if(state.manualPaused){ b.textContent = '⏸ 戰場暫停中'; b.classList.add('show'); }
+  else b.classList.remove('show');
+}
+function updateHUD(){
+  document.getElementById('hudDust').textContent = `✨${Math.floor(state.stardust)}`;
+  document.getElementById('btnUpg').textContent = `升(${state.towerLevel*100})`;
+  document.getElementById('hudTower').textContent = `塔${Math.max(0,Math.ceil(state.towerHp))}`;
+  document.getElementById('hudStage').textContent = `場${state.stage}・波${state.wave}`;
+  const lb = document.getElementById('btnLaser');
+  if(state.laserCharge >= 100){ lb.textContent = '雷射 READY'; lb.classList.add('ready'); }
+  else { lb.textContent = `雷射 ${Math.floor(state.laserCharge)}%`; lb.classList.remove('ready'); }
+}
+
+function renderCatStrip(){
+  const strip = document.getElementById('catStrip');
+  const qCounts = {};
+  state.deployQueue.forEach(i=> qCounts[i] = (qCounts[i]||0)+1);
+  strip.innerHTML = '';
+  CATS.forEach((c, idx)=>{
+    const cd = state.catCDs[idx];
+    const pickPos = state.pickedCats.indexOf(idx);
+    const d = document.createElement('div');
+    d.className = 'cat-card' + (state.pickNeeded===0 && state.selectedCat===idx ? ' selected':'') + (pickPos>=0 ? ' picked':'');
+    d.onclick = ()=>onCatClick(idx);
+    d.innerHTML = `
+      ${qCounts[idx] ? `<span class="cat-q">×${qCounts[idx]}</span>` : ''}
+      <span class="cat-badge ${cd>0?'cd':''}">${cd>0 ? cd.toFixed(1)+'s' : 'READY'}</span>
+      <div class="cat-emoji">${c.emoji}</div>
+      <div class="cat-name">${c.name}</div>
+      <div class="cat-cost">✨${c.cost}</div>
+      ${pickPos>=0 ? `<div class="cat-pick-num">${pickPos+1}</div>` : ''}
+    `;
+    strip.appendChild(d);
+  });
+}
+
+/* ================= WAR ROOM 3 TABS ================= */
+function openWarRoom(){
+  stopAudio(); stopVoiceRec();
+  state.warRoomOpen = true;
+  document.getElementById('warRoomModal').classList.add('show');
+  updateStageBanner();
+  renderWarRoom();
+}
+function closeWarRoom(){
+  state.warRoomOpen = false;
+  document.getElementById('warRoomModal').classList.remove('show');
+  updateStageBanner();
+  renderChallenge();
+}
+function switchWrTab(t){
+  state.wrTab = t;
+  document.getElementById('wrTabPrep').classList.toggle('active', t==='prep');
+  document.getElementById('wrTabReport').classList.toggle('active', t==='report');
+  document.getElementById('wrTabLib').classList.toggle('active', t==='lib');
+  renderWarRoom();
+}
+function restartBattleFromWr(){
+  logSession('撤退重整');
+  resetBattle(1);
+  closeWarRoom();
+}
+function resetBattle(newStage=1){
+  state.stage = newStage;
+  state.wave = 1;
+  state.stardust = 120;
+  state.towerLevel = 1;
+  state.towerMaxHp = 1000;
+  state.towerHp = 1000;
+  state.enemyMaxHp = 1200 + (newStage-1)*450;
+  state.enemyHp = state.enemyMaxHp;
+  state.allies = [];
+  state.enemies = [];
+  state.deployQueue = [];
+  state.catCDs = CATS.map(()=>0);
+  state.qAnswered = 0;
+  state.qDeployed = 0;
+  state.sessionPoints = 0;
+  state.sessionStudy = 0;
+  state.sessionMiss = 0;
+  state.pickNeeded = 0;
+  state.pickedCats = [];
+  updatePickUI();
+  updateHUD();
+  renderCatStrip();
+  nextChallenge(true);
+}
+
+function renderWarRoom(){
+  const body = document.getElementById('wrBody');
+  const prof = curProf();
+  if(state.wrTab === 'prep'){
+    const azOpts = ['ALL', ...AZ_LETTERS.map(a=>a.letter)];
+    body.innerHTML = `
+      <div class="sec">
+        <div class="sec-title">👤 學習軌道（獨立存檔）</div>
+        <div class="chip-row">
+          <button class="chip ${state.track==='5yo'?'active':''}" onclick="setTrack('5yo')">5歲軌（啟蒙聽說）</button>
+          <button class="chip ${state.track==='g5'?'active':''}" onclick="setTrack('g5')">五上軌（百字＋文法打字）</button>
+        </div>
+      </div>
+      <div class="sec">
+        <div class="sec-title">⚡ 戰鬥速度（已降速重校：新 1x ＝ 舊 0.5x）</div>
+        <div class="chip-row">
+          ${[0.5,1,2,3].map(v=>`<button class="chip ${state.speed===v?'active':''}" onclick="setSpeed(${v});renderWarRoom()">${v}x</button>`).join('')}
+        </div>
+      </div>
+      <div class="sec">
+        <div class="sec-title">🎙️ 語音通過門檻</div>
+        <div class="chip-row">
+          ${[50,60,70,80].map(v=>`<button class="chip ${state.voiceThreshold===v?'active':''}" onclick="state.voiceThreshold=${v};store.settings.voiceThreshold=${v};saveStore();renderWarRoom()">${v}%</button>`).join('')}
+        </div>
+      </div>
+      <div class="sec">
+        <div class="sec-title">🔤 A-Z 出題範圍與頻率控制</div>
+        <div class="chip-row">
+          <button class="chip ${store.settings.autoWeight?'active':''}" onclick="store.settings.autoWeight=!store.settings.autoWeight;saveStore();renderWarRoom()">${store.settings.autoWeight?'✅ 已開啟：依學習次數自動降頻':'⬜ 隨機平均出題'}</button>
+        </div>
+        <div class="chip-row" style="max-height:110px;overflow-y:auto">
+          ${azOpts.map(l=>`<button class="chip ${store.settings.azFilter===l?'active':''}" onclick="store.settings.azFilter='${l}';saveStore();nextChallenge(true);renderWarRoom()">${l==='ALL'?'全部 A-Z':l}</button>`).join('')}
+        </div>
+      </div>
+    `;
+  } else if(state.wrTab === 'report'){
+    const learnedWords = WORDS_100.filter(w=>(prof.progress[w.id]?.count||0) > 0).length;
+    const learnedSent = SENTENCES_30.filter(s=>(prof.progress[s.id]?.count||0) > 0).length;
+    const azHtml = AZ_LETTERS.map(a=>{
+      const ws = WORDS_100.filter(w=>w.letter===a.letter);
+      const sum = ws.reduce((acc,w)=>acc+(prof.progress[w.id]?.count||0),0);
+      const lv = sum===0?'':sum<3?'lv1':sum<8?'lv2':'lv3';
+      return `<div class="az-cell ${lv}" onclick="store.settings.azFilter='${a.letter}';saveStore();switchWrTab('prep')">${a.letter}<br>${sum}次</div>`;
+    }).join('');
+    const logsHtml = (prof.sessions||[]).length
+      ? prof.sessions.map(s=>`<div class="log-row"><span>${s.ts}・場${s.stage}(${s.result})</span><span style="color:var(--gold)">+${s.pts}分・學${s.study}次</span></div>`).join('')
+      : '<div style="color:var(--muted)">尚未有戰役結算紀錄，打完一場或撤退後會記錄於此。</div>';
+
+    body.innerHTML = `
+      <div class="sec">
+        <div class="sec-title">🔥 本場即時匯報（${state.track==='5yo'?'5歲':'五上'}）</div>
+        <div class="stat-grid">
+          <div class="stat-box"><div class="stat-val">${state.sessionPoints}</div><div class="stat-lbl">本場積分</div></div>
+          <div class="stat-box"><div class="stat-val">${state.sessionStudy}</div><div class="stat-lbl">本場學習次數</div></div>
+          <div class="stat-box"><div class="stat-val">${(state.sessionPoints/10).toFixed(1)}</div><div class="stat-lbl">等效基礎次</div></div>
+        </div>
+      </div>
+      <div class="sec">
+        <div class="sec-title">🏆 累積總進度</div>
+        <div class="stat-grid">
+          <div class="stat-box"><div class="stat-val">${prof.totalPoints}</div><div class="stat-lbl">總積分</div></div>
+          <div class="stat-box"><div class="stat-val">${learnedWords}/100</div><div class="stat-lbl">已接觸單字</div></div>
+          <div class="stat-box"><div class="stat-val">${learnedSent}/30</div><div class="stat-lbl">已接觸句子</div></div>
+        </div>
+      </div>
+      <div class="sec">
+        <div class="sec-title">🗺️ A-Z 學習次數熱力圖（點擊可鎖定該字母練習）</div>
+        <div class="az-grid">${azHtml}</div>
+      </div>
+      <div class="sec">
+        <div class="sec-title">📜 近期戰役紀錄（近 15 場）</div>
+        ${logsHtml}
+      </div>
+    `;
+  } else {
+    let itemsHtml = '';
+    if(state.libSub === 'az'){
+      itemsHtml = AZ_LETTERS.map(a=>`
+        <div class="lib-item">
+          <div class="lib-left"><div class="lib-en">${a.letter}　<span style="color:var(--cyan)">${a.phonics}</span></div><div class="lib-zh">例字：${a.zh}</div></div>
+          <button class="chip" onclick="speakText('${a.letter}. ${a.zh.split(' ')[0]}','en-US')">🔊</button>
+        </div>`).join('');
+    } else if(state.libSub === 'words'){
+      let list = getAllWords();
+      if(state.libFilter === 'zero') list = list.filter(w=>!(prof.progress[w.id]?.count));
+      if(state.libFilter === 'miss') list = list.filter(w=>prof.mistakes[w.id] > 0);
+      itemsHtml = list.map(w=>{
+        const p = prof.progress[w.id] || {count:0,points:0};
+        return `<div class="lib-item">
+          <div class="lib-left"><div class="lib-en">${w.emoji} ${w.en} <span style="color:var(--gold);font-size:11px">(${w.zh})</span></div>
+          <div class="lib-zh">已學 ${p.count} 次｜累積 ${p.points} 分 ${prof.mistakes[w.id]?'｜⚠️錯題':''}</div></div>
+          <button class="chip" onclick="speakText('${w.en}','en-US')">🔊</button>
+        </div>`;
+      }).join('') || '<div style="color:var(--muted)">此篩選無項目</div>';
+    } else {
+      itemsHtml = SENTENCES_30.map((s,i)=>{
+        const p = prof.progress[s.id] || {count:0,points:0};
+        return `<div class="lib-item">
+          <div class="lib-left"><div class="lib-en">${i+1}. ${s.en}</div>
+          <div class="lib-zh">${s.zh}｜已學 ${p.count} 次</div></div>
+          <button class="chip" onclick="speakText('${s.en.replace(/'/g,"\\'")}','en-US')">🔊</button>
+        </div>`;
+      }).join('');
+    }
+    body.innerHTML = `
+      <div class="sec">
+        <div class="chip-row">
+          <button class="chip ${state.libSub==='az'?'active':''}" onclick="state.libSub='az';renderWarRoom()">🔤 A-Z字母(26)</button>
+          <button class="chip ${state.libSub==='words'?'active':''}" onclick="state.libSub='words';renderWarRoom()">📖 單詞庫(100)</button>
+          <button class="chip ${state.libSub==='sent'?'active':''}" onclick="state.libSub='sent';renderWarRoom()">💬 句子庫(30)</button>
+        </div>
+        ${state.libSub==='words'?`<div class="chip-row">
+          <button class="chip ${state.libFilter==='all'?'active':''}" onclick="state.libFilter='all';renderWarRoom()">全部</button>
+          <button class="chip ${state.libFilter==='zero'?'active':''}" onclick="state.libFilter='zero';renderWarRoom()">只看未學(0次)</button>
+          <button class="chip ${state.libFilter==='miss'?'active':''}" onclick="state.libFilter='miss';renderWarRoom()">只看錯題</button>
+        </div>`:''}
+        <div class="lib-list">${itemsHtml}</div>
+      </div>
+      <div class="sec">
+        <div class="sec-title">🛠️ 家長 P1 擴充與備份（PIN: 1234）</div>
+        <textarea class="box-in" id="p1Input" placeholder="批次新增單字，每行一筆：英文,中文&#10;例如：dragon,恐龍"></textarea>
+        <div class="chip-row">
+          <button class="chip active" onclick="importP1Words()">➕ 匯入單字</button>
+          <button class="chip" onclick="clearTrackMistakes()">🗑️ 清空本軌錯題</button>
+          <button class="chip" onclick="exportBackupJSON()">💾 複製JSON備份</button>
+          <button class="chip" onclick="importBackupJSON()">📥 還原JSON備份</button>
+        </div>
+      </div>
+    `;
+  }
+}
+
+function importP1Words(){
+  const pin = prompt('請輸入家長 PIN 碼（預設 1234）：');
+  if(pin !== '1234') return alert('PIN 碼錯誤');
+  const txt = document.getElementById('p1Input').value.trim();
+  if(!txt) return;
+  const prof = curProf();
+  let added = 0;
+  txt.split('\n').forEach(line=>{
+    const [en,zh] = line.split(/[,，]/).map(s=>(s||'').trim());
+    if(en && zh && !prof.customWords.some(x=>x.en.toLowerCase()===en.toLowerCase())){
+      prof.customWords.push({en,zh});
+      added++;
+    }
+  });
+  saveStore();
+  alert(`成功匯入 ${added} 個自訂單字！`);
+  renderWarRoom();
+}
+function clearTrackMistakes(){
+  curProf().mistakes = {};
+  state.warmupActive = false;
+  saveStore();
+  renderWarmup();
+  renderWarRoom();
+}
+function exportBackupJSON(){
+  const txt = JSON.stringify(store);
+  navigator.clipboard?.writeText(txt).then(()=>alert('已複製完整學習存檔 JSON 到剪貼簿！')).catch(()=>prompt('請複製以下 JSON 備份：', txt));
+}
+function importBackupJSON(){
+  const txt = prompt('請貼上先前備份的 JSON 字串：');
+  if(!txt) return;
+  try{
+    const d = JSON.parse(txt);
+    if(d && d.profiles && d.profiles['5yo']){
+      store = d; saveStore(); alert('存檔還原成功！'); renderWarRoom(); renderWarmup();
+    } else alert('格式不符');
+  }catch(e){ alert('JSON 解析失敗'); }
+}
+
+/* ================= 60FPS CANVAS LOOP ================= */
+const canvas = document.getElementById('battleCanvas');
+const ctx = canvas.getContext('2d');
+const stars = Array.from({length:36},()=>({x:Math.random()*460,y:Math.random()*138,r:Math.random()*1.6+0.4}));
+let lastTs = performance.now();
+let uiTick = 0;
+
+function gameLoop(ts){
+  const rawDt = Math.min(0.05, (ts - lastTs) / 1000);
+  lastTs = ts;
+
+  if(!isBattlePaused()){
+    const dt = rawDt * state.speed * BASE_TIME_SCALE;
+    // Cooldowns & FIFO auto deploy
+    let cdChanged = false;
+    for(let i=0;i<state.catCDs.length;i++){
+      if(state.catCDs[i] > 0){
+        state.catCDs[i] = Math.max(0, state.catCDs[i] - dt);
+        cdChanged = true;
+      }
+    }
+    processDeployQueue();
+
+    // Passive stardust
+    state.dustTimer += dt;
+    if(state.dustTimer >= 0.45){
+      state.stardust += 6 + state.towerLevel;
+      state.dustTimer = 0;
+    }
+
+    // Enemy spawning
+    state.spawnTimer -= dt;
+    if(state.spawnTimer <= 0){
+      spawnEnemy();
+      state.wave++;
+      state.spawnTimer = Math.max(2.6, 5.4 - state.stage * 0.25);
+    }
+
+    // Update Allies
+    state.allies.forEach(a=>{
+      a.atkCd = Math.max(0, a.atkCd - dt);
+      let target = null, minD = 9999;
+      for(const e of state.enemies){
+        const d = e.x - a.x;
+        if(d >= -10 && d < minD){ minD = d; target = e; }
+      }
+      if(target && minD <= a.range){
+        if(a.atkCd <= 0){
+          a.atkCd = 0.85;
+          let dmg = a.atk;
+          if(target.shield > 0){
+            const sDmg = Math.min(target.shield, dmg);
+            target.shield -= sDmg; dmg -= sDmg;
+          }
+          target.hp -= dmg;
+          state.floats.push({x:target.x, y:target.y-12, text:`-${Math.round(a.atk)}`, color:'#fbbf24', life:0.55});
+        }
+      } else if(404 - a.x <= a.range){
+        if(a.atkCd <= 0){
+          a.atkCd = 0.9;
+          state.enemyHp -= a.atk;
+          state.floats.push({x:412, y:56, text:`-${Math.round(a.atk)}`, color:'#38bdf8', life:0.55});
+        }
+      } else {
+        a.x += a.spd * dt;
+      }
+    });
+
+    // Update Enemies
+    state.enemies.forEach(e=>{
+      e.atkCd = Math.max(0, e.atkCd - dt);
+      let target = null, minD = 9999;
+      for(const a of state.allies){
+        const d = e.x - a.x;
+        if(d >= -10 && d < minD){ minD = d; target = a; }
+      }
+      if(target && minD <= e.range){
+        if(e.atkCd <= 0){
+          e.atkCd = 1.0;
+          target.hp -= e.atk;
+          state.floats.push({x:target.x, y:target.y-12, text:`-${Math.round(e.atk)}`, color:'#f87171', life:0.5});
+        }
+      } else if(e.x - 52 <= e.range){
+        if(e.atkCd <= 0){
+          e.atkCd = 1.05;
+          state.towerHp -= e.atk;
+          state.floats.push({x:42, y:54, text:`-${Math.round(e.atk)}`, color:'#ef4444', life:0.55});
+        }
+      } else {
+        e.x -= e.spd * dt;
+      }
+    });
+
+    // Cleanup dead
+    state.allies = state.allies.filter(a=>a.hp > 0);
+    const beforeE = state.enemies.length;
+    state.enemies = state.enemies.filter(e=>e.hp > 0);
+    if(state.enemies.length < beforeE){
+      state.stardust += (beforeE - state.enemies.length) * 20;
+    }
+
+    // Visual effects
+    state.floats.forEach(f=>{ f.y -= 24 * dt; f.life -= rawDt; });
+    state.floats = state.floats.filter(f=>f.life > 0);
+    state.flashes.forEach(fl=>{ fl.r += 70 * rawDt; fl.life -= rawDt; });
+    state.flashes = state.flashes.filter(fl=>fl.life > 0);
+    if(state.laserBeamT > 0) state.laserBeamT = Math.max(0, state.laserBeamT - rawDt);
+
+    // Win / Lose check
+    if(state.enemyHp <= 0){
+      logSession('勝利');
+      const nextSt = state.stage + 1;
+      setStatus(`🎉 第 ${state.stage} 場大勝利！即將前進第 ${nextSt} 場（${nextSt%2===0?'雙數場聽音':'單數場看中選英'}）！`, 'ok');
+      resetBattle(nextSt);
+    } else if(state.towerHp <= 0){
+      logSession('守塔失敗');
+      setStatus('💥 星辰塔倒塌了！已記錄本場學習積分，立刻重整再戰！', 'bad');
+      resetBattle(state.stage);
+    }
+
+    uiTick += rawDt;
+    if(uiTick >= 0.2){
+      uiTick = 0;
+      updateHUD();
+      if(cdChanged) renderCatStrip();
+    }
+  }
+
+  drawBattlefield();
+  requestAnimationFrame(gameLoop);
+}
+
+function drawBattlefield(){
+  ctx.fillStyle = '#080e20';
+  ctx.fillRect(0,0,460,142);
+
+  // Stars
+  ctx.fillStyle = 'rgba(226,232,240,.65)';
+  stars.forEach(s=>{ ctx.beginPath(); ctx.arc(s.x,s.y,s.r,0,Math.PI*2); ctx.fill(); });
+
+  // Ground
+  ctx.strokeStyle = '#334e8d';
+  ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(0,118); ctx.lineTo(460,118); ctx.stroke();
+
+  // 1/3 Defense Line & 1/2 Center Line
+  ctx.setLineDash([4,4]);
+  ctx.strokeStyle = 'rgba(248,113,113,.5)';
+  ctx.beginPath(); ctx.moveTo(153,8); ctx.lineTo(153,118); ctx.stroke();
+  ctx.strokeStyle = 'rgba(56,189,248,.45)';
+  ctx.beginPath(); ctx.moveTo(230,8); ctx.lineTo(230,118); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.font = 'bold 10px sans-serif';
+  ctx.fillStyle = '#fca5a5'; ctx.fillText('1/3 防線', 132, 133);
+  ctx.fillStyle = '#7dd3fc'; ctx.fillText('1/2 中線', 210, 133);
+
+  // Player Tower (Left)
+  ctx.fillStyle = '#1d4ed8'; ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 2.5;
+  ctx.fillRect(14,32,38,86); ctx.strokeRect(14,32,38,86);
+  const pRatio = Math.max(0, state.towerHp / state.towerMaxHp);
+  ctx.fillStyle = '#1e293b'; ctx.fillRect(14,22,38,6);
+  ctx.fillStyle = '#22c55e'; ctx.fillRect(14,22,38*pRatio,6);
+
+  // Enemy Tower (Right)
+  ctx.fillStyle = '#6b21a8'; ctx.strokeStyle = '#f472b6'; ctx.lineWidth = 2.5;
+  ctx.fillRect(408,32,38,86); ctx.strokeRect(408,32,38,86);
+  const eRatio = Math.max(0, state.enemyHp / state.enemyMaxHp);
+  ctx.fillStyle = '#1e293b'; ctx.fillRect(408,22,38,6);
+  ctx.fillStyle = '#ef4444'; ctx.fillRect(408,22,38*eRatio,6);
+
+  // Spawn Flashes
+  state.flashes.forEach(fl=>{
+    ctx.strokeStyle = fl.color;
+    ctx.globalAlpha = Math.max(0, fl.life * 2.5);
+    ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(fl.x,fl.y,fl.r,0,Math.PI*2); ctx.stroke();
+    ctx.globalAlpha = 1;
+  });
+
+  // Allies
+  state.allies.forEach(a=>{
+    ctx.fillStyle = a.color;
+    ctx.beginPath(); ctx.arc(a.x,a.y,11,0,Math.PI*2); ctx.fill();
+    ctx.font = '14px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText(a.emoji, a.x, a.y+5);
+    ctx.fillStyle = '#1e293b'; ctx.fillRect(a.x-11,a.y-17,22,3);
+    ctx.fillStyle = '#4ade80'; ctx.fillRect(a.x-11,a.y-17,22*Math.max(0,a.hp/a.maxHp),3);
+  });
+
+  // Enemies
+  state.enemies.forEach(e=>{
+    ctx.fillStyle = e.boss ? '#a855f7' : '#ef4444';
+    ctx.beginPath(); ctx.arc(e.x,e.y,e.r,0,Math.PI*2); ctx.fill();
+    if(e.shield > 0){
+      ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.arc(e.x,e.y,e.r+4,0,Math.PI*2); ctx.stroke();
+    }
+    ctx.fillStyle = '#1e293b'; ctx.fillRect(e.x-12,e.y-e.r-7,24,3);
+    ctx.fillStyle = '#f87171'; ctx.fillRect(e.x-12,e.y-e.r-7,24*Math.max(0,e.hp/e.maxHp),3);
+  });
+
+  // Laser Beam
+  if(state.laserBeamT > 0){
+    ctx.save();
+    ctx.globalAlpha = Math.min(1, state.laserBeamT * 1.4);
+    const grad = ctx.createLinearGradient(50,0,450,0);
+    grad.addColorStop(0,'#fde047'); grad.addColorStop(0.5,'#38bdf8'); grad.addColorStop(1,'#f472b6');
+    ctx.fillStyle = grad;
+    ctx.fillRect(52,64,398,32);
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(52,74,398,12);
+    ctx.restore();
+  }
+
+  // Floating Texts
+  ctx.textAlign = 'center';
+  ctx.font = 'bold 11px sans-serif';
+  state.floats.forEach(f=>{
+    ctx.fillStyle = f.color;
+    ctx.fillText(f.text, f.x, f.y);
+  });
+  ctx.textAlign = 'start';
+}
+
+/* ================= INPUT FOCUS PAUSE BINDINGS & INIT ================= */
+function bindPauseInput(id, onEnter){
+  const el = document.getElementById(id);
+  el.addEventListener('focus', ()=>{ state.typingPaused = true; updateStageBanner(); });
+  el.addEventListener('blur', ()=>{ state.typingPaused = false; updateStageBanner(); });
+  el.addEventListener('keydown', (e)=>{ if(e.key==='Enter') onEnter(); });
+}
+
+bindPauseInput('typeInput', submitTypingWord);
+bindPauseInput('gramTypeIn', submitGramType);
+document.getElementById('voiceManualIn').addEventListener('keydown', e=>{ if(e.key==='Enter') submitVoiceManual(); });
+document.getElementById('laserManualIn').addEventListener('keydown', e=>{ if(e.key==='Enter') submitLaserManual(); });
+
+// Init
+updateTrackUI();
+setSpeed(state.speed);
+renderWarmup();
+renderCatStrip();
+nextGrammar();
+nextChallenge(true);
+updateHUD();
+requestAnimationFrame(gameLoop);
+</script>
+</body>
+</html>
