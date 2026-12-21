@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>星座貓咪大戰・A-Z戰情室打字版</title>
+<title>星座貓咪大戰 v2.1・A-Z戰情室打字版</title>
 <style>
 :root{
   --bg:#070b18;--panel:#101932;--panel2:#162347;--line:#2b3e72;
@@ -19,7 +19,7 @@ button:active{transform:scale(.96)}
 
 /* Top Bar */
 .topbar{height:44px;background:rgba(16,25,50,.94);border:1px solid var(--gold);border-radius:12px;padding:0 8px;display:flex;align-items:center;justify-content:space-between;gap:5px;box-shadow:0 0 12px rgba(251,191,36,.15)}
-.brand{font-size:13px;font-weight:800;color:var(--gold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:135px}
+.brand{font-size:13px;font-weight:800;color:var(--gold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:148px}
 .top-right{display:flex;align-items:center;gap:4px}
 .track-sw{display:flex;background:#0a1022;border:1px solid var(--line);border-radius:99px;padding:2px}
 .track-sw button{font-size:11px;font-weight:700;padding:4px 8px;border-radius:99px;background:transparent;color:var(--muted)}
@@ -156,7 +156,7 @@ textarea.box-in{width:100%;min-height:66px;background:#080e1f;border:1px solid v
 <div class="app">
   <!-- Top Bar -->
   <div class="topbar">
-    <div class="brand">🌟 星座貓咪大戰</div>
+    <div class="brand">🌟 星座貓咪大戰 v2.1</div>
     <div class="top-right">
       <div class="track-sw">
         <button id="btnTrack5" onclick="setTrack('5yo')">5歲</button>
@@ -193,7 +193,7 @@ textarea.box-in{width:100%;min-height:66px;background:#080e1f;border:1px solid v
   <!-- 12 Constellation Cats -->
   <div class="cat-strip" id="catStrip"></div>
 
-  <!-- Pick Mode Banner (for 3-cat typing / 5-cat combo) -->
+  <!-- Pick Mode Banner -->
   <div class="pick-panel" id="pickPanel">
     <div class="pick-title" id="pickTitle">🎯 戰場暫停中！請點選 3 隻不重複星座貓咪免 CD 出陣</div>
     <div class="pick-sub" id="pickSub">已選 0 / 3（點滿立刻全部上陣並恢復戰鬥）</div>
@@ -333,7 +333,7 @@ textarea.box-in{width:100%;min-height:66px;background:#080e1f;border:1px solid v
 </div>
 
 <script>
-/* ================= DATA BANKS (A-Z 26 + 100 Words + 30 Sentences + 16 Grammar) ================= */
+/* ================= DATA BANKS ================= */
 const CATS = [
   {id:'aries',name:'牡羊盾',emoji:'🐑',cost:60,cd:3.2,hp:210,atk:18,spd:34,range:22,color:'#f87171',buff:'護盾+120'},
   {id:'taurus',name:'金牛槌',emoji:'🐂',cost:90,cd:4.2,hp:320,atk:28,spd:26,range:24,color:'#fb923c',buff:'血量+15%'},
@@ -357,7 +357,6 @@ const AZ_LETTERS = [
   'U|u /ʌ/|under 在下面','V|v /v/|van 廂型車','W|w /w/|water 水','X|x /ks/|x-ray X光','Y|y /j/|yellow 黃色','Z|z /z/|zoo 動物園'
 ].map(s=>{const [l,ph,ex]=s.split('|');return {id:'az_'+l.toLowerCase(),letter:l,en:l,phonics:ph,zh:ex};});
 
-// Exact 100 A-Z Words: en|zh|emoji|track(5yo/g5)
 const WORDS_100 = [
   'ant|螞蟻|🐜|5yo','apple|蘋果|🍎|5yo','arm|手臂|💪|5yo','ask|詢問|🙋|g5',
   'bag|書包|🎒|5yo','ball|球|⚽|5yo','bear|熊|🐻|5yo','bird|小鳥|🐦|5yo','book|書|📖|5yo',
@@ -387,7 +386,6 @@ const WORDS_100 = [
   'zebra|斑馬|🦓|g5','zoo|動物園|🦁|5yo'
 ].map(s=>{const [en,zh,emoji,track]=s.split('|');return {id:'w_'+en,letter:en[0].toUpperCase(),en,zh,emoji,track};});
 
-// Exact 30 Sentences
 const SENTENCES_30 = [
   'I see a cat.|我看到一隻貓。|5yo','It is a dog.|它是一隻狗。|5yo','I like red apples.|我喜歡紅蘋果。|5yo',
   'Look at the sun.|看那顆太陽。|5yo','The frog can jump.|青蛙會跳。|5yo','This is my book.|這是我的書。|5yo',
@@ -404,7 +402,6 @@ const SENTENCES_30 = [
   'Let us protect the star castle together.|讓我們一起守護星辰城堡。|g5'
 ].map((s,i)=>{const [en,zh,track]=s.split('|');return {id:'s_'+(i+1),en,zh,track};});
 
-// 16 G5 Grammar Items
 const GRAMMAR_16 = [
   'The cats ___ fast.|are|am,is,are|複數名詞 cats 搭配 are',
   'She ___ a red book.|has|have,has,having|第三人稱單數 She 用 has',
@@ -424,7 +421,6 @@ const GRAMMAR_16 = [
   'What ___ is it now?|time|time,clock,watch|問時間固定用 What time'
 ].map((s,i)=>{const [q,ans,opts,tip]=s.split('|');return {id:'gr_'+i,q,ans,opts:opts.split(','),tip};});
 
-// Accent & Homophone Tolerance Dictionaries
 const EN_TOLERANCE = {
   duck:['talk','dark','dock','dog','tuck','buck','luck'],
   cat:['cut','hat','ket','kit','cad'],
@@ -473,7 +469,7 @@ const ZH_TOLERANCE = {
   '熊':['小熊','大熊','雄','胸'],
   '馬':['小馬','嗎','媽','碼'],
   '羊':['綿羊','山羊','小羊','洋','陽'],
-  '蛋':['雞蛋','但','淡','彈'],
+  '雞蛋':['蛋','荷包蛋','水煮蛋','但','淡','彈'],
   '冰塊':['冰','兵'],
   '跑步':['跑','泡'],
   '跳躍':['跳','條','調'],
@@ -483,9 +479,9 @@ const ZH_TOLERANCE = {
   '是的':['是','對','有']
 };
 
-/* ================= CORE STORE (Unified Cross-Game Ready Schema) ================= */
+/* ================= CORE STORE ================= */
 const STORE_KEY = 'CATWAR_AZ_STORE_V1';
-const BASE_TIME_SCALE = 0.5; // New 1x = Old 0.5x
+const BASE_TIME_SCALE = 0.5;
 
 function defaultProfile(){
   return {totalPoints:0,totalStudyCount:0,progress:{},mistakes:{},sessions:[],customWords:[]};
@@ -514,9 +510,9 @@ const state = {
   track: store.activeTrack || '5yo',
   speed: store.settings.speed || 1,
   voiceThreshold: store.settings.voiceThreshold || 60,
-  mode: 'queue', // queue | voice | typing | combo5
-  voiceDir: 'en2zh', // en2zh | zh2en
-  gramMode: 'opt', // opt | type
+  mode: 'queue',
+  voiceDir: 'en2zh',
+  gramMode: 'opt',
   manualPaused: false,
   warRoomOpen: false,
   laserOpen: false,
@@ -526,7 +522,6 @@ const state = {
   pickNeeded: 0,
   pickedCats: [],
 
-  // Battle numbers
   stage: 1,
   wave: 1,
   stardust: 120,
@@ -545,7 +540,6 @@ const state = {
   sessionStudy: 0,
   sessionMiss: 0,
 
-  // Entities
   allies: [],
   enemies: [],
   floats: [],
@@ -554,7 +548,6 @@ const state = {
   spawnTimer: 1.5,
   dustTimer: 0,
 
-  // Current Challenge
   currentWord: null,
   currentSentence: null,
   currentGrammar: null,
@@ -569,11 +562,12 @@ function isBattlePaused(){
   return state.manualPaused || state.warRoomOpen || state.laserOpen || state.voicePaused || state.typingPaused || state.pickNeeded > 0;
 }
 
-/* ================= 3-LAYER AUDIO ENGINE & VOICE LIFECYCLE ================= */
+/* ================= AUDIO & FIXED SYNCHRONOUS VOICE ENGINE (v2.1) ================= */
 let playToken = 0;
 let currentAudio = null;
 let activeRec = null;
-let voiceStartTimer = null;
+let isRecActive = false;
+let recWatchdog = null;
 
 function stopAudio(){
   playToken++;
@@ -583,16 +577,31 @@ function stopAudio(){
   }
   try{ if(window.speechSynthesis) window.speechSynthesis.cancel(); }catch(e){}
 }
+
 function stopVoiceRec(){
-  if(voiceStartTimer){ clearTimeout(voiceStartTimer); voiceStartTimer = null; }
+  isRecActive = false;
+  if(recWatchdog){ clearTimeout(recWatchdog); recWatchdog = null; }
   if(activeRec){
-    try{ activeRec.onresult=null; activeRec.onerror=null; activeRec.onend=null; activeRec.abort(); }catch(e){}
+    try{
+      activeRec.onstart = null;
+      activeRec.onspeechstart = null;
+      activeRec.onresult = null;
+      activeRec.onerror = null;
+      activeRec.onend = null;
+      activeRec.abort();
+    }catch(e){}
     activeRec = null;
   }
   const b = document.getElementById('btnRec');
-  if(b){ b.classList.remove('listening'); b.textContent = state.mode==='combo5' ? '🎙️ 開始詠唱咒語（五連發）' : '🎙️ 開始唸讀（免CD出兵）'; }
+  if(b){
+    b.classList.remove('listening');
+    b.textContent = state.mode==='combo5' ? '🎙️ 開始詠唱咒語（五連發）' : '🎙️ 開始唸讀（免CD出兵）';
+  }
   const lb = document.getElementById('btnLaserRec');
-  if(lb){ lb.classList.remove('listening'); lb.textContent = '🎙️ 開始詠唱發射雷射'; }
+  if(lb){
+    lb.classList.remove('listening');
+    lb.textContent = '🎙️ 開始詠唱發射雷射';
+  }
 }
 
 function playUrl(url, token){
@@ -607,6 +616,7 @@ function playUrl(url, token){
     a.play().catch(()=>rej('playfail'));
   });
 }
+
 async function speakText(text, lang='en-US'){
   stopAudio();
   const tk = playToken;
@@ -617,7 +627,6 @@ async function speakText(text, lang='en-US'){
     return;
   }catch(e){ if(tk !== playToken) return; }
 
-  // Layer 2: dictionaryapi.dev for single English words
   if(tl==='en' && /^[a-zA-Z]+$/.test(text.trim())){
     try{
       const r = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(text.trim().toLowerCase())}`);
@@ -628,7 +637,6 @@ async function speakText(text, lang='en-US'){
     }catch(e){ if(tk !== playToken) return; }
   }
 
-  // Layer 3: speechSynthesis
   try{
     if(window.speechSynthesis && tk === playToken){
       const u = new SpeechSynthesisUtterance(text);
@@ -638,6 +646,7 @@ async function speakText(text, lang='en-US'){
     }
   }catch(e){}
 }
+
 function speakCurrentEn(){
   const txt = state.mode==='combo5' ? state.currentSentence.en : state.currentWord.en;
   speakText(txt,'en-US');
@@ -650,7 +659,7 @@ async function speakCurrentBoth(){
   setTimeout(()=>{ if(tk===playToken) speakText(zh,'zh-TW'); }, 350);
 }
 
-/* ================= VOICE MATCHING ENGINE (60% Default + Echo Filter) ================= */
+/* ================= VOICE MATCHING ENGINE ================= */
 function normEn(s){ return (s||'').toLowerCase().replace(/[^a-z0-9\s]/g,' ').replace(/\s+/g,' ').trim(); }
 function phoneticSkeleton(w){
   return w.toLowerCase().replace(/[^a-z]/g,'')
@@ -702,11 +711,9 @@ function evaluateEnglishWord(candidates, targetEn){
 }
 
 function evaluateChinese(candidates, targetZh, promptEn){
-  // Strict pure-English echo filter in zh-TW mode
   const allPureEn = candidates.length > 0 && candidates.every(c => /^[a-zA-Z\s\-']+$/.test((c||'').trim()));
   const hasPromptEcho = candidates.some(c => normEn(c).includes(normEn(promptEn)));
   if(allPureEn || hasPromptEcho){
-    // Allow pinyin only if explicitly in ZH_TOLERANCE (e.g., 'shu')
     const alts = ZH_TOLERANCE[targetZh] || [];
     const matchedAlt = candidates.find(c => alts.includes(c.trim().toLowerCase()));
     if(!matchedAlt) return {echo:true, score:0, heard:candidates[0]||''};
@@ -723,7 +730,6 @@ function evaluateChinese(candidates, targetZh, promptEn){
     if(h === tgtClean || h.includes(tgtClean)) sc = 100;
     else if(alts.some(a => h.toLowerCase().includes(a.toLowerCase()))) sc = 85;
     else {
-      // Partial character overlap for multi-char Chinese
       let hit = 0;
       for(const ch of tgtClean){ if(h.includes(ch)) hit++; }
       if(hit > 0) sc = Math.max(70, Math.round((hit / tgtClean.length) * 100));
@@ -758,44 +764,95 @@ function evaluateSentence(candidates, targetSentence){
   return best;
 }
 
-function runSpeechRecognition(lang, onResultCb, onErrorCb){
+function runSpeechRecognition(lang, btnEl, statusFn, onResultCb, onErrorCb){
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if(!SR){ onErrorCb('no-api','瀏覽器不支援語音辨識，請改用下方手動輸入或獨立 Chrome'); return; }
-  stopAudio();
-  stopVoiceRec();
-  // 450ms buffer to eliminate speaker echo before opening mic
-  voiceStartTimer = setTimeout(()=>{
-    voiceStartTimer = null;
-    try{
-      const rec = new SR();
-      activeRec = rec;
-      rec.lang = lang;
-      rec.continuous = false;
-      rec.interimResults = false;
-      rec.maxAlternatives = 5;
-      let handled = false;
-      rec.onresult = (ev)=>{
-        handled = true;
-        const last = ev.results[ev.results.length - 1];
-        const cands = [];
-        for(let i=0;i<last.length;i++) cands.push(last[i].transcript);
+  if(!SR){
+    stopVoiceRec();
+    onErrorCb('no-api', '此瀏覽器不支援語音辨識，請改用「獨立 Chrome」開啟，或用下方手動輸入');
+    return;
+  }
+  try{
+    const rec = new SR();
+    activeRec = rec;
+    isRecActive = true;
+    rec.lang = lang;
+    rec.continuous = false;
+    rec.interimResults = true;
+    rec.maxAlternatives = 5;
+
+    let started = false;
+    let handled = false;
+    let lastInterim = '';
+
+    recWatchdog = setTimeout(()=>{
+      if(!started && isRecActive){
         stopVoiceRec();
-        onResultCb(cands);
-      };
-      rec.onerror = (ev)=>{
-        handled = true;
-        stopVoiceRec();
-        onErrorCb(ev.error||'unknown', `收音錯誤碼：${ev.error||'unknown'}`);
-      };
-      rec.onend = ()=>{
-        if(!handled){ stopVoiceRec(); onErrorCb('no-speech','未偵測到語音，請靠近麥克風再試一次'); }
-      };
-      rec.start();
-    }catch(err){
+        onErrorCb('timeout', '麥克風啟動逾時：請確認是用「獨立 Chrome」開啟，且網址列已允許麥克風權限');
+      }
+    }, 4000);
+
+    rec.onstart = ()=>{
+      started = true;
+      if(recWatchdog){ clearTimeout(recWatchdog); recWatchdog = null; }
+      if(btnEl) btnEl.textContent = '🔴 麥克風已開！請大聲唸出來（點此停止）';
+      statusFn(`🔴 收音中（${lang === 'zh-TW' ? '請唸中文' : '請唸英文'}）...`, 'warn');
+    };
+
+    rec.onspeechstart = ()=>{
+      if(btnEl) btnEl.textContent = '🎙️ 聽到聲音了！辨識中...';
+    };
+
+    rec.onresult = (ev)=>{
+      const resObj = ev.results[ev.results.length - 1];
+      if(!resObj.isFinal){
+        lastInterim = resObj[0]?.transcript || '';
+        statusFn(`🎙️ 聽見：「${lastInterim}」...`, 'warn');
+        return;
+      }
+      handled = true;
+      const cands = [];
+      for(let i=0;i<resObj.length;i++) cands.push(resObj[i].transcript);
       stopVoiceRec();
-      onErrorCb('start-fail', '啟動麥克風失敗：' + err.message);
-    }
-  }, 450);
+      onResultCb(cands);
+    };
+
+    rec.onerror = (ev)=>{
+      handled = true;
+      const errMap = {
+        'not-allowed': '麥克風權限被封鎖！請點 Chrome 網址列左側圖示 → 權限 → 允許麥克風',
+        'service-not-allowed': '系統語音服務未啟用，請確認手機已開啟 Google 語音辨識',
+        'no-speech': '沒有聽到聲音，請靠近麥克風大聲唸一次',
+        'audio-capture': '找不到可用麥克風（可能被通話或其他 App 佔用中）',
+        'network': '語音辨識需要網路連線，請檢查網路狀態',
+        'aborted': '已取消收音'
+      };
+      const code = ev.error || 'unknown';
+      stopVoiceRec();
+      if(code !== 'aborted'){
+        onErrorCb(code, errMap[code] || `收音錯誤碼：${code}`);
+      }
+    };
+
+    rec.onend = ()=>{
+      if(!handled && isRecActive){
+        if(lastInterim.trim()){
+          handled = true;
+          const fallback = [lastInterim.trim()];
+          stopVoiceRec();
+          onResultCb(fallback);
+        } else {
+          stopVoiceRec();
+          onErrorCb('no-speech', '收音結束但未偵測到語音，請再按一次並大聲唸出');
+        }
+      }
+    };
+
+    // Synchronous start inside user click gesture for Android Chrome!
+    rec.start();
+  }catch(err){
+    stopVoiceRec();
+    onErrorCb('start-fail', '啟動麥克風失敗：' + err.message);
+  }
 }
 
 /* ================= LEARNING PROGRESS & FREQUENCY WEIGHTING ================= */
@@ -808,14 +865,12 @@ function getAllWords(){
 function getPoolWords(){
   const prof = curProf();
   let list = getAllWords();
-  // Warmup filter
   if(state.warmupActive){
     const mIds = Object.keys(prof.mistakes).filter(id => prof.mistakes[id] > 0);
     const mWords = list.filter(w => mIds.includes(w.id));
     if(mWords.length) return mWords;
     state.warmupActive = false;
   }
-  // A-Z filter
   if(store.settings.azFilter && store.settings.azFilter !== 'ALL'){
     const byAz = list.filter(w => w.letter === store.settings.azFilter);
     if(byAz.length) list = byAz;
@@ -830,7 +885,6 @@ function pickWeightedWord(excludeId){
   const prof = curProf();
   const pool = list.length > 1 ? list.filter(w=>w.id !== excludeId) : list;
   if(!store.settings.autoWeight) return pool[Math.floor(Math.random()*pool.length)];
-  // Lower learning count = higher frequency weight
   const weights = pool.map(w=>{
     const c = prof.progress[w.id]?.count || 0;
     const m = prof.mistakes[w.id] || 0;
@@ -844,7 +898,7 @@ function pickWeightedWord(excludeId){
   }
   return pool[0];
 }
-function recordSuccess(itemId, pts, isWarmupHit=false){
+function recordSuccess(itemId, pts){
   const prof = curProf();
   if(!prof.progress[itemId]) prof.progress[itemId] = {count:0, points:0};
   prof.progress[itemId].count += 1;
@@ -864,7 +918,7 @@ function recordSuccess(itemId, pts, isWarmupHit=false){
 }
 function recordMistake(itemId){
   const prof = curProf();
-  prof.mistakes[itemId] = 2; // Needs 2 hits to clear
+  prof.mistakes[itemId] = 2;
   state.sessionMiss += 1;
   saveStore();
   renderWarmup();
@@ -904,7 +958,6 @@ function nextChallenge(forceNew=false){
     state.voiceDir = state.voiceDir === 'en2zh' ? 'zh2en' : 'en2zh';
   }
   renderChallenge();
-  // Auto play English audio in queue/typing/combo5 or en2zh
   if(state.mode==='queue' || state.mode==='combo5' || (state.mode==='voice' && state.voiceDir==='en2zh')){
     speakCurrentEn();
   }
@@ -975,7 +1028,7 @@ function renderChallenge(){
       pMain.textContent = `${w.emoji} ${w.zh}`;
       pSub.textContent = '請唸出對應的英文單字 (en-US)';
     }
-    document.getElementById('btnRec').textContent = '🎙️ 開始唸讀（免CD出兵）';
+    if(!isRecActive) document.getElementById('btnRec').textContent = '🎙️ 開始唸讀（免CD出兵）';
     document.getElementById('voiceManualIn').value = '';
   } else if(state.mode === 'typing'){
     typeBox.classList.add('show');
@@ -988,7 +1041,7 @@ function renderChallenge(){
     modeBadge.textContent = '⚡ 五連發特攻 (自選5隻)';
     pMain.textContent = s.en;
     pSub.textContent = `${s.zh}（唸對達標暫停選 5 隻免CD齊發）`;
-    document.getElementById('btnRec').textContent = '🎙️ 開始詠唱咒語（五連發）';
+    if(!isRecActive) document.getElementById('btnRec').textContent = '🎙️ 開始詠唱咒語（五連發）';
     document.getElementById('voiceManualIn').value = '';
   }
 }
@@ -1001,7 +1054,7 @@ function handleQueueOption(isCorrect, btn){
     recordSuccess(w.id, pts);
     state.stardust += 35;
     enqueueCat(state.selectedCat, false);
-    setStatus(`✅ 答對「${w.en} / ${w.zh}」+${pts}分・+${35}✨！已加入出兵排隊`, 'ok');
+    setStatus(`✅ 答對「${w.en} / ${w.zh}」+${pts}分・+35✨！已加入出兵排隊`, 'ok');
     setTimeout(()=>nextChallenge(true), 320);
   } else {
     btn.classList.add('bad');
@@ -1012,21 +1065,35 @@ function handleQueueOption(isCorrect, btn){
 }
 
 function startVoiceRec(){
+  if(isRecActive){
+    stopVoiceRec();
+    setStatus('⏹ 已停止收音，可再次點擊開始唸讀', 'warn');
+    return;
+  }
   if(state.track === '5yo') state.voicePaused = true;
   updateStageBanner();
   const isEnTarget = (state.mode === 'combo5') || (state.voiceDir === 'zh2en');
   const lang = isEnTarget ? 'en-US' : 'zh-TW';
+
+  // Stop audio and previous rec BEFORE updating button UI
+  stopAudio();
+  stopVoiceRec();
+
   const b = document.getElementById('btnRec');
   b.classList.add('listening');
-  b.textContent = '🔴 準備收音中（請說話）...';
-  setStatus(`🎙️ 已停止播音並緩衝 450ms，請唸出${isEnTarget?'英文':'中文'}...`, 'warn');
+  b.textContent = '🟡 啟動麥克風中...（點此取消）';
+  setStatus(`🎙️ 正在開啟麥克風（${isEnTarget?'en-US 英文':'zh-TW 中文'}）...`, 'warn');
 
-  runSpeechRecognition(lang, (cands)=>{
-    verifyVoiceCandidates(cands);
-  }, (code, msg)=>{
-    state.voiceFailStreak++;
-    setStatus(`⚠️ ${msg}（可重試或點「↩ 切回排隊」）`, 'warn');
-  });
+  runSpeechRecognition(
+    lang,
+    b,
+    (msg, cls)=>setStatus(msg, cls),
+    (cands)=>{ verifyVoiceCandidates(cands); },
+    (code, msg)=>{
+      state.voiceFailStreak++;
+      setStatus(`⚠️ ${msg}（可重試或點「↩ 切回排隊」）`, 'bad');
+    }
+  );
 }
 
 function submitVoiceManual(){
@@ -1057,7 +1124,6 @@ function verifyVoiceCandidates(cands, isManual=false){
   if(state.voiceDir === 'en2zh'){
     const res = evaluateChinese(cands, w.zh, w.en);
     if(res.echo){
-      // Never pollute mistakes on English echo!
       setStatus(`⚠️ 偵測到英文回音／語系未切（聽到「${res.heard}」），請唸中文「${w.zh}」（不計入錯題）`, 'warn');
       return;
     }
@@ -1111,7 +1177,7 @@ function submitTypingWord(){
   }
 }
 
-/* ================= G5 GRAMMAR (Option Deploy + Typing 3-Cat Mode) ================= */
+/* ================= G5 GRAMMAR ================= */
 function setGramMode(m){
   state.gramMode = m;
   document.getElementById('btnGramOpt').classList.toggle('active', m==='opt');
@@ -1145,7 +1211,7 @@ function renderGrammar(){
           b.classList.add('ok');
           recordSuccess(g.id, 15);
           state.stardust += 30;
-          enqueueCat(state.selectedCat, false); // Fixed: Grammar option properly deploys via CD queue!
+          enqueueCat(state.selectedCat, false);
           setGramMsg(`✅ 文法答對「${g.ans}」！+30✨・+15分，已派 ${CATS[state.selectedCat].name} 進場！`, 'ok');
           setTimeout(nextGrammar, 420);
         } else {
@@ -1184,7 +1250,7 @@ function setGramMsg(msg, cls=''){
   el.className = 'status-msg ' + cls;
 }
 
-/* ================= PICK MODE (3-Cat Typing / 5-Cat Combo) ================= */
+/* ================= PICK MODE ================= */
 function enterPickMode(count){
   state.pickNeeded = count;
   state.pickedCats = [];
@@ -1231,7 +1297,6 @@ function onCatClick(idx){
 function enqueueCat(catIdx, ignoreCD=false){
   state.qAnswered++;
   if(ignoreCD){
-    // Also deduct 1 queued slot if pending
     if(state.deployQueue.length > 0) state.deployQueue.shift();
     spawnAlly(catIdx, true);
   } else {
@@ -1270,7 +1335,6 @@ function spawnAlly(catIdx, ignoreCD){
     emoji: c.emoji,
     color: c.color
   });
-  // Visible spawn flash + micro knockback on enemies hugging player tower
   state.flashes.push({x:62, y:85, r:10, life:0.35, color:c.color});
   state.enemies.forEach(e=>{ if(e.x < 115) e.x += 18; });
   state.floats.push({x:66, y:56, text:`${c.emoji}出擊!`, color:'#fde047', life:0.9});
@@ -1308,7 +1372,7 @@ function upgradeTower(){
   updateHUD();
 }
 
-/* ================= LASER ULTIMATE (Unlimited Time Voice Gate) ================= */
+/* ================= LASER ULTIMATE ================= */
 function openLaserModal(){
   if(state.laserCharge < 100){
     setStatus(`⚡ 雷射充能中（目前 ${Math.floor(state.laserCharge)}%），答題即可快速充能！`, 'warn');
@@ -1333,12 +1397,24 @@ function closeLaserModal(){
   updateStageBanner();
 }
 function startLaserVoice(){
+  if(isRecActive){
+    stopVoiceRec();
+    document.getElementById('laserStatus').textContent = '⏹ 已停止收音，可再次點擊詠唱';
+    return;
+  }
+  stopAudio();
+  stopVoiceRec();
   const lb = document.getElementById('btnLaserRec');
   lb.classList.add('listening');
-  lb.textContent = '🔴 聆聽咒語中...';
-  runSpeechRecognition('en-US', (cands)=>verifyLaser(cands), (code,msg)=>{
-    document.getElementById('laserStatus').textContent = `⚠️ ${msg}，可重試或使用下方手動輸入`;
-  });
+  lb.textContent = '🟡 啟動麥克風中...（點此取消）';
+  document.getElementById('laserStatus').textContent = '🎙️ 正在開啟麥克風（en-US）...';
+  runSpeechRecognition(
+    'en-US',
+    lb,
+    (msg)=>{ document.getElementById('laserStatus').textContent = msg; },
+    (cands)=>verifyLaser(cands),
+    (code,msg)=>{ document.getElementById('laserStatus').textContent = `⚠️ ${msg}，可重試或使用下方手動輸入`; }
+  );
 }
 function submitLaserManual(){
   const v = document.getElementById('laserManualIn').value.trim();
@@ -1376,7 +1452,6 @@ function setTrack(t){
   state.track = t;
   store.activeTrack = t;
   saveStore();
-  // Lock current word when switching track!
   updateTrackUI();
   renderWarmup();
   renderChallenge();
@@ -1725,7 +1800,6 @@ function gameLoop(ts){
 
   if(!isBattlePaused()){
     const dt = rawDt * state.speed * BASE_TIME_SCALE;
-    // Cooldowns & FIFO auto deploy
     let cdChanged = false;
     for(let i=0;i<state.catCDs.length;i++){
       if(state.catCDs[i] > 0){
@@ -1735,14 +1809,12 @@ function gameLoop(ts){
     }
     processDeployQueue();
 
-    // Passive stardust
     state.dustTimer += dt;
     if(state.dustTimer >= 0.45){
       state.stardust += 6 + state.towerLevel;
       state.dustTimer = 0;
     }
 
-    // Enemy spawning
     state.spawnTimer -= dt;
     if(state.spawnTimer <= 0){
       spawnEnemy();
@@ -1750,7 +1822,6 @@ function gameLoop(ts){
       state.spawnTimer = Math.max(2.6, 5.4 - state.stage * 0.25);
     }
 
-    // Update Allies
     state.allies.forEach(a=>{
       a.atkCd = Math.max(0, a.atkCd - dt);
       let target = null, minD = 9999;
@@ -1780,7 +1851,6 @@ function gameLoop(ts){
       }
     });
 
-    // Update Enemies
     state.enemies.forEach(e=>{
       e.atkCd = Math.max(0, e.atkCd - dt);
       let target = null, minD = 9999;
@@ -1805,7 +1875,6 @@ function gameLoop(ts){
       }
     });
 
-    // Cleanup dead
     state.allies = state.allies.filter(a=>a.hp > 0);
     const beforeE = state.enemies.length;
     state.enemies = state.enemies.filter(e=>e.hp > 0);
@@ -1813,18 +1882,16 @@ function gameLoop(ts){
       state.stardust += (beforeE - state.enemies.length) * 20;
     }
 
-    // Visual effects
     state.floats.forEach(f=>{ f.y -= 24 * dt; f.life -= rawDt; });
     state.floats = state.floats.filter(f=>f.life > 0);
     state.flashes.forEach(fl=>{ fl.r += 70 * rawDt; fl.life -= rawDt; });
     state.flashes = state.flashes.filter(fl=>fl.life > 0);
     if(state.laserBeamT > 0) state.laserBeamT = Math.max(0, state.laserBeamT - rawDt);
 
-    // Win / Lose check
     if(state.enemyHp <= 0){
       logSession('勝利');
       const nextSt = state.stage + 1;
-      setStatus(`🎉 第 ${state.stage} 場大勝利！即將前進第 ${nextSt} 場（${nextSt%2===0?'雙數場聽音':'單數場看中選英'}）！`, 'ok');
+      setStatus(`🎉 第 ${state.stage} 場大勝利！即將前進第 ${nextSt} 場！`, 'ok');
       resetBattle(nextSt);
     } else if(state.towerHp <= 0){
       logSession('守塔失敗');
@@ -1848,16 +1915,13 @@ function drawBattlefield(){
   ctx.fillStyle = '#080e20';
   ctx.fillRect(0,0,460,142);
 
-  // Stars
   ctx.fillStyle = 'rgba(226,232,240,.65)';
   stars.forEach(s=>{ ctx.beginPath(); ctx.arc(s.x,s.y,s.r,0,Math.PI*2); ctx.fill(); });
 
-  // Ground
   ctx.strokeStyle = '#334e8d';
   ctx.lineWidth = 2;
   ctx.beginPath(); ctx.moveTo(0,118); ctx.lineTo(460,118); ctx.stroke();
 
-  // 1/3 Defense Line & 1/2 Center Line
   ctx.setLineDash([4,4]);
   ctx.strokeStyle = 'rgba(248,113,113,.5)';
   ctx.beginPath(); ctx.moveTo(153,8); ctx.lineTo(153,118); ctx.stroke();
@@ -1868,21 +1932,18 @@ function drawBattlefield(){
   ctx.fillStyle = '#fca5a5'; ctx.fillText('1/3 防線', 132, 133);
   ctx.fillStyle = '#7dd3fc'; ctx.fillText('1/2 中線', 210, 133);
 
-  // Player Tower (Left)
   ctx.fillStyle = '#1d4ed8'; ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 2.5;
   ctx.fillRect(14,32,38,86); ctx.strokeRect(14,32,38,86);
   const pRatio = Math.max(0, state.towerHp / state.towerMaxHp);
   ctx.fillStyle = '#1e293b'; ctx.fillRect(14,22,38,6);
   ctx.fillStyle = '#22c55e'; ctx.fillRect(14,22,38*pRatio,6);
 
-  // Enemy Tower (Right)
   ctx.fillStyle = '#6b21a8'; ctx.strokeStyle = '#f472b6'; ctx.lineWidth = 2.5;
   ctx.fillRect(408,32,38,86); ctx.strokeRect(408,32,38,86);
   const eRatio = Math.max(0, state.enemyHp / state.enemyMaxHp);
   ctx.fillStyle = '#1e293b'; ctx.fillRect(408,22,38,6);
   ctx.fillStyle = '#ef4444'; ctx.fillRect(408,22,38*eRatio,6);
 
-  // Spawn Flashes
   state.flashes.forEach(fl=>{
     ctx.strokeStyle = fl.color;
     ctx.globalAlpha = Math.max(0, fl.life * 2.5);
@@ -1891,7 +1952,6 @@ function drawBattlefield(){
     ctx.globalAlpha = 1;
   });
 
-  // Allies
   state.allies.forEach(a=>{
     ctx.fillStyle = a.color;
     ctx.beginPath(); ctx.arc(a.x,a.y,11,0,Math.PI*2); ctx.fill();
@@ -1901,7 +1961,6 @@ function drawBattlefield(){
     ctx.fillStyle = '#4ade80'; ctx.fillRect(a.x-11,a.y-17,22*Math.max(0,a.hp/a.maxHp),3);
   });
 
-  // Enemies
   state.enemies.forEach(e=>{
     ctx.fillStyle = e.boss ? '#a855f7' : '#ef4444';
     ctx.beginPath(); ctx.arc(e.x,e.y,e.r,0,Math.PI*2); ctx.fill();
@@ -1913,7 +1972,6 @@ function drawBattlefield(){
     ctx.fillStyle = '#f87171'; ctx.fillRect(e.x-12,e.y-e.r-7,24*Math.max(0,e.hp/e.maxHp),3);
   });
 
-  // Laser Beam
   if(state.laserBeamT > 0){
     ctx.save();
     ctx.globalAlpha = Math.min(1, state.laserBeamT * 1.4);
@@ -1926,7 +1984,6 @@ function drawBattlefield(){
     ctx.restore();
   }
 
-  // Floating Texts
   ctx.textAlign = 'center';
   ctx.font = 'bold 11px sans-serif';
   state.floats.forEach(f=>{
@@ -1949,7 +2006,6 @@ bindPauseInput('gramTypeIn', submitGramType);
 document.getElementById('voiceManualIn').addEventListener('keydown', e=>{ if(e.key==='Enter') submitVoiceManual(); });
 document.getElementById('laserManualIn').addEventListener('keydown', e=>{ if(e.key==='Enter') submitLaserManual(); });
 
-// Init
 updateTrackUI();
 setSpeed(state.speed);
 renderWarmup();
