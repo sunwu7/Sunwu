@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>星座進擊小巨人 v5.1・黃金記憶×CSV雙向題庫版</title>
+<title>星座進擊小巨人 v6.0・雙人連線對戰×黃金記憶版</title>
 <style>
 :root{
   --bg:#081022;--panel:#101c38;--line:#2d457d;
@@ -87,7 +87,7 @@ button:active{transform:scale(.95)}
 .due-dot{position:absolute;top:-3px;right:-3px;min-width:14px;height:14px;border-radius:99px;background:#ef4444;color:#fff;font-size:9px;line-height:14px;text-align:center;padding:0 3px;display:none}
 .due-dot.show{display:block}
 
-/* 2. HALF-SCREEN Cartoon Battlefield */
+/* 2. HALF-SCREEN Cartoon Battlefield (47dvh) */
 .stage-wrap{
   flex:0 0 46.5dvh;min-height:220px;position:relative;
   border:2px solid #7dd3fc;border-radius:14px;overflow:hidden;background:#68c2ff;
@@ -289,12 +289,14 @@ canvas{display:block;width:100%;height:100%}
 .range-row{display:flex;align-items:center;gap:8px}
 .range-row input[type=range]{flex:1;accent-color:#fbbf24}
 
+/* Golden Memory 9-Node Curve Grid */
 .gm-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
 .gm-node{background:#0a1124;border:1px solid #283c6e;border-radius:9px;padding:6px 4px;text-align:center}
 .gm-node.has{border-color:#fbbf24;background:#261d09}
 .gm-n-lbl{font-size:10px;color:#93c5fd;font-weight:800}
 .gm-n-cnt{font-size:13px;font-weight:900;color:#fde047;margin-top:2px}
 
+/* Bank Manager List */
 .bank-list{display:flex;flex-direction:column;gap:5px;max-height:280px;overflow-y:auto}
 .bank-item{background:#0a1124;border:1px solid #243663;border-radius:9px;padding:7px 8px;display:flex;flex-direction:column;gap:4px}
 .bank-item.off{opacity:.5;border-style:dashed}
@@ -308,7 +310,61 @@ canvas{display:block;width:100%;height:100%}
 .bi-btn.red{background:#7f1d1d;border-color:#ef4444;color:#fecaca}
 .add-form{display:grid;grid-template-columns:1fr 1fr;gap:5px}
 .form-in{background:#080e1f;border:1px solid #334e8d;border-radius:7px;color:#fff;padding:6px 7px;font-size:11.5px;width:100%}
+
+/* ==================== v6.0 MULTIPLAYER STYLES ==================== */
+.splash-btn-row{display:grid;grid-template-columns:1.35fr 1fr;gap:7px;width:100%;max-width:350px}
+.splash-mp-btn{
+  padding:14px 10px;border-radius:16px;font-size:15px;font-weight:900;
+  background:linear-gradient(135deg,#0284c7,#7c3aed);color:#fff;
+  border:2.5px solid #bae6fd;box-shadow:0 0 22px rgba(56,189,248,.6);
+}
+.mp-top-btn{background:linear-gradient(135deg,#0284c7,#6d28d9);border:1px solid #7dd3fc;color:#fff;border-radius:8px;padding:3px 7px;font-size:11px;font-weight:900;white-space:nowrap}
+.mp-top-btn.live{background:linear-gradient(135deg,#dc2626,#ea580c);border-color:#fde047;animation:laserPulse 1.4s infinite}
+.mp-banner{
+  position:absolute;top:29px;left:7px;right:7px;z-index:5;display:none;
+  align-items:center;justify-content:space-between;gap:4px;pointer-events:auto;
+}
+.mp-banner.show{display:flex}
+.stage-wrap.mp-live .audio-slow-tag{top:56px}
+.mp-peer-pill{
+  background:rgba(15,23,42,.88);border:1.5px solid #38bdf8;color:#e0f2fe;
+  padding:2px 8px;border-radius:99px;font-size:10px;font-weight:900;white-space:nowrap;
+}
+.mp-peer-pill.pvp{border-color:#f43f5e;color:#fecdd3}
+.mp-peer-pill.coop{border-color:#4ade80;color:#bbf7d0}
+.mp-emotes{display:flex;gap:3px}
+.em-btn{
+  background:rgba(15,23,42,.86);border:1px solid rgba(251,191,36,.7);border-radius:99px;
+  padding:2px 6px;font-size:10.5px;font-weight:900;color:#fde68a;
+}
+.mp-emote-pop{
+  position:absolute;top:56px;right:10px;z-index:8;
+  background:linear-gradient(135deg,#1e3a8a,#6d28d9);border:2px solid #fde047;
+  color:#fff;padding:4px 10px;border-radius:12px;font-size:12px;font-weight:900;
+  opacity:0;transform:translateY(-8px) scale(.85);transition:.2s;pointer-events:none;
+}
+.mp-emote-pop.show{opacity:1;transform:translateY(0) scale(1)}
+
+/* Multiplayer Lobby Modal */
+.room-code-big{
+  font-size:34px;font-weight:900;letter-spacing:10px;color:#fde047;
+  background:#070d1e;border:2px dashed #38bdf8;border-radius:14px;
+  padding:10px 14px 10px 24px;text-align:center;font-variant-numeric:tabular-nums;
+}
+.join-row{display:flex;gap:6px;align-items:center}
+.code-in{
+  flex:1;background:#070d1e;border:2px solid #38bdf8;border-radius:10px;color:#fde047;
+  padding:10px;font-size:22px;font-weight:900;text-align:center;letter-spacing:6px;width:100%;
+}
+.mp-status-box{
+  background:#0a1226;border:1px solid #334e8d;border-radius:10px;padding:8px 10px;
+  font-size:12px;font-weight:800;color:#bae6fd;line-height:1.45;text-align:center;
+}
+.mp-status-box.ok{border-color:#22c55e;color:#86efac;background:#072415}
+.mp-status-box.err{border-color:#ef4444;color:#fca5a5;background:#2b0c12}
+
 </style>
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 </head>
 <body>
 
@@ -318,7 +374,7 @@ canvas{display:block;width:100%;height:100%}
 <!-- Opening 3-Player & Level Selector Splash -->
 <div class="start-splash" id="startSplash">
   <div class="splash-logo">🦁⚔️🏰</div>
-  <div class="splash-title">星座進擊小巨人 v5.1</div>
+  <div class="splash-title">星座進擊小巨人 v6.0</div>
   <div class="splash-players" id="splashPlayers"></div>
   <div class="splash-mode-row">
     <button class="mode-pick active" id="sp5yo" onclick="pickSplashTrack('5yo')">
@@ -335,7 +391,10 @@ canvas{display:block;width:100%;height:100%}
     <div class="lv-chips" id="splashLvChips"></div>
   </div>
   <div class="splash-best" id="splashBest">🏆 紀錄：第 1 階｜0 分｜黃金記憶到期 0 項</div>
-  <button class="splash-btn" onclick="unlockAndStart()">🚀 點擊開戰！（啟動黃金記憶）</button>
+  <div class="splash-btn-row">
+    <button class="splash-btn" onclick="unlockAndStart()">🚀 單人開戰</button>
+    <button class="splash-mp-btn" onclick="unlockAndOpenLobby()">🌐 雙人連線</button>
+  </div>
 </div>
 
 <div class="app" id="appRoot">
@@ -347,6 +406,7 @@ canvas{display:block;width:100%;height:100%}
       <button class="spd-btn" id="btnSpeed" onclick="cycleSpeed()">⚡1x</button>
     </div>
     <div class="top-btns">
+      <button class="mp-top-btn" id="btnMpTop" onclick="openMpLobby()">🌐連線</button>
       <button class="mini-btn" id="btnSfx" onclick="toggleSfx()">🔊</button>
       <button class="mini-btn" onclick="openParentModal('gm')">⚙️<span class="due-dot" id="dueDot">0</span></button>
     </div>
@@ -361,6 +421,16 @@ canvas{display:block;width:100%;height:100%}
       <span class="hud-pill tier" id="hudTier">第1階・Lv.1</span>
       <span class="hud-pill gold" id="hudScore">🔥0連｜分0｜高0</span>
     </div>
+    <div class="mp-banner" id="mpBanner">
+      <span class="mp-peer-pill" id="mpPeerPill">🌐 連線中</span>
+      <div class="mp-emotes">
+        <button class="em-btn" onclick="sendEmote('🔥','加油!')">🔥</button>
+        <button class="em-btn" onclick="sendEmote('⚡','小心!')">⚡</button>
+        <button class="em-btn" onclick="sendEmote('😱','救命!')">😱</button>
+        <button class="em-btn" style="border-color:#f43f5e;color:#fecaca" onclick="confirmLeaveMp()">🚪</button>
+      </div>
+    </div>
+    <div class="mp-emote-pop" id="mpEmotePop"></div>
     <div class="audio-slow-tag" id="audioSlowTag">🔊 語音播報中・戰場緩速</div>
     <div class="chest-float" id="chestFloat">🎁 <span class="chest-dots" id="chestDots"></span></div>
     <button class="laser-key" id="btnLaser" onclick="fireLaserNow()">⚡ 雷射 0%</button>
@@ -380,7 +450,7 @@ canvas{display:block;width:100%;height:100%}
     <div class="prompt-card" id="promptCard" onclick="replayCurrentAudio()">
       <div class="phase-row">
         <span class="phase-pill" id="phasePill">1. 聽音破冰</span>
-        <span class="deck-pill" id="deckPill">🃏 5句組 ○○○○○</span>
+        <span class="deck-pill" id="deckPill">🃏 句組 ○○○○○</span>
         <span class="audio-hint" id="audioHint">🔊 點此重聽</span>
       </div>
       <div class="prompt-main" id="promptMain">🔊 專心聽發音</div>
@@ -413,11 +483,11 @@ canvas{display:block;width:100%;height:100%}
   </div>
 </div>
 
-<!-- 3-Tab War Room: Golden Memory / Editable CSV Bank / 3-Player Settings -->
+<!-- 3-Tab War Room: Settings / Golden Memory / Editable CSV Bank -->
 <div class="overlay" id="parentOverlay">
   <div class="modal-box">
     <div class="modal-head">
-      <h3 id="parentHeadTitle">⚙️ 黃金記憶與題庫中心（v5.1）</h3>
+      <h3 id="parentHeadTitle">⚙️ 黃金記憶與題庫中心（v6.0）</h3>
       <button class="mini-btn" onclick="closeParentModal()">✕</button>
     </div>
     <div class="modal-tabs">
@@ -429,9 +499,32 @@ canvas{display:block;width:100%;height:100%}
   </div>
 </div>
 
+
+<!-- Multiplayer 4-Digit Room Lobby Modal -->
+<div class="overlay" id="mpOverlay">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>🌐 雙人連線對戰大廳（v6.0・免註冊4碼房號）</h3>
+      <button class="mini-btn" onclick="closeMpLobby()">✕</button>
+    </div>
+    <div class="modal-body" id="mpBody"></div>
+  </div>
+</div>
+
+<!-- Multiplayer Match Result Overlay -->
+<div class="overlay" id="mpEndOverlay">
+  <div class="chest-modal">
+    <div style="font-size:22px;font-weight:900;color:#fde047" id="mpEndTitle">🏆 連線對戰結束！</div>
+    <div style="font-size:13px;color:#bae6fd;line-height:1.45" id="mpEndDesc"></div>
+    <div class="run-grid" id="mpEndStats"></div>
+    <button class="chest-cta" id="btnMpRematch" onclick="requestMpRematch()">🔄 立刻再戰一局！</button>
+    <button class="chest-cta soft" onclick="leaveMpToSolo()">🏠 離開房間・回單人練習</button>
+  </div>
+</div>
+
 <script>
 /* ============================================================================
-   1. EBBINGHAUS 9-NODE GOLDEN MEMORY & EMBEDDED 100 WORDS + 100 SENTENCES
+   1. GOLDEN MEMORY CONSTANTS (Ebbinghaus 8+1 Golden Memory Nodes)
    ============================================================================ */
 const GOLDEN_NODES = [
   { idx:0, label:'5分鐘',  ms: 5 * 60 * 1000 },
@@ -454,79 +547,8 @@ const HEROES = [
   {id:'mage',name:'水瓶星導師',icon:'✨',kind:'mage',hp:215,atk:48,spd:52,range:132,cape:'#047857',accent:'#22d3ee',shot:'#67e8f9'}
 ];
 
-// 100 Graded Words (Lv.1 - Lv.10, 10 per level)
-const DEFAULT_WORDS = [
-  '1|動物|cat|貓|🐱','1|動物|dog|狗|🐶','1|動物|bird|小鳥|🐦','1|動物|fish|魚|🐟','1|動物|pig|豬|🐷',
-  '1|動物|duck|鴨子|🦆','1|動物|bear|熊|🐻','1|動物|frog|青蛙|🐸','1|動物|lion|獅子|🦁','1|動物|ant|螞蟻|🐜',
-  '2|食物|apple|蘋果|🍎','2|食物|cake|蛋糕|🎂','2|食物|egg|雞蛋|🥚','2|食物|milk|牛奶|🥛','2|食物|water|水|💧',
-  '2|食物|pizza|披薩|🍕','2|食物|ice|冰塊|🧊','2|顏色|red|紅色|❤️','2|顏色|green|綠色|💚','2|顏色|yellow|黃色|💛',
-  '3|身體|eye|眼睛|👀','3|身體|ear|耳朵|👂','3|身體|nose|鼻子|👃','3|身體|hand|手|✋','3|身體|head|頭|🙂',
-  '3|身體|leg|腿|🦵','3|動作|run|跑步|🏃','3|動作|jump|跳躍|🦘','3|動作|play|玩耍|🎠','3|動作|open|打開|📂',
-  '4|家庭|dad|爸爸|👨','4|家庭|mom|媽媽|👩','4|家庭|home|家|🏠','4|物品|book|書|📖','4|物品|ball|球|⚽',
-  '4|物品|bag|書包|🎒','4|物品|pen|筆|🖊️','4|物品|cup|杯子|🥤','4|物品|door|門|🚪','4|物品|hat|帽子|👒',
-  '5|自然|sun|太陽|☀️','5|自然|moon|月亮|🌙','5|自然|star|星星|⭐','5|自然|tree|樹|🌳','5|自然|flower|花|🌸',
-  '5|自然|rain|下雨|🌧️','5|交通|car|汽車|🚗','5|交通|train|火車|🚆','5|交通|ship|大船|🚢','5|自然|zoo|動物園|🦓',
-  '6|動物|rabbit|兔子|🐰','6|動物|tiger|老虎|🐯','6|動物|panda|熊貓|🐼','6|動物|monkey|猴子|🐵','6|動物|horse|馬|🐴',
-  '6|動物|elephant|大象|🐘','6|居家|table|桌子|🛋️','6|居家|window|窗戶|🪟','6|居家|clock|時鐘|⏰','6|居家|lamp|檯燈|💡',
-  '7|校園|school|學校|🏫','7|校園|desk|書桌|🪑','7|校園|time|時間|⏳','7|校園|name|名字|🏷️','7|校園|ask|詢問|🙋',
-  '7|冒險|king|國王|👑','7|冒險|queen|皇后|👸','7|冒險|knight|騎士|🛡️','7|冒險|key|鑰匙|🔑','7|冒險|map|地圖|🗺️',
-  '8|生活|umbrella|雨傘|☂️','8|生活|orange|柳橙|🍊','8|生活|violin|小提琴|🎻','8|生活|robot|機器人|🤖','8|動物|whale|鯨魚|🐋',
-  '8|動物|octopus|章魚|🐙','8|動物|zebra|斑馬|🦓','8|動物|owl|貓頭鷹|🦉','8|形容|quick|快速的|⚡','8|方位|under|在下面|⬇️',
-  '9|情緒|happy|開心的|😄','9|情緒|tired|累的|😴','9|形容|brave|勇敢的|🦁','9|形容|heavy|重的|🏋️','9|動詞|build|建造|🧱',
-  '9|動詞|protect|保護|🛡️','9|動詞|remember|記得|🧠','9|動詞|practice|練習|🎯','9|時間|tomorrow|明天|📅','9|地點|market|市場|🏪',
-  '10|生活|schedule|行程表|🗓️','10|生活|breakfast|早餐|🥪','10|生活|weather|天氣|⛅','10|生活|ticket|票券|🎫','10|生活|medicine|藥|💊',
-  '10|動詞|decide|決定|✅','10|動詞|explain|解釋|💬','10|動詞|prepare|準備|📦','10|形容|important|重要的|⭐','10|形容|delicious|美味的|😋'
-].map(s=>{
-  const [lv,cat,en,zh,emoji]=s.split('|');
-  return {id:'w_'+en.toLowerCase().replace(/[^a-z0-9]+/g,'_'),lv:+lv,cat,en,zh,emoji,date:'',rule:'一般',player:''};
-});
-
-// 100 Graded Sentences (Lv.1 - Lv.10, 10 per level)
-const DEFAULT_SENTS = [
-  '1|動物|I see a cat.|我看到一隻貓。','1|動物|It is a dog.|它是一隻狗。','1|動物|I like birds.|我喜歡小鳥。',
-  '1|動物|Look at the fish.|看那條魚。','1|物品|This is my book.|這是我的書。','1|物品|I have a ball.|我有一顆球。',
-  '1|自然|Look at the sun.|看那顆太陽。','1|食物|I eat an egg.|我吃一顆蛋。','1|問候|Good morning mom.|媽媽早安。',
-  '1|問候|Good night dad.|爸爸晚安。',
-  '2|食物|I like red apples.|我喜歡紅蘋果。','2|食物|Drink some cold water.|喝一點冷水。','2|動物|That is a big lion.|那是一隻大獅子。',
-  '2|動物|The pig is pink.|這隻豬是粉紅色的。','2|物品|It is a blue cup.|這是一個藍杯子。','2|自然|The tree is green.|這棵樹是綠色的。',
-  '2|食物|I want some milk.|我想要一些牛奶。','2|自然|Good night little star.|晚安小星星。','2|物品|My bag is yellow.|我的書包是黃色的。',
-  '2|祝福|Happy birthday to you.|祝你生日快樂。',
-  '3|動作|The frog can jump.|青蛙會跳。','3|動作|The bird can fly.|小鳥會飛。','3|動作|The duck can swim.|鴨子會游泳。',
-  '3|動作|I can run fast.|我可以跑很快。','3|指令|Open the blue door.|打開藍色的門。','3|指令|Close the big window.|關上大窗戶。',
-  '3|指令|Come and play now.|現在來玩吧。','3|指令|Wash your hands first.|先洗你的手。','3|身體|Touch your little nose.|摸摸你的小鼻子。',
-  '3|動作|Let us sing together.|讓我們一起唱歌。',
-  '4|動物|The bear is very big.|這隻熊非常大。','4|動物|The cute rabbit eats carrots.|可愛的兔子吃紅蘿蔔。','4|家庭|My dad drives a car.|我爸爸開一台車。',
-  '4|家庭|My mom makes a cake.|我媽媽做一個蛋糕。','4|食物|She likes to eat pizza.|她喜歡吃披薩。','4|居家|Put the book on the table.|把書放在桌上。',
-  '4|居家|The lamp is on the desk.|檯燈在書桌上。','4|天氣|It is sunny today.|今天是晴天。','4|情緒|We are very happy today.|我們今天非常開心。',
-  '4|日常|Please give me a pen.|請給我一支筆。',
-  '5|校園|We go to school every morning.|我們每天早上去上學。','5|校園|Please put your pen on the desk.|請把你的筆放在桌上。','5|動物|There is a cute panda at the zoo.|動物園裡有一隻可愛的熊貓。',
-  '5|動物|The yellow tiger sleeps under the tree.|黃色老虎在樹下睡覺。','5|自然|Look out the window at the moon.|往窗外看月亮。','5|動物|The fast rabbit runs in the rain.|跑得快的兔子在雨中奔跑。',
-  '5|動物|The giant whale swims in the sea.|巨大的鯨魚在海裡游泳。','5|才藝|My brother can play the violin.|我哥哥會拉小提琴。','5|日常|I brush my teeth every night.|我每天晚上刷牙。',
-  '5|日常|He drinks warm milk for breakfast.|他早餐喝溫牛奶。',
-  '6|冒險|The brave knight has a shield.|勇敢的騎士有盾牌。','6|冒險|The queen has a golden key.|皇后有一把金鑰匙。','6|冒險|Let us protect the star castle together.|讓我們一起守護星辰城堡。',
-  '6|科技|Our robot can help clean the room.|我們的機器人會幫忙打掃房間。','6|冒險|Look at the map to find treasure.|看地圖尋找寶藏。','6|天氣|Take an umbrella when it rains.|下雨的時候要帶傘。',
-  '6|交通|The green train moves very fast.|綠色火車跑得非常快。','6|校園|I finish my homework after dinner.|我晚餐後寫完功課。','6|習慣|She reads English books before bed.|她睡前讀英文書。',
-  '6|運動|They play basketball in the park.|他們在公園打籃球。',
-  '7|時間|What time does the train leave?|火車幾點出發？','7|日常|Where did you put my keys?|你把我的鑰匙放哪裡了？','7|食物|What would you like for dinner?|你晚餐想吃什麼？',
-  '7|天氣|How is the weather outside today?|今天外面的天氣怎麼樣？','7|健康|Do you feel better this morning?|你今天早上覺得好一點了嗎？','7|興趣|How often do you practice English?|你多久練習一次英文？',
-  '7|交通|How long does it take to get there?|到那裡需要花多久時間？','7|購物|How much is this red jacket?|這件紅色外套多少錢？','7|日常|Can you turn off the light please?|你可以幫忙關燈嗎？',
-  '7|計畫|What are you going to do tomorrow?|你明天打算做什麼？',
-  '8|過去|I went to the market yesterday.|我昨天去了市場。','8|過去|We had a great time at the beach.|我們在海邊玩得很開心。','8|因果|I am tired because I worked hard.|我很累因為我工作很努力。',
-  '8|因果|He stayed home because it rained heavily.|他待在家裡因為雨下得很大。','8|未來|We will visit our friends next weekend.|我們下週末會去拜訪朋友。','8|記憶|I will remember to bring my umbrella.|我會記得帶我的雨傘。',
-  '8|過去|She forgot to lock the front door.|她忘記鎖前門了。','8|建議|You should drink more water every day.|你每天應該多喝水。','8|比較|This backpack is heavier than that one.|這個背包比那個重。',
-  '8|習慣|Practice makes your English much better.|練習讓你的英文進步很多。',
-  '9|禮貌|Could you please help me with this?|請問你可以幫我處理這個嗎？','9|點餐|May I have a cup of hot coffee?|我可以點一杯熱咖啡嗎？','9|點餐|The beef noodles taste really delicious.|這碗牛肉麵吃起來真的很美味。',
-  '9|旅遊|Excuse me, where is the nearest station?|不好意思，最近的車站在哪裡？','9|旅遊|I would like to buy two train tickets.|我想買兩張火車票。','9|購物|Can I pay by credit card here?|這裡可以刷信用卡嗎？',
-  '9|溝通|Could you speak a little more slowly?|請問你可以說慢一點嗎？','9|溝通|Sorry, I did not catch that word.|抱歉，我沒聽清楚那個字。','9|健康|Please remember to take your medicine.|請記得吃你的藥。',
-  '9|家庭|Let us check our schedule for this week.|讓我們確認一下這週的行程表。',
-  '10|職場|Let me explain how this system works.|讓我來解釋這個系統怎麼運作。','10|職場|We need to prepare for tomorrow\'s meeting.|我們需要為明天的會議做準備。','10|決策|It is important to make a clear plan.|訂定清楚的計畫非常重要。',
-  '10|溝通|Thank you for taking time to help us.|謝謝你花時間幫助我們。','10|溝通|Please let me know if anything changes.|如果有任何變動請讓我知道。','10|決策|We have not decided where to eat yet.|我們還沒決定要去哪裡吃飯。',
-  '10|學習|Reviewing at the right time builds strong memory.|在對的時間複習能建立強大記憶。','10|生活|I feel much better after a good sleep.|好好睡一覺之後我覺得好多了。','10|生活|Small steps every day lead to big results.|每天一小步會帶來大成果。',
-  '10|溝通|That sounds like a really good idea.|那聽起來真是個很棒的主意。'
-].map((s,i)=>{
-  const [lv,cat,en,zh]=s.split('|');
-  return {id:'s_'+(i+1),lv:+lv,cat,en,zh,date:'',rule:'一般',player:''};
-});
+const DEFAULT_WORDS = [{"id":"w_cat","lv":1,"cat":"動物","en":"cat","zh":"貓","emoji":"🐱","date":"","rule":"一般","player":""},{"id":"w_dog","lv":1,"cat":"動物","en":"dog","zh":"狗","emoji":"🐶","date":"","rule":"一般","player":""},{"id":"w_bird","lv":1,"cat":"動物","en":"bird","zh":"小鳥","emoji":"🐦","date":"","rule":"一般","player":""},{"id":"w_fish","lv":1,"cat":"動物","en":"fish","zh":"魚","emoji":"🐟","date":"","rule":"一般","player":""},{"id":"w_pig","lv":1,"cat":"動物","en":"pig","zh":"豬","emoji":"🐷","date":"","rule":"一般","player":""},{"id":"w_duck","lv":1,"cat":"動物","en":"duck","zh":"鴨子","emoji":"🦆","date":"","rule":"一般","player":""},{"id":"w_bear","lv":1,"cat":"動物","en":"bear","zh":"熊","emoji":"🐻","date":"","rule":"一般","player":""},{"id":"w_frog","lv":1,"cat":"動物","en":"frog","zh":"青蛙","emoji":"🐸","date":"","rule":"一般","player":""},{"id":"w_lion","lv":1,"cat":"動物","en":"lion","zh":"獅子","emoji":"🦁","date":"","rule":"一般","player":""},{"id":"w_ant","lv":1,"cat":"動物","en":"ant","zh":"螞蟻","emoji":"🐜","date":"","rule":"一般","player":""},{"id":"w_apple","lv":2,"cat":"食物","en":"apple","zh":"蘋果","emoji":"🍎","date":"","rule":"一般","player":""},{"id":"w_cake","lv":2,"cat":"食物","en":"cake","zh":"蛋糕","emoji":"🎂","date":"","rule":"一般","player":""},{"id":"w_egg","lv":2,"cat":"食物","en":"egg","zh":"雞蛋","emoji":"🥚","date":"","rule":"一般","player":""},{"id":"w_milk","lv":2,"cat":"食物","en":"milk","zh":"牛奶","emoji":"🥛","date":"","rule":"一般","player":""},{"id":"w_water","lv":2,"cat":"食物","en":"water","zh":"水","emoji":"💧","date":"","rule":"一般","player":""},{"id":"w_pizza","lv":2,"cat":"食物","en":"pizza","zh":"披薩","emoji":"🍕","date":"","rule":"一般","player":""},{"id":"w_ice","lv":2,"cat":"食物","en":"ice","zh":"冰塊","emoji":"🧊","date":"","rule":"一般","player":""},{"id":"w_red","lv":2,"cat":"顏色","en":"red","zh":"紅色","emoji":"❤️","date":"","rule":"一般","player":""},{"id":"w_green","lv":2,"cat":"顏色","en":"green","zh":"綠色","emoji":"💚","date":"","rule":"一般","player":""},{"id":"w_yellow","lv":2,"cat":"顏色","en":"yellow","zh":"黃色","emoji":"💛","date":"","rule":"一般","player":""},{"id":"w_eye","lv":3,"cat":"身體","en":"eye","zh":"眼睛","emoji":"👀","date":"","rule":"一般","player":""},{"id":"w_ear","lv":3,"cat":"身體","en":"ear","zh":"耳朵","emoji":"👂","date":"","rule":"一般","player":""},{"id":"w_nose","lv":3,"cat":"身體","en":"nose","zh":"鼻子","emoji":"👃","date":"","rule":"一般","player":""},{"id":"w_hand","lv":3,"cat":"身體","en":"hand","zh":"手","emoji":"✋","date":"","rule":"一般","player":""},{"id":"w_head","lv":3,"cat":"身體","en":"head","zh":"頭","emoji":"🙂","date":"","rule":"一般","player":""},{"id":"w_leg","lv":3,"cat":"身體","en":"leg","zh":"腿","emoji":"🦵","date":"","rule":"一般","player":""},{"id":"w_run","lv":3,"cat":"動作","en":"run","zh":"跑步","emoji":"🏃","date":"","rule":"一般","player":""},{"id":"w_jump","lv":3,"cat":"動作","en":"jump","zh":"跳躍","emoji":"🦘","date":"","rule":"一般","player":""},{"id":"w_play","lv":3,"cat":"動作","en":"play","zh":"玩耍","emoji":"🎠","date":"","rule":"一般","player":""},{"id":"w_open","lv":3,"cat":"動作","en":"open","zh":"打開","emoji":"📂","date":"","rule":"一般","player":""},{"id":"w_dad","lv":4,"cat":"家庭","en":"dad","zh":"爸爸","emoji":"👨","date":"","rule":"一般","player":""},{"id":"w_mom","lv":4,"cat":"家庭","en":"mom","zh":"媽媽","emoji":"👩","date":"","rule":"一般","player":""},{"id":"w_home","lv":4,"cat":"家庭","en":"home","zh":"家","emoji":"🏠","date":"","rule":"一般","player":""},{"id":"w_book","lv":4,"cat":"物品","en":"book","zh":"書","emoji":"📖","date":"","rule":"一般","player":""},{"id":"w_ball","lv":4,"cat":"物品","en":"ball","zh":"球","emoji":"⚽","date":"","rule":"一般","player":""},{"id":"w_bag","lv":4,"cat":"物品","en":"bag","zh":"書包","emoji":"🎒","date":"","rule":"一般","player":""},{"id":"w_pen","lv":4,"cat":"物品","en":"pen","zh":"筆","emoji":"🖊️","date":"","rule":"一般","player":""},{"id":"w_cup","lv":4,"cat":"物品","en":"cup","zh":"杯子","emoji":"🥤","date":"","rule":"一般","player":""},{"id":"w_door","lv":4,"cat":"物品","en":"door","zh":"門","emoji":"🚪","date":"","rule":"一般","player":""},{"id":"w_hat","lv":4,"cat":"物品","en":"hat","zh":"帽子","emoji":"👒","date":"","rule":"一般","player":""},{"id":"w_sun","lv":5,"cat":"自然","en":"sun","zh":"太陽","emoji":"☀️","date":"","rule":"一般","player":""},{"id":"w_moon","lv":5,"cat":"自然","en":"moon","zh":"月亮","emoji":"🌙","date":"","rule":"一般","player":""},{"id":"w_star","lv":5,"cat":"自然","en":"star","zh":"星星","emoji":"⭐","date":"","rule":"一般","player":""},{"id":"w_tree","lv":5,"cat":"自然","en":"tree","zh":"樹","emoji":"🌳","date":"","rule":"一般","player":""},{"id":"w_flower","lv":5,"cat":"自然","en":"flower","zh":"花","emoji":"🌸","date":"","rule":"一般","player":""},{"id":"w_rain","lv":5,"cat":"自然","en":"rain","zh":"下雨","emoji":"🌧️","date":"","rule":"一般","player":""},{"id":"w_car","lv":5,"cat":"交通","en":"car","zh":"汽車","emoji":"🚗","date":"","rule":"一般","player":""},{"id":"w_train","lv":5,"cat":"交通","en":"train","zh":"火車","emoji":"🚆","date":"","rule":"一般","player":""},{"id":"w_ship","lv":5,"cat":"交通","en":"ship","zh":"大船","emoji":"🚢","date":"","rule":"一般","player":""},{"id":"w_zoo","lv":5,"cat":"自然","en":"zoo","zh":"動物園","emoji":"🦓","date":"","rule":"一般","player":""},{"id":"w_rabbit","lv":6,"cat":"動物","en":"rabbit","zh":"兔子","emoji":"🐰","date":"","rule":"一般","player":""},{"id":"w_tiger","lv":6,"cat":"動物","en":"tiger","zh":"老虎","emoji":"🐯","date":"","rule":"一般","player":""},{"id":"w_panda","lv":6,"cat":"動物","en":"panda","zh":"熊貓","emoji":"🐼","date":"","rule":"一般","player":""},{"id":"w_monkey","lv":6,"cat":"動物","en":"monkey","zh":"猴子","emoji":"🐵","date":"","rule":"一般","player":""},{"id":"w_horse","lv":6,"cat":"動物","en":"horse","zh":"馬","emoji":"🐴","date":"","rule":"一般","player":""},{"id":"w_elephant","lv":6,"cat":"動物","en":"elephant","zh":"大象","emoji":"🐘","date":"","rule":"一般","player":""},{"id":"w_table","lv":6,"cat":"居家","en":"table","zh":"桌子","emoji":"🛋️","date":"","rule":"一般","player":""},{"id":"w_window","lv":6,"cat":"居家","en":"window","zh":"窗戶","emoji":"🪟","date":"","rule":"一般","player":""},{"id":"w_clock","lv":6,"cat":"居家","en":"clock","zh":"時鐘","emoji":"⏰","date":"","rule":"一般","player":""},{"id":"w_lamp","lv":6,"cat":"居家","en":"lamp","zh":"檯燈","emoji":"💡","date":"","rule":"一般","player":""},{"id":"w_school","lv":7,"cat":"校園","en":"school","zh":"學校","emoji":"🏫","date":"","rule":"一般","player":""},{"id":"w_desk","lv":7,"cat":"校園","en":"desk","zh":"書桌","emoji":"🪑","date":"","rule":"一般","player":""},{"id":"w_time","lv":7,"cat":"校園","en":"time","zh":"時間","emoji":"⏳","date":"","rule":"一般","player":""},{"id":"w_name","lv":7,"cat":"校園","en":"name","zh":"名字","emoji":"🏷️","date":"","rule":"一般","player":""},{"id":"w_ask","lv":7,"cat":"校園","en":"ask","zh":"詢問","emoji":"🙋","date":"","rule":"一般","player":""},{"id":"w_king","lv":7,"cat":"冒險","en":"king","zh":"國王","emoji":"👑","date":"","rule":"一般","player":""},{"id":"w_queen","lv":7,"cat":"冒險","en":"queen","zh":"皇后","emoji":"👸","date":"","rule":"一般","player":""},{"id":"w_knight","lv":7,"cat":"冒險","en":"knight","zh":"騎士","emoji":"🛡️","date":"","rule":"一般","player":""},{"id":"w_key","lv":7,"cat":"冒險","en":"key","zh":"鑰匙","emoji":"🔑","date":"","rule":"一般","player":""},{"id":"w_map","lv":7,"cat":"冒險","en":"map","zh":"地圖","emoji":"🗺️","date":"","rule":"一般","player":""},{"id":"w_umbrella","lv":8,"cat":"生活","en":"umbrella","zh":"雨傘","emoji":"☂️","date":"","rule":"一般","player":""},{"id":"w_orange","lv":8,"cat":"生活","en":"orange","zh":"柳橙","emoji":"🍊","date":"","rule":"一般","player":""},{"id":"w_violin","lv":8,"cat":"生活","en":"violin","zh":"小提琴","emoji":"🎻","date":"","rule":"一般","player":""},{"id":"w_robot","lv":8,"cat":"生活","en":"robot","zh":"機器人","emoji":"🤖","date":"","rule":"一般","player":""},{"id":"w_whale","lv":8,"cat":"動物","en":"whale","zh":"鯨魚","emoji":"🐋","date":"","rule":"一般","player":""},{"id":"w_octopus","lv":8,"cat":"動物","en":"octopus","zh":"章魚","emoji":"🐙","date":"","rule":"一般","player":""},{"id":"w_zebra","lv":8,"cat":"動物","en":"zebra","zh":"斑馬","emoji":"🦓","date":"","rule":"一般","player":""},{"id":"w_owl","lv":8,"cat":"動物","en":"owl","zh":"貓頭鷹","emoji":"🦉","date":"","rule":"一般","player":""},{"id":"w_quick","lv":8,"cat":"形容","en":"quick","zh":"快速的","emoji":"⚡","date":"","rule":"一般","player":""},{"id":"w_under","lv":8,"cat":"方位","en":"under","zh":"在下面","emoji":"⬇️","date":"","rule":"一般","player":""},{"id":"w_happy","lv":9,"cat":"情緒","en":"happy","zh":"開心的","emoji":"😄","date":"","rule":"一般","player":""},{"id":"w_tired","lv":9,"cat":"情緒","en":"tired","zh":"累的","emoji":"😴","date":"","rule":"一般","player":""},{"id":"w_brave","lv":9,"cat":"形容","en":"brave","zh":"勇敢的","emoji":"🦁","date":"","rule":"一般","player":""},{"id":"w_heavy","lv":9,"cat":"形容","en":"heavy","zh":"重的","emoji":"🏋️","date":"","rule":"一般","player":""},{"id":"w_build","lv":9,"cat":"動詞","en":"build","zh":"建造","emoji":"🧱","date":"","rule":"一般","player":""},{"id":"w_protect","lv":9,"cat":"動詞","en":"protect","zh":"保護","emoji":"🛡️","date":"","rule":"一般","player":""},{"id":"w_remember","lv":9,"cat":"動詞","en":"remember","zh":"記得","emoji":"🧠","date":"","rule":"一般","player":""},{"id":"w_practice","lv":9,"cat":"動詞","en":"practice","zh":"練習","emoji":"🎯","date":"","rule":"一般","player":""},{"id":"w_tomorrow","lv":9,"cat":"時間","en":"tomorrow","zh":"明天","emoji":"📅","date":"","rule":"一般","player":""},{"id":"w_market","lv":9,"cat":"地點","en":"market","zh":"市場","emoji":"🏪","date":"","rule":"一般","player":""},{"id":"w_schedule","lv":10,"cat":"生活","en":"schedule","zh":"行程表","emoji":"🗓️","date":"","rule":"一般","player":""},{"id":"w_breakfast","lv":10,"cat":"生活","en":"breakfast","zh":"早餐","emoji":"🥪","date":"","rule":"一般","player":""},{"id":"w_weather","lv":10,"cat":"生活","en":"weather","zh":"天氣","emoji":"⛅","date":"","rule":"一般","player":""},{"id":"w_ticket","lv":10,"cat":"生活","en":"ticket","zh":"票券","emoji":"🎫","date":"","rule":"一般","player":""},{"id":"w_medicine","lv":10,"cat":"生活","en":"medicine","zh":"藥","emoji":"💊","date":"","rule":"一般","player":""},{"id":"w_decide","lv":10,"cat":"動詞","en":"decide","zh":"決定","emoji":"✅","date":"","rule":"一般","player":""},{"id":"w_explain","lv":10,"cat":"動詞","en":"explain","zh":"解釋","emoji":"💬","date":"","rule":"一般","player":""},{"id":"w_prepare","lv":10,"cat":"動詞","en":"prepare","zh":"準備","emoji":"📦","date":"","rule":"一般","player":""},{"id":"w_important","lv":10,"cat":"形容","en":"important","zh":"重要的","emoji":"⭐","date":"","rule":"一般","player":""},{"id":"w_delicious","lv":10,"cat":"形容","en":"delicious","zh":"美味的","emoji":"😋","date":"","rule":"一般","player":""}];
+const DEFAULT_SENTS = [{"id":"s_1","lv":1,"cat":"動物","en":"I see a cat.","zh":"我看到一隻貓。","date":"","rule":"一般","player":""},{"id":"s_2","lv":1,"cat":"動物","en":"It is a dog.","zh":"它是一隻狗。","date":"","rule":"一般","player":""},{"id":"s_3","lv":1,"cat":"動物","en":"I like birds.","zh":"我喜歡小鳥。","date":"","rule":"一般","player":""},{"id":"s_4","lv":1,"cat":"動物","en":"Look at the fish.","zh":"看那條魚。","date":"","rule":"一般","player":""},{"id":"s_5","lv":1,"cat":"物品","en":"This is my book.","zh":"這是我的書。","date":"","rule":"一般","player":""},{"id":"s_6","lv":1,"cat":"物品","en":"I have a ball.","zh":"我有一顆球。","date":"","rule":"一般","player":""},{"id":"s_7","lv":1,"cat":"自然","en":"Look at the sun.","zh":"看那顆太陽。","date":"","rule":"一般","player":""},{"id":"s_8","lv":1,"cat":"食物","en":"I eat an egg.","zh":"我吃一顆蛋。","date":"","rule":"一般","player":""},{"id":"s_9","lv":1,"cat":"問候","en":"Good morning mom.","zh":"媽媽早安。","date":"","rule":"一般","player":""},{"id":"s_10","lv":1,"cat":"問候","en":"Good night dad.","zh":"爸爸晚安。","date":"","rule":"一般","player":""},{"id":"s_11","lv":2,"cat":"食物","en":"I like red apples.","zh":"我喜歡紅蘋果。","date":"","rule":"一般","player":""},{"id":"s_12","lv":2,"cat":"食物","en":"Drink some cold water.","zh":"喝一點冷水。","date":"","rule":"一般","player":""},{"id":"s_13","lv":2,"cat":"動物","en":"That is a big lion.","zh":"那是一隻大獅子。","date":"","rule":"一般","player":""},{"id":"s_14","lv":2,"cat":"動物","en":"The pig is pink.","zh":"這隻豬是粉紅色的。","date":"","rule":"一般","player":""},{"id":"s_15","lv":2,"cat":"物品","en":"It is a blue cup.","zh":"這是一個藍杯子。","date":"","rule":"一般","player":""},{"id":"s_16","lv":2,"cat":"自然","en":"The tree is green.","zh":"這棵樹是綠色的。","date":"","rule":"一般","player":""},{"id":"s_17","lv":2,"cat":"食物","en":"I want some milk.","zh":"我想要一些牛奶。","date":"","rule":"一般","player":""},{"id":"s_18","lv":2,"cat":"自然","en":"Good night little star.","zh":"晚安小星星。","date":"","rule":"一般","player":""},{"id":"s_19","lv":2,"cat":"物品","en":"My bag is yellow.","zh":"我的書包是黃色的。","date":"","rule":"一般","player":""},{"id":"s_20","lv":2,"cat":"祝福","en":"Happy birthday to you.","zh":"祝你生日快樂。","date":"","rule":"一般","player":""},{"id":"s_21","lv":3,"cat":"動作","en":"The frog can jump.","zh":"青蛙會跳。","date":"","rule":"一般","player":""},{"id":"s_22","lv":3,"cat":"動作","en":"The bird can fly.","zh":"小鳥會飛。","date":"","rule":"一般","player":""},{"id":"s_23","lv":3,"cat":"動作","en":"The duck can swim.","zh":"鴨子會游泳。","date":"","rule":"一般","player":""},{"id":"s_24","lv":3,"cat":"動作","en":"I can run fast.","zh":"我可以跑很快。","date":"","rule":"一般","player":""},{"id":"s_25","lv":3,"cat":"指令","en":"Open the blue door.","zh":"打開藍色的門。","date":"","rule":"一般","player":""},{"id":"s_26","lv":3,"cat":"指令","en":"Close the big window.","zh":"關上大窗戶。","date":"","rule":"一般","player":""},{"id":"s_27","lv":3,"cat":"指令","en":"Come and play now.","zh":"現在來玩吧。","date":"","rule":"一般","player":""},{"id":"s_28","lv":3,"cat":"指令","en":"Wash your hands first.","zh":"先洗你的手。","date":"","rule":"一般","player":""},{"id":"s_29","lv":3,"cat":"身體","en":"Touch your little nose.","zh":"摸摸你的小鼻子。","date":"","rule":"一般","player":""},{"id":"s_30","lv":3,"cat":"動作","en":"Let us sing together.","zh":"讓我們一起唱歌。","date":"","rule":"一般","player":""},{"id":"s_31","lv":4,"cat":"動物","en":"The bear is very big.","zh":"這隻熊非常大。","date":"","rule":"一般","player":""},{"id":"s_32","lv":4,"cat":"動物","en":"The cute rabbit eats carrots.","zh":"可愛的兔子吃紅蘿蔔。","date":"","rule":"一般","player":""},{"id":"s_33","lv":4,"cat":"家庭","en":"My dad drives a car.","zh":"我爸爸開一台車。","date":"","rule":"一般","player":""},{"id":"s_34","lv":4,"cat":"家庭","en":"My mom makes a cake.","zh":"我媽媽做一個蛋糕。","date":"","rule":"一般","player":""},{"id":"s_35","lv":4,"cat":"食物","en":"She likes to eat pizza.","zh":"她喜歡吃披薩。","date":"","rule":"一般","player":""},{"id":"s_36","lv":4,"cat":"居家","en":"Put the book on the table.","zh":"把書放在桌上。","date":"","rule":"一般","player":""},{"id":"s_37","lv":4,"cat":"居家","en":"The lamp is on the desk.","zh":"檯燈在書桌上。","date":"","rule":"一般","player":""},{"id":"s_38","lv":4,"cat":"天氣","en":"It is sunny today.","zh":"今天是晴天。","date":"","rule":"一般","player":""},{"id":"s_39","lv":4,"cat":"情緒","en":"We are very happy today.","zh":"我們今天非常開心。","date":"","rule":"一般","player":""},{"id":"s_40","lv":4,"cat":"日常","en":"Please give me a pen.","zh":"請給我一支筆。","date":"","rule":"一般","player":""},{"id":"s_41","lv":5,"cat":"校園","en":"We go to school every morning.","zh":"我們每天早上去上學。","date":"","rule":"一般","player":""},{"id":"s_42","lv":5,"cat":"校園","en":"Please put your pen on the desk.","zh":"請把你的筆放在桌上。","date":"","rule":"一般","player":""},{"id":"s_43","lv":5,"cat":"動物","en":"There is a cute panda at the zoo.","zh":"動物園裡有一隻可愛的熊貓。","date":"","rule":"一般","player":""},{"id":"s_44","lv":5,"cat":"動物","en":"The yellow tiger sleeps under the tree.","zh":"黃色老虎在樹下睡覺。","date":"","rule":"一般","player":""},{"id":"s_45","lv":5,"cat":"自然","en":"Look out the window at the moon.","zh":"往窗外看月亮。","date":"","rule":"一般","player":""},{"id":"s_46","lv":5,"cat":"動物","en":"The fast rabbit runs in the rain.","zh":"跑得快的兔子在雨中奔跑。","date":"","rule":"一般","player":""},{"id":"s_47","lv":5,"cat":"動物","en":"The giant whale swims in the sea.","zh":"巨大的鯨魚在海裡游泳。","date":"","rule":"一般","player":""},{"id":"s_48","lv":5,"cat":"才藝","en":"My brother can play the violin.","zh":"我哥哥會拉小提琴。","date":"","rule":"一般","player":""},{"id":"s_49","lv":5,"cat":"日常","en":"I brush my teeth every night.","zh":"我每天晚上刷牙。","date":"","rule":"一般","player":""},{"id":"s_50","lv":5,"cat":"日常","en":"He drinks warm milk for breakfast.","zh":"他早餐喝溫牛奶。","date":"","rule":"一般","player":""},{"id":"s_51","lv":6,"cat":"冒險","en":"The brave knight has a shield.","zh":"勇敢的騎士有盾牌。","date":"","rule":"一般","player":""},{"id":"s_52","lv":6,"cat":"冒險","en":"The queen has a golden key.","zh":"皇后有一把金鑰匙。","date":"","rule":"一般","player":""},{"id":"s_53","lv":6,"cat":"冒險","en":"Let us protect the star castle together.","zh":"讓我們一起守護星辰城堡。","date":"","rule":"一般","player":""},{"id":"s_54","lv":6,"cat":"科技","en":"Our robot can help clean the room.","zh":"我們的機器人會幫忙打掃房間。","date":"","rule":"一般","player":""},{"id":"s_55","lv":6,"cat":"冒險","en":"Look at the map to find treasure.","zh":"看地圖尋找寶藏。","date":"","rule":"一般","player":""},{"id":"s_56","lv":6,"cat":"天氣","en":"Take an umbrella when it rains.","zh":"下雨的時候要帶傘。","date":"","rule":"一般","player":""},{"id":"s_57","lv":6,"cat":"交通","en":"The green train moves very fast.","zh":"綠色火車跑得非常快。","date":"","rule":"一般","player":""},{"id":"s_58","lv":6,"cat":"校園","en":"I finish my homework after dinner.","zh":"我晚餐後寫完功課。","date":"","rule":"一般","player":""},{"id":"s_59","lv":6,"cat":"習慣","en":"She reads English books before bed.","zh":"她睡前讀英文書。","date":"","rule":"一般","player":""},{"id":"s_60","lv":6,"cat":"運動","en":"They play basketball in the park.","zh":"他們在公園打籃球。","date":"","rule":"一般","player":""},{"id":"s_61","lv":7,"cat":"時間","en":"What time does the train leave?","zh":"火車幾點出發？","date":"","rule":"一般","player":""},{"id":"s_62","lv":7,"cat":"日常","en":"Where did you put my keys?","zh":"你把我的鑰匙放哪裡了？","date":"","rule":"一般","player":""},{"id":"s_63","lv":7,"cat":"食物","en":"What would you like for dinner?","zh":"你晚餐想吃什麼？","date":"","rule":"一般","player":""},{"id":"s_64","lv":7,"cat":"天氣","en":"How is the weather outside today?","zh":"今天外面的天氣怎麼樣？","date":"","rule":"一般","player":""},{"id":"s_65","lv":7,"cat":"健康","en":"Do you feel better this morning?","zh":"你今天早上覺得好一點了嗎？","date":"","rule":"一般","player":""},{"id":"s_66","lv":7,"cat":"興趣","en":"How often do you practice English?","zh":"你多久練習一次英文？","date":"","rule":"一般","player":""},{"id":"s_67","lv":7,"cat":"交通","en":"How long does it take to get there?","zh":"到那裡需要花多久時間？","date":"","rule":"一般","player":""},{"id":"s_68","lv":7,"cat":"購物","en":"How much is this red jacket?","zh":"這件紅色外套多少錢？","date":"","rule":"一般","player":""},{"id":"s_69","lv":7,"cat":"日常","en":"Can you turn off the light please?","zh":"你可以幫忙關燈嗎？","date":"","rule":"一般","player":""},{"id":"s_70","lv":7,"cat":"計畫","en":"What are you going to do tomorrow?","zh":"你明天打算做什麼？","date":"","rule":"一般","player":""},{"id":"s_71","lv":8,"cat":"過去","en":"I went to the market yesterday.","zh":"我昨天去了市場。","date":"","rule":"一般","player":""},{"id":"s_72","lv":8,"cat":"過去","en":"We had a great time at the beach.","zh":"我們在海邊玩得很開心。","date":"","rule":"一般","player":""},{"id":"s_73","lv":8,"cat":"因果","en":"I am tired because I worked hard.","zh":"我很累因為我工作很努力。","date":"","rule":"一般","player":""},{"id":"s_74","lv":8,"cat":"因果","en":"He stayed home because it rained heavily.","zh":"他待在家裡因為雨下得很大。","date":"","rule":"一般","player":""},{"id":"s_75","lv":8,"cat":"未來","en":"We will visit our friends next weekend.","zh":"我們下週末會去拜訪朋友。","date":"","rule":"一般","player":""},{"id":"s_76","lv":8,"cat":"記憶","en":"I will remember to bring my umbrella.","zh":"我會記得帶我的雨傘。","date":"","rule":"一般","player":""},{"id":"s_77","lv":8,"cat":"過去","en":"She forgot to lock the front door.","zh":"她忘記鎖前門了。","date":"","rule":"一般","player":""},{"id":"s_78","lv":8,"cat":"建議","en":"You should drink more water every day.","zh":"你每天應該多喝水。","date":"","rule":"一般","player":""},{"id":"s_79","lv":8,"cat":"比較","en":"This backpack is heavier than that one.","zh":"這個背包比那個重。","date":"","rule":"一般","player":""},{"id":"s_80","lv":8,"cat":"習慣","en":"Practice makes your English much better.","zh":"練習讓你的英文進步很多。","date":"","rule":"一般","player":""},{"id":"s_81","lv":9,"cat":"禮貌","en":"Could you please help me with this?","zh":"請問你可以幫我處理這個嗎？","date":"","rule":"一般","player":""},{"id":"s_82","lv":9,"cat":"點餐","en":"May I have a cup of hot coffee?","zh":"我可以點一杯熱咖啡嗎？","date":"","rule":"一般","player":""},{"id":"s_83","lv":9,"cat":"點餐","en":"The beef noodles taste really delicious.","zh":"這碗牛肉麵吃起來真的很美味。","date":"","rule":"一般","player":""},{"id":"s_84","lv":9,"cat":"旅遊","en":"Excuse me, where is the nearest station?","zh":"不好意思，最近的車站在哪裡？","date":"","rule":"一般","player":""},{"id":"s_85","lv":9,"cat":"旅遊","en":"I would like to buy two train tickets.","zh":"我想買兩張火車票。","date":"","rule":"一般","player":""},{"id":"s_86","lv":9,"cat":"購物","en":"Can I pay by credit card here?","zh":"這裡可以刷信用卡嗎？","date":"","rule":"一般","player":""},{"id":"s_87","lv":9,"cat":"溝通","en":"Could you speak a little more slowly?","zh":"請問你可以說慢一點嗎？","date":"","rule":"一般","player":""},{"id":"s_88","lv":9,"cat":"溝通","en":"Sorry, I did not catch that word.","zh":"抱歉，我沒聽清楚那個字。","date":"","rule":"一般","player":""},{"id":"s_89","lv":9,"cat":"健康","en":"Please remember to take your medicine.","zh":"請記得吃你的藥。","date":"","rule":"一般","player":""},{"id":"s_90","lv":9,"cat":"家庭","en":"Let us check our schedule for this week.","zh":"讓我們確認一下這週的行程表。","date":"","rule":"一般","player":""},{"id":"s_91","lv":10,"cat":"職場","en":"Let me explain how this system works.","zh":"讓我來解釋這個系統怎麼運作。","date":"","rule":"一般","player":""},{"id":"s_92","lv":10,"cat":"職場","en":"We need to prepare for tomorrow's meeting.","zh":"我們需要為明天的會議做準備。","date":"","rule":"一般","player":""},{"id":"s_93","lv":10,"cat":"決策","en":"It is important to make a clear plan.","zh":"訂定清楚的計畫非常重要。","date":"","rule":"一般","player":""},{"id":"s_94","lv":10,"cat":"溝通","en":"Thank you for taking time to help us.","zh":"謝謝你花時間幫助我們。","date":"","rule":"一般","player":""},{"id":"s_95","lv":10,"cat":"溝通","en":"Please let me know if anything changes.","zh":"如果有任何變動請讓我知道。","date":"","rule":"一般","player":""},{"id":"s_96","lv":10,"cat":"決策","en":"We have not decided where to eat yet.","zh":"我們還沒決定要去哪裡吃飯。","date":"","rule":"一般","player":""},{"id":"s_97","lv":10,"cat":"學習","en":"Reviewing at the right time builds strong memory.","zh":"在對的時間複習能建立強大記憶。","date":"","rule":"一般","player":""},{"id":"s_98","lv":10,"cat":"生活","en":"I feel much better after a good sleep.","zh":"好好睡一覺之後我覺得好多了。","date":"","rule":"一般","player":""},{"id":"s_99","lv":10,"cat":"生活","en":"Small steps every day lead to big results.","zh":"每天一小步會帶來大成果。","date":"","rule":"一般","player":""},{"id":"s_100","lv":10,"cat":"溝通","en":"That sounds like a really good idea.","zh":"那聽起來真是個很棒的主意。","date":"","rule":"一般","player":""}];
 
 const GRAMMAR_16 = [
   'The cats ___ fast.|are|am,is,are|複數 cats 配 are',
@@ -580,7 +602,7 @@ function getTierTitle(t){
 function getComboMult(c){ return c>=15?4 : c>=10?3 : c>=5?2 : c>=3?1.5 : 1; }
 
 /* ============================================================================
-   2. 3-PLAYER STORE + EDITABLE BANK + CLOUD CSV SYNC
+   2. 3-PLAYER STORE + CUSTOM EDITABLE BANK + CLOUD CSV SYNC
    ============================================================================ */
 const STORE_KEY = 'TITAN_GOLDEN_MEM_V51';
 function makePlayer(name, defaultTrack, defaultLv){
@@ -596,9 +618,10 @@ function makePlayer(name, defaultTrack, defaultLv){
     keys: 0, keyShards: 0,
     heroStars: stars, heroShards: shards,
     pity: {noCrit:0, noSr:0},
+    // Golden Memory Table: id -> {phase:'new'|'golden'|'mastered', step:0, node:0, nextTs:0, ok:0, miss:0, lastTs:0}
     mem: {},
     activeWordPool: [],
-    sessionDeck: []
+    sessionDeck: [] // Strictly 5 sentences locked per battle!
   };
 }
 function hydratePlayer(p, defName, defTrack, defLv){
@@ -620,7 +643,9 @@ function loadStore(){
   if(!d || !Array.isArray(d.players) || d.players.length!==3){
     d = {
       version: 5.1, activePlayer: 0, sfxOn: true, ttsMode: 'online', escortMode: true,
-      bankSource: 'builtin', customWordsBank: null, customSentsBank: null,
+      bankSource: 'builtin', // builtin | cloud | custom
+      customWordsBank: null,
+      customSentsBank: null,
       players: [
         makePlayer('玩家1', '5yo', 1),
         makePlayer('玩家2', 'g5', 5),
@@ -674,7 +699,7 @@ function csvEscape(v){
 function toCSV(headers, rows){
   const lines = [headers.map(csvEscape).join(',')];
   rows.forEach(r=> lines.push(r.map(csvEscape).join(',')));
-  return '\uFEFF' + lines.join('\r\n');
+  return '\uFEFF' + lines.join('\r\n'); // UTF-8 BOM for Excel Chinese!
 }
 function downloadCSV(filename, content){
   const blob = new Blob([content], {type:'text/csv;charset=utf-8;'});
@@ -713,7 +738,9 @@ function importSentsFromCSVText(text, sourceTag='custom'){
     const en = (r[2]||'').trim(), zh = (r[3]||'').trim();
     if(!en || !zh) continue;
     const lv = Math.min(10, Math.max(1, parseInt(r[0],10) || 1));
+    // Stable ID based on normalized English so Golden Memory progress survives CSV reordering!
     const slug = en.toLowerCase().replace(/[^a-z0-9]+/g,'_').slice(0,28);
+    // Match default ID if identical sentence exists
     const matchDef = DEFAULT_SENTS.find(ds=>ds.en.toLowerCase()===en.toLowerCase());
     parsed.push({
       id: matchDef ? matchDef.id : ('sc_' + slug),
@@ -727,6 +754,7 @@ function importSentsFromCSVText(text, sourceTag='custom'){
   return parsed.length;
 }
 
+// Auto-sync from GitHub Pages repo (words.csv & sentences.csv) if present!
 async function tryLoadCloudCSVs(forceOverwrite=false){
   if(!forceOverwrite && store.bankSource === 'custom') return;
   const ts = Date.now();
@@ -768,15 +796,18 @@ function parseDateYMD(str){
 function evalSchedule(item, p, pIdx){
   const rule = (item.rule||'一般').trim();
   if(rule === '停用' || rule === '0') return {ok:false};
+  // Player filter
   const tp = (item.player||'').trim();
   let playerMatch = false;
   if(tp){
     if(tp === p.name || tp === String(pIdx+1) || tp === '玩家'+(pIdx+1)) playerMatch = true;
     else return {ok:false};
   }
+  // Date filter
   const dYmd = parseDateYMD(item.date);
   const today = todayYMD();
-  if(dYmd > 0 && dYmd > today) return {ok:false};
+  if(dYmd > 0 && dYmd > today) return {ok:false}; // Future scheduled!
+  // Tier filter (e.g. 階3, 階5)
   const mTier = rule.match(/^階(\d+)$/);
   if(mTier && p.currentTier < parseInt(mTier[1],10)) return {ok:false};
 
@@ -804,13 +835,14 @@ function countDueGolden(){
   return {wDue, sDue, total: wDue + sDue};
 }
 
+// Advance Golden Memory on Correct Answer (Protects against fake hint-assisted mastery!)
 function advanceGoldenMemory(item, kind, usedHint=false){
   const m = getMem(item.id);
   const now = Date.now();
   m.ok++; m.lastTs = now;
 
   if(m.phase === 'new'){
-    const neededSteps = kind==='word' ? 3 : 2;
+    const neededSteps = kind==='word' ? 3 : 2; // Word: Listen->Shadow->Zh2En; Sent: Shadow/Choice->Zh2En
     if(usedHint && m.step >= neededSteps - 1){
       saveStore();
       return {status:'hint_hold', msg:'💡 偷看提示不計入黃金升級，下次不看提示再挑戰一次！'};
@@ -818,7 +850,7 @@ function advanceGoldenMemory(item, kind, usedHint=false){
     m.step++;
     if(m.step >= neededSteps){
       m.phase = 'golden'; m.node = 0;
-      m.nextTs = now + GOLDEN_NODES[0].ms;
+      m.nextTs = now + GOLDEN_NODES[0].ms; // Enters Golden Node 0: 5 minutes!
       addChestProgress(1);
       saveStore();
       SFX.chest('SR');
@@ -830,6 +862,7 @@ function advanceGoldenMemory(item, kind, usedHint=false){
 
   if(m.phase === 'golden'){
     if(usedHint){
+      // Keep node, re-verify in 5 minutes without hint!
       m.nextTs = now + GOLDEN_NODES[0].ms;
       saveStore();
       return {status:'hint_hold', msg:'💡 這次有看提示，5分鐘後不看提示再驗證一次！'};
@@ -856,17 +889,20 @@ function regressGoldenMemory(itemId){
   const m = getMem(itemId);
   m.miss++;
   if(m.phase === 'golden'){
+    // Soft regression: drop back 2 nodes (e.g., 7d -> 2d, or 30m -> 5m)
     m.node = Math.max(0, m.node - 2);
     m.nextTs = Date.now() + GOLDEN_NODES[m.node].ms;
   }
   saveStore();
 }
 
+/* --- WORD ROLLING POOL (Respects startLv + Schedule + Golden Memory) --- */
 function ensureWordPool(){
   const p = curP(), pIdx = store.activePlayer;
   const lim = p.track==='5yo' ? 6 : 10;
   const byId = Object.fromEntries(WORDS_BANK.map(w=>[w.id,w]));
 
+  // Keep only eligible words that are still 'new' or pinned '必出'
   p.activeWordPool = p.activeWordPool.filter(id=>{
     const w = byId[id]; if(!w) return false;
     const sc = evalSchedule(w, p, pIdx); if(!sc.ok || sc.bossOnly) return false;
@@ -874,6 +910,7 @@ function ensureWordPool(){
     return m.phase === 'new' || sc.priority >= 3;
   });
 
+  // Sort eligible candidates: priority desc -> closest >= startLv -> level asc
   let cands = WORDS_BANK.map(w=>({w, sc:evalSchedule(w,p,pIdx)}))
     .filter(x=>x.sc.ok && !x.sc.bossOnly && (getMem(x.w.id).phase==='new' || x.sc.priority>=3));
   cands.sort((a,b)=>{
@@ -883,6 +920,7 @@ function ensureWordPool(){
     return a.w.lv - b.w.lv;
   });
 
+  // Insert high-priority scheduled items to front first
   cands.filter(x=>x.sc.priority>=2).forEach(x=>{
     if(!p.activeWordPool.includes(x.w.id)) p.activeWordPool.unshift(x.w.id);
   });
@@ -892,6 +930,7 @@ function ensureWordPool(){
   }
   if(p.activeWordPool.length > lim) p.activeWordPool.length = lim;
 
+  // Safety fallback if everything is already in golden/mastered
   if(p.activeWordPool.length < 3){
     WORDS_BANK.filter(w=>evalSchedule(w,p,pIdx).ok).slice(0,5).forEach(w=>{
       if(!p.activeWordPool.includes(w.id)) p.activeWordPool.push(w.id);
@@ -903,22 +942,28 @@ function ensureWordPool(){
 
 function pickNextWord(excludeId){
   const p = curP(), pIdx = store.activePlayer, now = Date.now();
+  // 1. TOP PRIORITY: Golden Memory DUE word (5m, 30m, 12h, 1d..30d)!
   const dueWords = WORDS_BANK.filter(w=>{
     if(w.id === excludeId) return false;
     const sc = evalSchedule(w,p,pIdx);
     return sc.ok && isGoldenDue(p.mem[w.id], now);
   }).sort((a,b)=> (p.mem[a.id].nextTs) - (p.mem[b.id].nextTs));
 
-  if(dueWords.length) return {item: dueWords[0], isGoldenReview: true};
+  if(dueWords.length){
+    return {item: dueWords[0], isGoldenReview: true};
+  }
 
+  // 2. Active Rolling Word Pool
   const ids = ensureWordPool();
   const byId = Object.fromEntries(WORDS_BANK.map(w=>[w.id,w]));
   let pool = ids.map(id=>byId[id]).filter(Boolean);
   if(pool.length > 1) pool = pool.filter(w=>w.id !== excludeId);
   if(!pool.length) pool = [WORDS_BANK[0]];
 
+  // Weight toward least practiced & missed words
   const weights = pool.map(w=>{
-    const m = getMem(w.id), sc = evalSchedule(w,p,pIdx);
+    const m = getMem(w.id);
+    const sc = evalSchedule(w,p,pIdx);
     return (1 / (1 + m.ok * 0.5)) + (m.miss > 0 ? 1.0 : 0) + (sc.priority >= 2 ? 1.5 : 0);
   });
   let r = Math.random() * weights.reduce((a,b)=>a+b,0);
@@ -926,6 +971,7 @@ function pickNextWord(excludeId){
   return {item: pool[0], isGoldenReview: false};
 }
 
+/* --- 5-SENTENCE SESSION DECK (With Golden Memory Review Slots & No Back-to-Back!) --- */
 function buildSessionDeck(forceFresh=false){
   const p = curP(), pIdx = store.activePlayer, now = Date.now();
   const byId = Object.fromEntries(SENTS_BANK.map(s=>[s.id,s]));
@@ -937,10 +983,14 @@ function buildSessionDeck(forceFresh=false){
 
   const deck = [];
   const addUnique = (id) => { if(id && !deck.includes(id) && deck.length < 5) deck.push(id); };
+
   const eligible = SENTS_BANK.map(s=>({s, sc:evalSchedule(s,p,pIdx)})).filter(x=>x.sc.ok);
 
-  eligible.filter(x=>x.sc.priority>=2 && !x.sc.bossOnly).slice(0,2).forEach(x=> addUnique(x.s.id));
+  // Slot Priority 1: Pinned ('必出') or Today-Released Scheduled Sentences (max 2)
+  eligible.filter(x=>x.sc.priority>=2 && !x.sc.bossOnly)
+    .slice(0,2).forEach(x=> addUnique(x.s.id));
 
+  // Slot Priority 2: Golden Memory DUE Sentences (max 3 slots -> always reserves >=2 new slots!)
   const dueSents = eligible.filter(x=>isGoldenDue(p.mem[x.s.id], now))
     .sort((a,b)=> p.mem[a.s.id].nextTs - p.mem[b.s.id].nextTs);
   let revAdded = 0;
@@ -949,14 +999,19 @@ function buildSessionDeck(forceFresh=false){
     if(!deck.includes(x.s.id)){ deck.push(x.s.id); revAdded++; }
   }
 
+  // Slot Priority 3: New sentences starting at player.startLv (Lv.1 - Lv.10)
   const newCands = eligible.filter(x=>getMem(x.s.id).phase==='new' && !x.sc.bossOnly)
     .sort((a,b)=>{
       const aIn = a.s.lv >= p.startLv ? 0 : 1, bIn = b.s.lv >= p.startLv ? 0 : 1;
       if(aIn !== bIn) return aIn - bIn;
       return (a.s.lv - b.s.lv) || (getMem(a.s.id).ok - getMem(b.s.id).ok);
     });
-  for(const x of newCands){ if(deck.length >= 5) break; addUnique(x.s.id); }
+  for(const x of newCands){
+    if(deck.length >= 5) break;
+    addUnique(x.s.id);
+  }
 
+  // Slot Priority 4: Fill remaining slots with soonest Golden Memory sentences (if user mastered almost all)
   if(deck.length < 5){
     const rest = eligible.filter(x=>!deck.includes(x.s.id))
       .sort((a,b)=> (p.mem[a.s.id]?.nextTs||9e15) - (p.mem[b.s.id]?.nextTs||9e15));
@@ -976,6 +1031,7 @@ function pickSentenceFromDeck(isBossTurn=false){
   const byId = Object.fromEntries(SENTS_BANK.map(s=>[s.id,s]));
   const deck = buildSessionDeck(false);
 
+  // If a BOSS-only scheduled sentence exists on Boss turn, prioritize it
   if(isBossTurn){
     const bossSpec = SENTS_BANK.find(s=>{
       const sc = evalSchedule(s,p,pIdx);
@@ -984,9 +1040,14 @@ function pickSentenceFromDeck(isBossTurn=false){
     if(bossSpec) return {item: bossSpec, isGoldenReview: isGoldenDue(p.mem[bossSpec.id], now)};
   }
 
+  // Check if any sentence INSIDE the 5-sentence deck just hit its 5-minute Golden Memory node!
   const dueInDeck = deck.filter(id=> id !== state.curSentence?.id && isGoldenDue(p.mem[id], now));
-  if(dueInDeck.length) return {item: byId[dueInDeck[0]], isGoldenReview: true};
+  if(dueInDeck.length){
+    const pickId = dueInDeck[0];
+    return {item: byId[pickId], isGoldenReview: true};
+  }
 
+  // Refill shuffle queue without repeating the immediate previous sentence
   if(!state.deckQueue.length){
     state.deckQueue = [...deck].sort(()=>Math.random()-0.5);
     if(state.deckQueue.length > 1 && state.deckQueue[0] === state.curSentence?.id){
@@ -1227,8 +1288,479 @@ const state = {
   deckQueue: [], deckDoneMap: {},
   qType: 'listen', curWord: null, curGrammar: null, curSentence: null,
   isGoldenReview: false, usedHintThisQ: false, speakFailOnce: false, tileState: null,
-  modalTab: 'gm', bankSub: 'words', bankLvFilter: 'all'
+  modalTab: 'gm', bankSub: 'words', bankLvFilter: 'all',
+  mpOpen: false, mpEnded: false
 };
+
+/* ============================================================================
+   6B. v6.0 MULTIPLAYER ENGINE (PeerJS WebRTC 4-Digit Room Code: PvP + Co-op)
+   ============================================================================ */
+const MP_PREFIX = 'sunwu-titan-v6-';
+const net = {
+  peer: null,
+  conn: null,
+  role: null,        // 'host' | 'guest'
+  roomCode: '',
+  mode: 'pvp',       // 'pvp' (1v1城牆對攻) | 'coop' (雙人共鬥超大魔王)
+  quietMode: true,   // true = 🤫客廳免麥搶答 (防兩機互相干擾), false = 🎧耳機口說對戰
+  connected: false,
+  inMatch: false,
+  peerName: '',
+  peerLv: 1,
+  peerTrack: '5yo',
+  peerScore: 0,
+  statusText: '選擇「開房間」產生 4 碼房號，或輸入對方房號直接連線！',
+  statusKind: '',    // '' | 'ok' | 'err'
+  syncAccum: 0,
+  coopBossShieldCd: 22
+};
+
+function mpSend(obj){
+  if(net.conn && net.conn.open){
+    try{ net.conn.send(obj); }catch(e){}
+  }
+}
+
+function getPeerConfig(){
+  return {
+    debug: 1,
+    config: {
+      iceServers: [
+        { urls: 'stun:stun.l.google.com:19302' },
+        { urls: 'stun:stun1.l.google.com:19302' },
+        { urls: 'stun:stun2.l.google.com:19302' }
+      ]
+    }
+  };
+}
+
+function destroyPeer(silent=false){
+  if(net.conn){ try{ net.conn.close(); }catch(e){} net.conn = null; }
+  if(net.peer){ try{ net.peer.destroy(); }catch(e){} net.peer = null; }
+  const wasInMatch = net.inMatch;
+  net.role = null; net.roomCode = ''; net.connected = false; net.inMatch = false;
+  net.peerName = ''; net.peerScore = 0;
+  document.getElementById('mpBanner').classList.remove('show');
+  document.getElementById('stageWrap').classList.remove('mp-live');
+  updateTopUI();
+  if(wasInMatch && !silent && !state.mpEnded){
+    showToast('⚠️ 對方已離線，切回單人模式', false);
+    setMsg('⚠️ 連線已中斷，已自動切回單人練習（黃金記憶已保留）', 'warn');
+    initTierBattle(curP().currentTier || 1, false);
+    nextQuestion();
+  }
+}
+
+function unlockAndOpenLobby(){
+  SFX.init(); SFX.tap(); loadBestVoices();
+  document.getElementById('startSplash').classList.add('hide');
+  state.started = true;
+  ensureWordPool(); buildSessionDeck(false);
+  initTierBattle(curP().currentTier || 1, true);
+  openMpLobby();
+}
+
+function openMpLobby(){
+  stopAudio(); stopVoiceRec();
+  state.mpOpen = true;
+  document.getElementById('mpOverlay').classList.add('show');
+  renderMpLobby();
+}
+function closeMpLobby(){
+  state.mpOpen = false;
+  document.getElementById('mpOverlay').classList.remove('show');
+  if(!net.inMatch && !state.curWord && !state.curSentence) nextQuestion();
+  updateTopUI();
+}
+
+function setMpMode(m){
+  net.mode = m;
+  if(net.role==='host' && net.connected){
+    mpSend({type:'room_cfg', mode:net.mode, quiet:net.quietMode, hostName:curP().name, hostLv:curP().startLv});
+  }
+  renderMpLobby();
+}
+function setMpQuiet(q){
+  net.quietMode = q;
+  if(net.role==='host' && net.connected){
+    mpSend({type:'room_cfg', mode:net.mode, quiet:net.quietMode, hostName:curP().name, hostLv:curP().startLv});
+  }
+  renderMpLobby();
+}
+
+function hostRoom(attempt=0){
+  if(typeof Peer === 'undefined'){
+    net.statusKind='err'; net.statusText='❌ 連線套件載入失敗，請確認網路連線後重新整理網頁。';
+    renderMpLobby(); return;
+  }
+  destroyPeer(true);
+  const code = String(Math.floor(1000 + Math.random()*9000));
+  net.role = 'host'; net.roomCode = code;
+  net.statusKind = ''; net.statusText = `🟡 正在建立房間 ${code}...`;
+  renderMpLobby();
+
+  try{
+    const peer = new Peer(MP_PREFIX + code, getPeerConfig());
+    net.peer = peer;
+    peer.on('open', ()=>{
+      net.statusKind = 'ok';
+      net.statusText = `🟢 房間已開啟！請把 4 碼房號告訴對手，等待加入...`;
+      renderMpLobby();
+    });
+    peer.on('connection', (conn)=>{
+      if(net.conn && net.conn.open){ conn.close(); return; }
+      net.conn = conn;
+      bindConnEvents(conn);
+    });
+    peer.on('error', (err)=>{
+      if(err && err.type === 'unavailable-id' && attempt < 3){
+        hostRoom(attempt + 1); return;
+      }
+      net.statusKind = 'err';
+      net.statusText = `⚠️ 連線錯誤（${err?.type||'網路異常'}），請改用同一家用 Wi-Fi 或 4G/5G 重試。`;
+      renderMpLobby();
+    });
+  }catch(e){
+    net.statusKind='err'; net.statusText='⚠️ 建立房間失敗，請重試。';
+    renderMpLobby();
+  }
+}
+
+function joinRoom(){
+  if(typeof Peer === 'undefined'){
+    net.statusKind='err'; net.statusText='❌ 連線套件載入失敗，請確認網路連線後重整網頁。';
+    renderMpLobby(); return;
+  }
+  const inp = document.getElementById('mpCodeIn');
+  const code = (inp ? inp.value : '').replace(/[^0-9]/g,'').slice(0,4);
+  if(code.length !== 4){
+    net.statusKind='err'; net.statusText='⚠️ 請輸入完整的 4 位數房號！';
+    renderMpLobby(); return;
+  }
+  destroyPeer(true);
+  net.role = 'guest'; net.roomCode = code;
+  net.statusKind = ''; net.statusText = `🟡 正在連線至房間 ${code}...`;
+  renderMpLobby();
+
+  try{
+    const peer = new Peer(getPeerConfig());
+    net.peer = peer;
+    let joinTimer = setTimeout(()=>{
+      if(!net.connected && net.role==='guest'){
+        net.statusKind='err';
+        net.statusText='⚠️ 連線逾時（找不到房號，或被企業防火牆阻擋），請確認房號與網路後重試！';
+        renderMpLobby();
+      }
+    }, 10000);
+
+    peer.on('open', ()=>{
+      const conn = peer.connect(MP_PREFIX + code, { reliable: true });
+      net.conn = conn;
+      bindConnEvents(conn, ()=>clearTimeout(joinTimer));
+    });
+    peer.on('error', (err)=>{
+      clearTimeout(joinTimer);
+      net.statusKind='err';
+      net.statusText = err?.type==='peer-unavailable'
+        ? `❌ 找不到房間 ${code}，請確認房主已開房且房號正確！`
+        : `⚠️ 連線失敗（${err?.type||'網路受限'}），請確認雙方網路暢通再試。`;
+      renderMpLobby();
+    });
+  }catch(e){
+    net.statusKind='err'; net.statusText='⚠️ 無法啟動連線，請重試。';
+    renderMpLobby();
+  }
+}
+
+function bindConnEvents(conn, onOpenCb=null){
+  conn.on('open', ()=>{
+    if(onOpenCb) onOpenCb();
+    net.connected = true;
+    const p = curP();
+    mpSend({ type:'hello', name:p.name, lv:p.startLv, track:p.track });
+    if(net.role === 'host'){
+      mpSend({ type:'room_cfg', mode:net.mode, quiet:net.quietMode, hostName:p.name, hostLv:p.startLv });
+    }
+    SFX.startFanfare();
+    net.statusKind = 'ok';
+    net.statusText = net.role==='host' ? '🟢 對手已進入房間！確認模式後即可開戰！' : '🟢 已連上房主！等待房主按下「開始對戰」...';
+    renderMpLobby();
+  });
+  conn.on('data', (msg)=> handleMpMessage(msg));
+  conn.on('close', ()=>{ destroyPeer(false); if(state.mpOpen) renderMpLobby(); });
+  conn.on('error', ()=>{ destroyPeer(false); if(state.mpOpen) renderMpLobby(); });
+}
+
+function copyRoomCode(){
+  if(!net.roomCode) return;
+  navigator.clipboard?.writeText(net.roomCode).then(()=>{
+    net.statusText = `📋 已複製房號【${net.roomCode}】，傳給對手貼上即可加入！`;
+    renderMpLobby();
+  }).catch(()=>{ prompt('複製 4 碼房號：', net.roomCode); });
+}
+
+function hostStartMatch(){
+  if(!net.connected || net.role!=='host') return;
+  const wallMaxHp = net.mode==='coop' ? 2400 : 1600;
+  const bossMaxHp = net.mode==='coop' ? 4800 : 1600;
+  mpSend({ type:'start_match', mode:net.mode, quiet:net.quietMode, wallMaxHp, bossMaxHp });
+  beginMpMatch(net.mode, net.quietMode, wallMaxHp, bossMaxHp);
+}
+
+function beginMpMatch(mode, quiet, wallMaxHp, bossMaxHp){
+  net.mode = mode; net.quietMode = quiet; net.inMatch = true; net.peerScore = 0;
+  net.coopBossShieldCd = 20;
+  state.mpOpen = false; state.mpEnded = false; state.runEnded = false;
+  document.getElementById('mpOverlay').classList.remove('show');
+  document.getElementById('mpEndOverlay').classList.remove('show');
+
+  state.runScore = 0; state.displayScore = 0; state.runMaxCombo = 0;
+  state.combo = 0; state.feverSec = 0; state.towerLv = 1; state.stardust = 0;
+  state.laserCharge = 0; state.laserBeamT = 0;
+  state.towerMaxHp = wallMaxHp; state.towerHp = wallMaxHp;
+  state.enemyMaxHp = bossMaxHp; state.enemyHp = bossMaxHp;
+  state.allies = []; state.enemies = []; state.shots = []; state.steamPuffs = [];
+  state.wave = 1; state.spawnTimer = mode==='coop' ? 2.0 : 4.2;
+
+  const pill = document.getElementById('mpPeerPill');
+  pill.className = 'mp-peer-pill ' + mode;
+  pill.textContent = mode==='pvp'
+    ? `⚔️ 對戰 ${net.peerName||'對手'}(Lv.${net.peerLv})`
+    : `🤝 隊友 ${net.peerName||'隊友'}(Lv.${net.peerLv})`;
+  document.getElementById('mpBanner').classList.add('show');
+  document.getElementById('stageWrap').classList.add('mp-live');
+
+  SFX.startFanfare();
+  if(mode === 'coop'){
+    spawnCoopMegaBoss(bossMaxHp);
+    showToast('🤝 雙人共鬥開始！合力擊倒超大魔王！', true);
+  } else {
+    showToast(`⚔️ 1v1 開戰！各自考自己等級，答對派兵攻牆！`, true);
+  }
+  updateTopUI();
+  nextQuestion();
+}
+
+function spawnCoopMegaBoss(maxHp){
+  state.enemies.push({
+    x: 348, y: 168, hp: maxHp, maxHp: maxHp,
+    shield: 420, atk: 24, spd: 5.5, range: 44,
+    atkCd: 0, bossType: 'big', eKind: 'colossal', isCoopBoss: true,
+    sentCleared: false, scale: 1.55, hitT: 0, phase: 0, steamCd: 0,
+    tagName: '👑 共鬥超大魔王'
+  });
+}
+
+function handleMpMessage(msg){
+  if(!msg || typeof msg !== 'object') return;
+  if(msg.type === 'hello'){
+    net.peerName = msg.name || '對手';
+    net.peerLv = msg.lv || 1;
+    net.peerTrack = msg.track || '5yo';
+    if(state.mpOpen) renderMpLobby();
+    updateTopUI();
+  } else if(msg.type === 'room_cfg'){
+    net.mode = msg.mode; net.quietMode = !!msg.quiet;
+    if(msg.hostName) net.peerName = msg.hostName;
+    if(msg.hostLv) net.peerLv = msg.hostLv;
+    if(state.mpOpen) renderMpLobby();
+  } else if(msg.type === 'start_match'){
+    beginMpMatch(msg.mode, !!msg.quiet, msg.wallMaxHp||1600, msg.bossMaxHp||1600);
+  } else if(msg.type === 'spawn' && net.inMatch){
+    if(net.mode === 'pvp'){
+      const isBig = !!msg.isGiant;
+      const eKind = isBig ? 'colossal' : (msg.heroIdx%3===0 ? 'armored' : (msg.heroIdx%3===1 ? 'beast' : 'mini'));
+      const y = 168 + (Math.random()*42 - 21);
+      state.enemies.push({
+        x: 388, y,
+        hp: isBig ? 340 : 175, maxHp: isBig ? 340 : 175,
+        shield: isBig ? 120 : 0,
+        atk: isBig ? 26 : 16,
+        spd: isBig ? 20 : 28,
+        range: isBig ? 36 : 28, atkCd: 0,
+        bossType: isBig ? 'mini' : null,
+        eKind, sentCleared: !isBig,
+        scale: isBig ? 1.24 : 0.96, hitT: 0, phase: Math.random()*6, steamCd: 0,
+        tagName: `⚔️${msg.fromName||'對手'}`
+      });
+      SFX.bossWarn(isBig);
+      if(isBig) showToast(`⚠️ ${msg.fromName||'對手'} 派出巨大巨人來襲！`, false);
+    } else if(net.mode === 'coop'){
+      const h = HEROES[(msg.heroIdx||0) % HEROES.length];
+      const isG = !!msg.isGiant;
+      const y = 168 + (Math.random()*42 - 21);
+      state.allies.push({
+        x: 78, y, hp: h.hp*(isG?1.6:1.1), maxHp: h.hp*(isG?1.6:1.1),
+        atk: h.atk*(isG?1.6:1.1), spd: h.spd, range: h.range, atkCd: 0,
+        kind: h.kind, cape: '#0284c7', accent: '#38bdf8', shot: '#38bdf8',
+        star: 2, fever: true, giant: isG, scale: isG?1.28:1.0, hitT: 0, phase: Math.random()*6,
+        tagName: `🤝${msg.fromName||'隊友'}`
+      });
+      spawnParticles(86, y, '#38bdf8', 16);
+      state.floats.push({x:92, y:y-34, text:`🤝${msg.fromName||'隊友'}援軍!`, color:'#7dd3fc', life:1.0, big:isG});
+    }
+  } else if(msg.type === 'wall_dmg' && net.inMatch && net.mode==='pvp'){
+    const dmg = Math.max(0, Number(msg.dmg)||0);
+    state.towerHp = Math.max(0, state.towerHp - dmg);
+    state.floats.push({x:56, y:92, text:`⚔️-${Math.round(dmg)}`, color:'#ef4444', life:0.75, big:true});
+    spawnParticles(70, 150, '#ef4444', 10);
+    SFX.towerHit();
+    if(state.towerHp <= 0 && !state.mpEnded){
+      mpSend({type:'match_over', winner: net.role==='host'?'guest':'host', reason:`${msg.fromName||'對手'}攻破城牆！`});
+      showMpEndModal(false, `${msg.fromName||'對手'}攻破了你的城牆！`);
+    }
+  } else if(msg.type === 'boss_hit' && net.inMatch && net.mode==='coop'){
+    const dmg = Math.max(0, Number(msg.dmg)||0);
+    const boss = state.enemies.find(e=>e.isCoopBoss);
+    if(boss){
+      if(msg.shieldBreak) boss.shield = 0;
+      boss.hp = Math.max(0, boss.hp - dmg);
+      boss.hitT = 0.22;
+      spawnParticles(boss.x, boss.y-10, '#38bdf8', 14);
+      state.floats.push({x:boss.x, y:boss.y-34, text:`🤝-${Math.round(dmg)}`, color:'#7dd3fc', life:0.85, big:true});
+    }
+    state.enemyHp = Math.max(0, state.enemyHp - dmg);
+    if(state.enemyHp <= 0 && !state.mpEnded){
+      if(net.role==='host') mpSend({type:'match_over', winner:'team', reason:'雙人合力擊倒超大魔王！'});
+      showMpEndModal(true, '太神啦！雙人合力擊破共鬥超大魔王！');
+    }
+  } else if(msg.type === 'laser' && net.inMatch){
+    SFX.laser(); flashScreen('purple');
+    const dmg = Number(msg.dmg) || 260;
+    if(net.mode === 'pvp'){
+      state.allies.forEach(a=>{ a.hp -= dmg*0.6; a.hitT = 0.25; });
+      const wDmg = Math.round(dmg * 0.45);
+      state.towerHp = Math.max(0, state.towerHp - wDmg);
+      showToast(`⚡ ${msg.fromName||'對手'} 發射雷射轟炸！城牆 -${wDmg}`, true);
+      if(state.towerHp <= 0 && !state.mpEnded){
+        mpSend({type:'match_over', winner: net.role==='host'?'guest':'host', reason:`${msg.fromName||'對手'}用雷射轟爆城牆！`});
+        showMpEndModal(false, `${msg.fromName||'對手'}用雷射終結了比賽！`);
+      }
+    } else {
+      state.laserBeamT = 0.8;
+      showToast(`⚡ 隊友 ${msg.fromName||''} 發射星座雷射支援！`, true);
+    }
+  } else if(msg.type === 'hp_sync' && net.inMatch){
+    net.peerScore = msg.myScore || 0;
+    if(net.mode === 'pvp'){
+      if(typeof msg.myWallHp === 'number') state.enemyHp = Math.min(state.enemyMaxHp, Math.max(0, msg.myWallHp));
+    } else if(net.mode === 'coop' && net.role === 'guest'){
+      if(typeof msg.myWallHp === 'number') state.towerHp = msg.myWallHp;
+      if(typeof msg.bossHp === 'number'){
+        state.enemyHp = msg.bossHp;
+        const boss = state.enemies.find(e=>e.isCoopBoss);
+        if(boss) boss.hp = msg.bossHp;
+      }
+    }
+  } else if(msg.type === 'emote'){
+    showEmotePop(`${msg.emoji} ${msg.fromName||''}：${msg.text}`);
+  } else if(msg.type === 'match_over' && !state.mpEnded){
+    const iWon = (msg.winner === 'team') || (msg.winner === net.role);
+    showMpEndModal(iWon, msg.reason || (iWon ? '勝利！' : '惜敗！'));
+  } else if(msg.type === 'rematch'){
+    if(net.role === 'host') hostStartMatch();
+    else showEmotePop(`🔄 ${net.peerName||'房主'} 想再戰一局！`);
+  }
+}
+
+let emoteTimer = null;
+function sendEmote(emoji, text){
+  SFX.tap();
+  mpSend({type:'emote', emoji, text, fromName:curP().name});
+  showEmotePop(`${emoji} 我：${text}`);
+}
+function showEmotePop(txt){
+  const el = document.getElementById('mpEmotePop');
+  el.textContent = txt; el.classList.add('show');
+  clearTimeout(emoteTimer); emoteTimer = setTimeout(()=>el.classList.remove('show'), 2200);
+}
+
+function showMpEndModal(isWin, desc){
+  stopAudio(); stopVoiceRec();
+  state.mpEnded = true; state.waitingNext = false; state.feedbackToken++;
+  document.getElementById('feedbackCurtain').classList.remove('show');
+  SFX.chest(isWin ? 'SSR' : 'R');
+  document.getElementById('mpEndTitle').textContent = isWin
+    ? (net.mode==='coop' ? '🏆 雙人共鬥大勝利！！' : '🏆 1v1 城牆攻破・大勝利！！')
+    : (net.mode==='coop' ? '💥 城牆失守・差一點點！' : '💥 惜敗！下次討回來！');
+  document.getElementById('mpEndDesc').textContent = desc;
+  document.getElementById('mpEndStats').innerHTML = `
+    <div class="run-cell"><div class="run-val">${state.runScore}</div><div class="run-sub">${curP().name}<br>本局分數</div></div>
+    <div class="run-cell"><div class="run-val">${state.runMaxCombo}連</div><div class="run-sub">我的最高連擊</div></div>
+    <div class="run-cell"><div class="run-val">${net.peerScore}</div><div class="run-sub">${net.peerName||'對方'}<br>本局分數</div></div>`;
+  document.getElementById('btnMpRematch').textContent = net.role==='host' ? '🔄 立刻再戰一局！' : '🔄 通知房主再戰一局！';
+  document.getElementById('mpEndOverlay').classList.add('show');
+}
+function requestMpRematch(){
+  if(net.role === 'host'){ hostStartMatch(); }
+  else { mpSend({type:'rematch'}); showEmotePop('🔄 已通知房主再戰！'); }
+}
+function confirmLeaveMp(){
+  if(confirm('確定要離開目前的雙人連線房間，切回單人模式嗎？')) leaveMpToSolo();
+}
+function leaveMpToSolo(){
+  state.mpEnded = false;
+  document.getElementById('mpEndOverlay').classList.remove('show');
+  destroyPeer(true);
+  initTierBattle(curP().currentTier || 1, true);
+  nextQuestion();
+}
+
+function renderMpLobby(){
+  const p = curP(), body = document.getElementById('mpBody');
+  const isHost = net.role === 'host';
+  body.innerHTML = `
+    <div class="sec">
+      <div class="sec-title"><span>👤 我的出戰身分（非對稱公平：各自考自己等級！）</span></div>
+      <div style="font-size:12px;color:#fde68a;font-weight:800">
+        ${p.name}｜${p.track==='5yo'?'🌱初階':'🔥進階'}｜題庫起跑 <b>Lv.${p.startLv}</b>
+        <span style="color:#94a3b8;font-weight:600">（不同等級也能公平互打！）</span>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-title">🎮 對戰模式與防麥克風干擾設定</div>
+      <div class="chip-row">
+        <button class="chip ${net.mode==='pvp'?'active':''}" onclick="setMpMode('pvp')" ${net.role==='guest'?'disabled':''}>⚔️ 1v1 城牆對攻</button>
+        <button class="chip ${net.mode==='coop'?'active':''}" onclick="setMpMode('coop')" ${net.role==='guest'?'disabled':''}>🤝 雙人共鬥魔王</button>
+      </div>
+      <div class="chip-row">
+        <button class="chip ${net.quietMode?'active':''}" onclick="setMpQuiet(true)" ${net.role==='guest'?'disabled':''}>🤫 客廳免麥搶答（同房推薦）</button>
+        <button class="chip ${!net.quietMode?'active':''}" onclick="setMpQuiet(false)" ${net.role==='guest'?'disabled':''}>🎧 耳機口說對戰</button>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-title">🏠 方式一：我當房主開房間</div>
+      ${isHost && net.roomCode ? `
+        <div class="room-code-big">${net.roomCode}</div>
+        <div class="chip-row" style="justify-content:center">
+          <button class="chip blue" onclick="copyRoomCode()">📋 複製 4 碼房號</button>
+          <button class="chip" onclick="hostRoom()">🔄 換新房號</button>
+        </div>
+      ` : `
+        <button class="chest-cta" style="padding:11px;font-size:15px" onclick="hostRoom()">🏠 建立房間（產生 4 碼房號）</button>
+      `}
+    </div>
+
+    <div class="sec">
+      <div class="sec-title">🔗 方式二：輸入對手 4 碼房號加入</div>
+      <div class="join-row">
+        <input class="code-in" id="mpCodeIn" type="tel" inputmode="numeric" maxlength="4" placeholder="0000" value="${net.role==='guest'?net.roomCode:''}">
+        <button class="chest-cta" style="width:auto;padding:12px 16px;font-size:15px;white-space:nowrap" onclick="joinRoom()">🔗 加入</button>
+      </div>
+    </div>
+
+    <div class="mp-status-box ${net.statusKind}">
+      ${net.statusText}
+      ${net.connected ? `<div style="margin-top:4px;color:#fde047">已配對：${p.name}(Lv.${p.startLv}) ${net.mode==='pvp'?'⚔️ VS':'🤝 搭檔'} ${net.peerName||'對方'}(Lv.${net.peerLv})</div>` : ''}
+    </div>
+
+    ${net.connected && isHost ? `<button class="chest-cta" onclick="hostStartMatch()">🚀 雙人就緒・立刻開戰！</button>` : ''}
+    ${net.connected || net.peer ? `<button class="chest-cta soft" onclick="destroyPeer(true);renderMpLobby()">🔌 斷開連線</button>` : ''}
+  `;
+}
+
 
 function renderSplash(){
   const p = curP(), due = countDueGolden();
@@ -1260,6 +1792,7 @@ function setStartLv(lv, fromSplash=false){
 }
 function selectPlayer(idx, fromSplash=false){
   if(store.activePlayer===idx && !fromSplash) return;
+  if(net.inMatch && !fromSplash){ setMsg('⚠️ 連線對戰中無法切換玩家，請先點 🚪 離開房間','warn'); return; }
   stopAudio(); stopVoiceRec();
   store.activePlayer = idx; saveStore();
   if(fromSplash){ renderSplash(); return; }
@@ -1278,6 +1811,7 @@ function unlockAndStart(){
   nextQuestion();
 }
 function toggleTrackQuick(){
+  if(net.inMatch){ setMsg('⚠️ 連線對戰中無法切換初／進階，打完再切！','warn'); return; }
   const p = curP();
   p.track = p.track==='5yo'?'g5':'5yo';
   p.speed = p.track==='g5'?1.25:1;
@@ -1335,7 +1869,7 @@ function nextQuestion(){
   state.usedHintThisQ = false;
   const p = curP();
 
-  // 1. BOSS SENTENCE STRIKE OR PERIODIC 5-SENTENCE DECK TURN
+  // 1. BOSS SENTENCE STRIKE OR PERIODIC 5-SENTENCE DECK TURN (Every 3rd turn or Boss!)
   const boss = getPendingBoss();
   const isSentTurn = !!boss || (state.qCount % 3 === 0);
   if(isSentTurn){
@@ -1343,9 +1877,15 @@ function nextQuestion(){
     state.curSentence = pick.item;
     state.isGoldenReview = pick.isGoldenReview;
     const m = getMem(pick.item.id);
-    if(state.isGoldenReview) state.qType = 'sent_zh2en';
-    else if(m.phase==='new' && m.step===0) state.qType = (boss && boss.bossType==='mini') ? 'boss_mini' : 'boss_big';
-    else state.qType = 'sent_zh2en';
+    if(net.inMatch && net.quietMode){
+      state.qType = 'boss_mini'; // Living-room quiet mode: instant 3-choice sentence battle (zero mic echo!)
+    } else if(state.isGoldenReview){
+      state.qType = 'sent_zh2en';
+    } else if(m.phase==='new' && m.step===0){
+      state.qType = (boss && boss.bossType==='mini') ? 'boss_mini' : 'boss_big';
+    } else {
+      state.qType = 'sent_zh2en';
+    }
     renderQuestion();
     if(state.started) speakPromptAudio();
     return;
@@ -1365,6 +1905,7 @@ function nextQuestion(){
   const m = getMem(pick.item.id);
 
   if(state.isGoldenReview){
+    // Golden Memory Node Review Pattern: 0(5m)=en2zh, 1(30m)=zh2en, 2(12h)=write/read, 3+=rotate zh2en/en2zh/write
     if(m.node === 0) state.qType = 'speak_en2zh';
     else if(m.node === 1) state.qType = 'speak_zh2en';
     else if(m.node === 2) state.qType = p.track==='g5' ? 'write' : 'read';
@@ -1377,6 +1918,9 @@ function nextQuestion(){
     state.qType = p.track==='g5' ? 'write' : 'speak_en2zh';
   }
 
+  if(net.inMatch && net.quietMode && ['speak_shadow','speak_en2zh','speak_zh2en'].includes(state.qType)){
+    state.qType = (p.track==='g5' && Math.random()<0.35) ? 'write' : (Math.random()<0.5 ? 'listen' : 'read');
+  }
   if(state.qType==='write') buildTilePuzzle(state.curWord);
   renderQuestion();
   if(state.started && state.qType!=='read') speakPromptAudio();
@@ -1423,6 +1967,7 @@ function renderQuestion(){
     return null;
   };
 
+  // SENTENCE: CHINESE -> SPEAK ENGLISH
   if(state.qType==='sent_zh2en'){
     const s=state.curSentence, gb=gmBadge(s);
     pill.className = gb ? 'phase-pill gold' : (isBossQ ? 'phase-pill boss' : 'phase-pill gold');
@@ -1441,6 +1986,7 @@ function renderQuestion(){
     return;
   }
 
+  // MINI-BOSS SENTENCE CHOICE
   if(state.qType==='boss_mini'){
     const s=state.curSentence;
     pill.className='phase-pill boss'; pill.textContent=`😈 鎧甲巨人・選句破盾 Lv.${s.lv}`;
@@ -1457,6 +2003,7 @@ function renderQuestion(){
     return;
   }
 
+  // SENTENCE SHADOWING (Explicitly marked 跟讀!)
   if(state.qType==='boss_big'){
     const s=state.curSentence;
     pill.className = isBossQ ? 'phase-pill boss' : 'phase-pill teal';
@@ -1480,6 +2027,7 @@ function renderQuestion(){
 
   const w=state.curWord, m=getMem(w.id), gb=gmBadge(w);
 
+  // WORD SHADOWING (Explicitly marked 跟讀!)
   if(state.qType==='speak_shadow'){
     pill.className='phase-pill teal'; pill.textContent=`🗣️ 單字【跟讀】Lv.${w.lv}`;
     pMain.textContent=`${w.emoji} ${w.en}（${w.zh}）`;
@@ -1491,6 +2039,7 @@ function renderQuestion(){
     return;
   }
 
+  // WORD EN -> ZH
   if(state.qType==='speak_en2zh'){
     pill.className='phase-pill gold'; pill.textContent=gb ? `${gb}・英說中` : `🎙️ 聽英說中 Lv.${w.lv}`;
     pMain.textContent=state.speakFailOnce?`${w.emoji} ${w.en}`:w.en;
@@ -1505,6 +2054,7 @@ function renderQuestion(){
     return;
   }
 
+  // WORD ZH -> EN
   if(state.qType==='speak_zh2en'){
     pill.className='phase-pill gold'; pill.textContent=gb ? `${gb}・中說英` : `🎙️ 聽中說英 Lv.${w.lv}`;
     pMain.textContent=`${w.emoji} ${w.zh}`;
@@ -1519,6 +2069,7 @@ function renderQuestion(){
     return;
   }
 
+  // CHOICE MODES
   const twoCol = (p.track==='5yo' && m.miss>=1) || (store.escortMode && m.miss>=2);
   if(state.qType==='listen'||state.qType==='read'){
     const isL=state.qType==='listen';
@@ -1541,7 +2092,7 @@ function renderQuestion(){
 
 function showSpeakHint(){
   state.speakFailOnce=true;
-  state.usedHintThisQ=true;
+  state.usedHintThisQ=true; // Anti-fake-review guard!
   renderQuestion();
   if(state.qType==='sent_zh2en') speakText(state.curSentence.en, 'en-US');
   else if(state.qType==='speak_zh2en') speakText(state.curWord.en, 'en-US');
@@ -1596,6 +2147,7 @@ function markDeckSentenceDone(sentId){
   state.deckDoneMap[sentId] = true;
   const deck = curP().sessionDeck || [];
   if(deck.length && deck.every(id=>state.deckDoneMap[id])){
+    // All 5 sentences in this deck mastered/practiced -> deal next fresh 5-sentence deck!
     buildSessionDeck(true);
     showToast('🃏 本組 5 句全過關！已換下一組 5 句！', false);
   }
@@ -1648,8 +2200,12 @@ function shatterBossShield(isBigUlt){
   SFX.shieldBreak(); flashScreen('purple');
   bosses.forEach(b=>{
     b.sentCleared=true; b.shield=0;
-    const dmg=Math.round(b.maxHp*(isBigUlt?0.55:0.45));
-    b.hp-=dmg; b.hitT=0.3; b.x=Math.min(395,b.x+60);
+    const dmg = b.isCoopBoss ? (isBigUlt?520:360) : Math.round(b.maxHp*(isBigUlt?0.55:0.45));
+    b.hp-=dmg; b.hitT=0.3; b.x=Math.min(395,b.x+(b.isCoopBoss?18:60));
+    if(b.isCoopBoss && net.inMatch){
+      state.enemyHp = Math.max(0, state.enemyHp - dmg);
+      mpSend({type:'boss_hit', dmg, shieldBreak:true, fromName:curP().name});
+    }
     spawnParticles(b.x,b.y,'#c084fc',28);
     state.floats.push({x:b.x,y:b.y-26,text:`⚡破盾 -${dmg}!!`,color:'#fde047',life:1.1,big:true});
   });
@@ -1706,6 +2262,7 @@ function startSpeakNow(){
 function checkSpoken(cands){
   const thresh = curP().voiceThreshold;
 
+  // 1. SENTENCE (Shadowing or Chinese -> English) -> ALWAYS SPEAK CHINESE ON SUCCESS!
   if(state.qType==='boss_big' || state.qType==='sent_zh2en'){
     const s=state.curSentence, res=evalSentence(cands, s.en);
     if(res.score >= thresh){
@@ -1726,6 +2283,7 @@ function checkSpoken(cands){
   }
 
   const w=state.curWord;
+  // 2. WORD EN -> ZH
   if(state.qType==='speak_en2zh'){
     const res=evalZh(cands, w.zh, w.en);
     if(res.echo){ setMsg(`⚠️ 收到英文回音「${res.heard}」，請說中文意思！`,'warn'); return; }
@@ -1739,6 +2297,7 @@ function checkSpoken(cands){
     return;
   }
 
+  // 3. WORD SHADOWING OR ZH -> EN
   const res=evalEn(cands, w.en);
   if(res.score >= thresh){
     const gmRes = advanceGoldenMemory(w, 'word', state.usedHintThisQ);
@@ -1823,6 +2382,9 @@ async function onCorrectAnswer({itemId, basePts, heroCount, activeOutput, forceG
     const isGiant=(forceGiant||critMult>=2)&&k===0;
     names.push(`${isGiant?'👑巨大':''}${HEROES[hIdx].icon}${HEROES[hIdx].name}`);
     setTimeout(()=>spawnAlly(hIdx,isGiant), k*110);
+    if(net.inMatch && k < 2){
+      mpSend({type:'spawn', heroIdx:hIdx, isGiant, combo:state.combo, fromName:curP().name});
+    }
   }
 
   updateTopUI();
@@ -1856,7 +2418,7 @@ function skipFeedbackWait(){ if(!state.waitingNext) return; state.feedbackToken+
 function proceedAfterFeedback(){
   state.waitingNext=false; document.getElementById('feedbackCurtain').classList.remove('show');
   if(state.runEnded) return;
-  if(state.pendingChest){ state.pendingChest=false; showChestOverlay(); }
+  if(state.pendingChest && !net.inMatch){ state.pendingChest=false; showChestOverlay(); }
   else nextQuestion();
 }
 function onWrongAnswer(itemId, tipMsg){
@@ -1944,7 +2506,7 @@ function advanceTier(){
   if(state.runScore>p.bestScore){ p.bestScore=state.runScore; state.brokeScoreRec=true; }
   SFX.chest('SSR'); flashScreen('gold'); spawnParticles(400,130,'#fde047',45);
   const nextT=p.currentTier+1;
-  buildSessionDeck(true);
+  buildSessionDeck(true); // New tier -> fresh 5-sentence deck with Golden Memory review slots!
   showToast(`🎉 第 ${p.currentTier} 階制霸！換新5句牌組 → 進軍第 ${nextT} 階！`, true);
   initTierBattle(nextT, false);
 }
@@ -2030,7 +2592,16 @@ function fireLaserNow(){
     spawnParticles(e.x,e.y,'#fde047',18);
     state.floats.push({x:e.x,y:e.y-28,text:`-${dmg}!!`,color:'#fde047',life:0.95,big:true});
   });
-  state.enemyHp=Math.max(0,state.enemyHp-Math.round(dmg*0.42));
+  const wallLaserDmg = Math.round(dmg*0.42);
+  if(net.inMatch){
+    mpSend({type:'laser', dmg, fromName:curP().name});
+    if(net.mode==='coop'){
+      state.enemyHp = Math.max(0, state.enemyHp - dmg);
+      mpSend({type:'boss_hit', dmg, shieldBreak:true, fromName:curP().name});
+    }
+  } else {
+    state.enemyHp = Math.max(0, state.enemyHp - wallLaserDmg);
+  }
   showToast(`⚡ 星座雷射貫穿全場！-${dmg}`, true);
   updateTopUI();
 }
@@ -2064,7 +2635,14 @@ function updateTopUI(){
   document.getElementById('topbar').classList.toggle('fever', isF);
   document.getElementById('stageWrap').classList.toggle('fever', isF);
   document.getElementById('feverFill').style.width = isF?`${(state.feverSec/16)*100}%`:`${Math.min(100,(state.combo/feverNeed)*100)}%`;
-  document.getElementById('hudTier').textContent = `第${p.currentTier}階・Lv.${p.startLv}`;
+  const mpBtn = document.getElementById('btnMpTop');
+  if(mpBtn){
+    mpBtn.classList.toggle('live', net.inMatch);
+    mpBtn.textContent = net.inMatch ? (net.mode==='pvp'?'⚔️對戰':'🤝共鬥') : '🌐連線';
+  }
+  document.getElementById('hudTier').textContent = net.inMatch
+    ? (net.mode==='pvp' ? `⚔️ 1v1・Lv.${p.startLv}` : `🤝 共鬥・Lv.${p.startLv}`)
+    : `第${p.currentTier}階・Lv.${p.startLv}`;
   document.getElementById('hudScore').textContent = `${isF?'🔥FEVER':'🔥'+state.combo+'連'}｜分${Math.round(state.displayScore)}｜高${p.bestScore}`;
 
   const cf=document.getElementById('chestFloat'), ct=p.chestTarget;
@@ -2105,6 +2683,7 @@ function setChestTarget(n){ curP().chestTarget=n; if(n>0&&curP().keyShards>=n) c
 function updatePlayerName(idx, val){ store.players[idx].name=(val||'').trim().slice(0,6)||('玩家'+(idx+1)); saveStore(); updateTopUI(); }
 function dealNewFiveDeck(){ buildSessionDeck(true); renderParentModal(); setMsg('🃏 已換好全新 5 句牌組！','ok'); }
 
+// Bank Editing Helpers
 function persistBanks(){
   store.customWordsBank = WORDS_BANK;
   store.customSentsBank = SENTS_BANK;
@@ -2305,7 +2884,7 @@ function renderParentModal(){
           }).join('')}
         </div>
         <div class="bank-list">
-          ${filtered.map(it=>`
+          ${filtered.slice(0,40).map(it=>`
             <div class="bank-item ${it.rule==='停用'?'off':(it.rule==='必出'?'pin':'')}">
               <div class="bi-top">
                 <div>
@@ -2430,6 +3009,7 @@ function drawScenery(t){
   ctx.fillStyle='#d9c68d'; ctx.beginPath(); ctx.ellipse(230,174,205,36,0,0,Math.PI*2); ctx.fill();
   ctx.fillStyle='#e5d4a1'; ctx.beginPath(); ctx.ellipse(230,173,175,24,0,0,Math.PI*2); ctx.fill();
 
+  // Slowdown Defense Line (x = 170)
   ctx.save(); ctx.setLineDash([6,5]); ctx.strokeStyle='rgba(14,165,233,.7)'; ctx.lineWidth=2;
   ctx.beginPath(); ctx.moveTo(170,134); ctx.lineTo(170,210); ctx.stroke(); ctx.setLineDash([]);
   ctx.fillStyle='rgba(10,18,38,.72)'; drawRoundRect(138,204,64,16,6); ctx.fill();
@@ -2506,6 +3086,11 @@ function drawHeroSprite(a, t){
     if(a.kind==='shield'){ ctx.fillStyle='#38bdf8'; drawRoundRect(8,-3,9,16,4); ctx.fill(); ctx.stroke(); }
     else { ctx.strokeStyle='#78350f'; ctx.lineWidth=2.5; ctx.beginPath(); ctx.moveTo(11,10); ctx.lineTo(15,-12); ctx.stroke(); ctx.fillStyle=a.accent; ctx.strokeStyle='#2a1e17'; ctx.lineWidth=1.5; ctx.beginPath(); ctx.arc(15,-14,5,0,Math.PI*2); ctx.fill(); ctx.stroke(); }
   }
+  if(a.tagName){
+    ctx.font='bold 9px sans-serif'; ctx.textAlign='center';
+    ctx.strokeStyle='#0f172a'; ctx.lineWidth=2.5; ctx.strokeText(a.tagName,0,-31);
+    ctx.fillStyle='#7dd3fc'; ctx.fillText(a.tagName,0,-31);
+  }
   ctx.fillStyle='#1e293b'; ctx.fillRect(-14,-27,28,4);
   ctx.fillStyle='#22c55e'; ctx.fillRect(-14,-27,28*Math.max(0,a.hp/a.maxHp),4);
   ctx.restore();
@@ -2548,6 +3133,11 @@ function drawGiantSprite(e, t){
     ctx.fillStyle='#fff'; ctx.beginPath(); ctx.arc(0,-6,4.5,0,Math.PI); ctx.fill(); ctx.stroke();
   }
   if(e.x<170){ ctx.fillStyle='#38bdf8'; ctx.font='bold 10px sans-serif'; ctx.textAlign='center'; ctx.fillText('🐢',0,-29); }
+  if(e.tagName){
+    ctx.font='bold 9px sans-serif'; ctx.textAlign='center';
+    ctx.strokeStyle='#0f172a'; ctx.lineWidth=2.5; ctx.strokeText(e.tagName,0,-32);
+    ctx.fillStyle='#fde047'; ctx.fillText(e.tagName,0,-32);
+  }
   ctx.fillStyle='#1e293b'; ctx.fillRect(-15,-27,30,4.5);
   ctx.fillStyle='#ef4444'; ctx.fillRect(-15,-27,30*Math.max(0,e.hp/e.maxHp),4.5);
   ctx.restore();
@@ -2565,7 +3155,7 @@ function loop(ts){
   else state.displayScore=state.runScore;
   clouds.forEach(c=>{ c.x+=c.v*rawDt; if(c.x>495) c.x=-45; });
 
-  const modalPaused = !state.started || state.parentOpen || state.runEnded || document.getElementById('chestOverlay').classList.contains('show');
+  const modalPaused = !state.started || state.parentOpen || state.mpOpen || state.mpEnded || state.runEnded || document.getElementById('chestOverlay').classList.contains('show');
   if(!modalPaused){
     const p=curP();
     let targetScale=p.speed;
@@ -2577,11 +3167,35 @@ function loop(ts){
     hitSfxCd=Math.max(0,hitSfxCd-rawDt); towerSfxCd=Math.max(0,towerSfxCd-rawDt);
     if(state.feverSec>0) state.feverSec=Math.max(0,state.feverSec-rawDt*0.55);
 
+    if(net.inMatch){
+      net.syncAccum += rawDt;
+      if(net.syncAccum >= 1.1){
+        net.syncAccum = 0;
+        mpSend({type:'hp_sync', myWallHp:Math.round(state.towerHp), myScore:state.runScore, bossHp:Math.round(state.enemyHp)});
+      }
+      if(net.mode==='coop'){
+        net.coopBossShieldCd -= rawDt;
+        const cb = state.enemies.find(e=>e.isCoopBoss);
+        if(cb && net.coopBossShieldCd <= 0){
+          net.coopBossShieldCd = 24;
+          cb.shield = 360; cb.sentCleared = false;
+          showToast('🛡️ 共鬥魔王護盾再生！快答句子破盾！', false);
+        }
+      }
+    }
     state.spawnTimer-=dt;
     if(state.spawnTimer<=0){
-      spawnEnemy(); state.wave++;
-      const minGap=p.track==='5yo'?3.4:2.2, baseGap=p.track==='5yo'?5.2:3.8;
-      state.spawnTimer=Math.max(minGap, baseGap-(p.currentTier-1)*0.15);
+      if(net.inMatch && net.mode==='pvp'){
+        state.enemies.push({x:388,y:168+(Math.random()*36-18),hp:95,maxHp:95,shield:0,atk:10,spd:22,range:24,atkCd:0,bossType:null,eKind:'mini',sentCleared:true,scale:0.82,hitT:0,phase:Math.random()*6,steamCd:0});
+        state.spawnTimer = 6.5;
+      } else if(net.inMatch && net.mode==='coop'){
+        state.enemies.push({x:388,y:168+(Math.random()*40-20),hp:130,maxHp:130,shield:0,atk:12,spd:24,range:26,atkCd:0,bossType:null,eKind:'mini',sentCleared:true,scale:0.86,hitT:0,phase:Math.random()*6,steamCd:0});
+        state.spawnTimer = 4.6;
+      } else {
+        spawnEnemy(); state.wave++;
+        const minGap=p.track==='5yo'?3.4:2.2, baseGap=p.track==='5yo'?5.2:3.8;
+        state.spawnTimer=Math.max(minGap, baseGap-(p.currentTier-1)*0.15);
+      }
     }
 
     state.allies.forEach(a=>{
@@ -2593,7 +3207,11 @@ function loop(ts){
           a.atkCd=0.72;
           state.shots.push({x:a.x+14,y:a.y-6,tx:tgt.x,ty:tgt.y-6,color:a.shot,r:a.giant?7:5,life:0.17});
           let dmg=a.atk; if(tgt.shield>0){ const sd=Math.min(tgt.shield,dmg); tgt.shield-=sd; dmg-=sd; }
-          tgt.hp-=dmg; tgt.hitT=0.13; tgt.x=Math.min(390,tgt.x+(a.giant?12:3));
+          tgt.hp-=dmg; tgt.hitT=0.13; tgt.x=Math.min(390,tgt.x+(tgt.isCoopBoss?1:(a.giant?12:3)));
+          if(net.inMatch && net.mode==='coop' && tgt.isCoopBoss && !a.tagName){
+            state.enemyHp = Math.max(0, state.enemyHp - dmg);
+            mpSend({type:'boss_hit', dmg:Math.round(dmg), shieldBreak:false, fromName:curP().name});
+          }
           spawnParticles(tgt.x,tgt.y-6,a.shot,a.giant?10:5);
           state.floats.push({x:tgt.x,y:tgt.y-28,text:`-${Math.round(a.atk)}`,color:a.giant?'#fde047':'#fff',life:0.55,big:a.giant});
           if(hitSfxCd<=0){ SFX.hit(); hitSfxCd=0.11; }
@@ -2602,6 +3220,11 @@ function loop(ts){
         if(a.atkCd<=0){
           a.atkCd=0.76; state.shots.push({x:a.x+14,y:a.y-6,tx:410,ty:150,color:a.shot,r:6,life:0.17});
           state.enemyHp-=a.atk; spawnParticles(408,150,'#fde047',9);
+          if(net.inMatch && net.mode==='pvp'){
+            mpSend({type:'wall_dmg', dmg:Math.round(a.atk), fromName:curP().name});
+          } else if(net.inMatch && net.mode==='coop' && !a.tagName){
+            mpSend({type:'boss_hit', dmg:Math.round(a.atk), shieldBreak:false, fromName:curP().name});
+          }
           state.floats.push({x:408,y:96,text:`-${Math.round(a.atk)}`,color:'#fde047',life:0.55,big:true});
           if(hitSfxCd<=0){ SFX.hit(); hitSfxCd=0.12; }
         }
@@ -2655,8 +3278,28 @@ function loop(ts){
     state.flashes.forEach(fl=>{ fl.r+=90*rawDt; fl.life-=rawDt; }); state.flashes=state.flashes.filter(fl=>fl.life>0);
     if(state.laserBeamT>0) state.laserBeamT=Math.max(0,state.laserBeamT-rawDt);
 
-    if(state.enemyHp<=0) advanceTier();
-    else if(state.towerHp<=0) showRunEndModal();
+    if(net.inMatch){
+      if(state.enemyHp <= 0 && !state.mpEnded){
+        if(net.mode==='coop'){
+          mpSend({type:'match_over', winner:'team', reason:'雙人合力擊倒超大魔王！'});
+          showMpEndModal(true, '太神啦！雙人合力擊破共鬥超大魔王！');
+        } else {
+          mpSend({type:'match_over', winner:net.role, reason:`${curP().name} 攻破了對手的城牆！`});
+          showMpEndModal(true, `你成功攻破了 ${net.peerName||'對手'} 的城牆！`);
+        }
+      } else if(state.towerHp <= 0 && !state.mpEnded){
+        if(net.mode==='coop'){
+          mpSend({type:'match_over', winner:'boss', reason:'城牆被共鬥魔王攻破了！'});
+          showMpEndModal(false, '城牆被共鬥魔王攻破了，再搭檔挑戰一次！');
+        } else {
+          mpSend({type:'match_over', winner:net.role==='host'?'guest':'host', reason:`${net.peerName||'對手'} 攻破了城牆！`});
+          showMpEndModal(false, `你的城牆被 ${net.peerName||'對手'} 攻破了！`);
+        }
+      }
+    } else {
+      if(state.enemyHp<=0) advanceTier();
+      else if(state.towerHp<=0) showRunEndModal();
+    }
 
     uiTick+=rawDt;
     if(uiTick>=0.2){ uiTick=0; updateTopUI(); }
@@ -2691,6 +3334,7 @@ window.addEventListener('keydown', e=>{
   if(/^[a-z]$/.test(k)){ const idx=state.tileState.tiles.findIndex(t=>!t.used&&t.ch===k); if(idx>=0) tapTile(idx); }
 });
 
+// Auto-fetch GitHub CSVs silently on load!
 tryLoadCloudCSVs(false);
 requestAnimationFrame(loop);
 </script>
