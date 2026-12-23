@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>星座進擊小巨人 v6.0・雙人連線對戰×黃金記憶版</title>
+<title>星座進擊小巨人 v6.2・極速零延遲×多人合作共鬥版</title>
 <style>
 :root{
   --bg:#081022;--panel:#101c38;--line:#2d457d;
@@ -311,15 +311,17 @@ canvas{display:block;width:100%;height:100%}
 .add-form{display:grid;grid-template-columns:1fr 1fr;gap:5px}
 .form-in{background:#080e1f;border:1px solid #334e8d;border-radius:7px;color:#fff;padding:6px 7px;font-size:11.5px;width:100%}
 
-/* ==================== v6.0 MULTIPLAYER STYLES ==================== */
-.splash-btn-row{display:grid;grid-template-columns:1.35fr 1fr;gap:7px;width:100%;max-width:350px}
-.splash-mp-btn{
-  padding:14px 10px;border-radius:16px;font-size:15px;font-weight:900;
-  background:linear-gradient(135deg,#0284c7,#7c3aed);color:#fff;
-  border:2.5px solid #bae6fd;box-shadow:0 0 22px rgba(56,189,248,.6);
+/* ==================== v6.1 CO-OP & MULTIPLAYER STYLES ==================== */
+.splash-btn-row{display:grid;grid-template-columns:1fr 1.25fr;gap:7px;width:100%;max-width:350px}
+.splash-coop-btn{
+  padding:14px 10px;border-radius:16px;font-size:15.5px;font-weight:900;
+  background:linear-gradient(135deg,#059669,#0284c7,#7c3aed);color:#fff;
+  border:2.5px solid #a7f3d0;box-shadow:0 0 22px rgba(16,185,129,.65);
 }
-.mp-top-btn{background:linear-gradient(135deg,#0284c7,#6d28d9);border:1px solid #7dd3fc;color:#fff;border-radius:8px;padding:3px 7px;font-size:11px;font-weight:900;white-space:nowrap}
-.mp-top-btn.live{background:linear-gradient(135deg,#dc2626,#ea580c);border-color:#fde047;animation:laserPulse 1.4s infinite}
+.mp-top-btn{background:linear-gradient(135deg,#059669,#0284c7);border:1px solid #6ee7b7;color:#fff;border-radius:8px;padding:3px 7px;font-size:10.5px;font-weight:900;white-space:nowrap}
+.mp-top-btn.live{background:linear-gradient(135deg,#16a34a,#0284c7);border-color:#fde047;animation:laserPulse 1.5s infinite}
+.mp-top-btn.pvp-live{background:linear-gradient(135deg,#dc2626,#ea580c);border-color:#fde047;animation:laserPulse 1.5s infinite}
+
 .mp-banner{
   position:absolute;top:29px;left:7px;right:7px;z-index:5;display:none;
   align-items:center;justify-content:space-between;gap:4px;pointer-events:auto;
@@ -327,11 +329,12 @@ canvas{display:block;width:100%;height:100%}
 .mp-banner.show{display:flex}
 .stage-wrap.mp-live .audio-slow-tag{top:56px}
 .mp-peer-pill{
-  background:rgba(15,23,42,.88);border:1.5px solid #38bdf8;color:#e0f2fe;
+  background:rgba(15,23,42,.88);border:1.5px solid #4ade80;color:#bbf7d0;
   padding:2px 8px;border-radius:99px;font-size:10px;font-weight:900;white-space:nowrap;
+  max-width:65%;overflow:hidden;text-overflow:ellipsis;
 }
 .mp-peer-pill.pvp{border-color:#f43f5e;color:#fecdd3}
-.mp-peer-pill.coop{border-color:#4ade80;color:#bbf7d0}
+.mp-peer-pill.relay{border-color:#fbbf24;color:#fde68a}
 .mp-emotes{display:flex;gap:3px}
 .em-btn{
   background:rgba(15,23,42,.86);border:1px solid rgba(251,191,36,.7);border-radius:99px;
@@ -339,16 +342,24 @@ canvas{display:block;width:100%;height:100%}
 }
 .mp-emote-pop{
   position:absolute;top:56px;right:10px;z-index:8;
-  background:linear-gradient(135deg,#1e3a8a,#6d28d9);border:2px solid #fde047;
+  background:linear-gradient(135deg,#065f46,#1e3a8a);border:2px solid #fde047;
   color:#fff;padding:4px 10px;border-radius:12px;font-size:12px;font-weight:900;
   opacity:0;transform:translateY(-8px) scale(.85);transition:.2s;pointer-events:none;
 }
 .mp-emote-pop.show{opacity:1;transform:translateY(0) scale(1)}
 
-/* Multiplayer Lobby Modal */
+/* Relay Handoff Overlay (Same-Device 2-3P Co-op) */
+.relay-card{
+  width:100%;max-width:340px;background:radial-gradient(circle at top,#064e3b,#0a1226);
+  border:3px solid #4ade80;border-radius:22px;padding:22px 16px;text-align:center;
+  display:flex;flex-direction:column;align-items:center;gap:11px;
+  box-shadow:0 0 38px rgba(34,197,94,.55);
+}
+
+/* Lobby Modal */
 .room-code-big{
   font-size:34px;font-weight:900;letter-spacing:10px;color:#fde047;
-  background:#070d1e;border:2px dashed #38bdf8;border-radius:14px;
+  background:#070d1e;border:2px dashed #4ade80;border-radius:14px;
   padding:10px 14px 10px 24px;text-align:center;font-variant-numeric:tabular-nums;
 }
 .join-row{display:flex;gap:6px;align-items:center}
@@ -362,6 +373,31 @@ canvas{display:block;width:100%;height:100%}
 }
 .mp-status-box.ok{border-color:#22c55e;color:#86efac;background:#072415}
 .mp-status-box.err{border-color:#ef4444;color:#fca5a5;background:#2b0c12}
+.roster-list{display:flex;flex-direction:column;gap:5px}
+.roster-row{
+  background:#081022;border:1px solid #2e4885;border-radius:9px;padding:6px 10px;
+  display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:800;
+}
+.medal-tag{display:inline-block;background:#065f46;border:1px solid #4ade80;color:#bbf7d0;font-size:9.5px;padding:1px 6px;border-radius:99px;margin-top:3px}
+
+
+/* ==================== v6.2 ZERO-LAG & CO-OP RAID STYLES ==================== */
+.charge-alert-bar{
+  position:absolute;top:54px;left:50%;transform:translateX(-50%);z-index:7;
+  background:linear-gradient(90deg,#b91c1c,#f59e0b,#b91c1c);border:2px solid #fef08a;
+  color:#fff;padding:3px 12px;border-radius:99px;font-size:11px;font-weight:900;
+  white-space:nowrap;display:none;box-shadow:0 0 16px rgba(239,68,68,.9);
+  animation:dangerBlink .5s infinite;
+}
+.charge-alert-bar.show{display:block}
+.reconn-bar{
+  position:absolute;top:56px;left:50%;transform:translateX(-50%);z-index:9;
+  background:#1e293b;border:2px solid #fbbf24;color:#fde047;padding:5px 12px;
+  border-radius:12px;font-size:11.5px;font-weight:900;display:none;gap:8px;align-items:center;
+  box-shadow:0 4px 16px rgba(0,0,0,.6);
+}
+.reconn-bar.show{display:flex}
+.reconn-btn{background:#22c55e;color:#052e16;border-radius:8px;padding:4px 10px;font-size:11px;font-weight:900}
 
 </style>
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
@@ -374,7 +410,7 @@ canvas{display:block;width:100%;height:100%}
 <!-- Opening 3-Player & Level Selector Splash -->
 <div class="start-splash" id="startSplash">
   <div class="splash-logo">🦁⚔️🏰</div>
-  <div class="splash-title">星座進擊小巨人 v6.0</div>
+  <div class="splash-title">星座進擊小巨人 v6.2</div>
   <div class="splash-players" id="splashPlayers"></div>
   <div class="splash-mode-row">
     <button class="mode-pick active" id="sp5yo" onclick="pickSplashTrack('5yo')">
@@ -393,7 +429,7 @@ canvas{display:block;width:100%;height:100%}
   <div class="splash-best" id="splashBest">🏆 紀錄：第 1 階｜0 分｜黃金記憶到期 0 項</div>
   <div class="splash-btn-row">
     <button class="splash-btn" onclick="unlockAndStart()">🚀 單人開戰</button>
-    <button class="splash-mp-btn" onclick="unlockAndOpenLobby()">🌐 雙人連線</button>
+    <button class="splash-coop-btn" onclick="unlockAndOpenLobby()">🤝 合作/連線</button>
   </div>
 </div>
 
@@ -406,7 +442,7 @@ canvas{display:block;width:100%;height:100%}
       <button class="spd-btn" id="btnSpeed" onclick="cycleSpeed()">⚡1x</button>
     </div>
     <div class="top-btns">
-      <button class="mp-top-btn" id="btnMpTop" onclick="openMpLobby()">🌐連線</button>
+      <button class="mp-top-btn" id="btnMpTop" onclick="openMpLobby()">🤝合作</button>
       <button class="mini-btn" id="btnSfx" onclick="toggleSfx()">🔊</button>
       <button class="mini-btn" onclick="openParentModal('gm')">⚙️<span class="due-dot" id="dueDot">0</span></button>
     </div>
@@ -422,15 +458,20 @@ canvas{display:block;width:100%;height:100%}
       <span class="hud-pill gold" id="hudScore">🔥0連｜分0｜高0</span>
     </div>
     <div class="mp-banner" id="mpBanner">
-      <span class="mp-peer-pill" id="mpPeerPill">🌐 連線中</span>
-      <div class="mp-emotes">
+      <span class="mp-peer-pill" id="mpPeerPill">🤝 合作共鬥中</span>
+      <div class="mp-emotes" id="mpEmotes">
         <button class="em-btn" onclick="sendEmote('🔥','加油!')">🔥</button>
-        <button class="em-btn" onclick="sendEmote('⚡','小心!')">⚡</button>
-        <button class="em-btn" onclick="sendEmote('😱','救命!')">😱</button>
+        <button class="em-btn" onclick="sendEmote('🛡️','幫破盾!')">🛡️</button>
+        <button class="em-btn" onclick="sendEmote('❤️','感謝支援!')">❤️</button>
         <button class="em-btn" style="border-color:#f43f5e;color:#fecaca" onclick="confirmLeaveMp()">🚪</button>
       </div>
     </div>
     <div class="mp-emote-pop" id="mpEmotePop"></div>
+    <div class="charge-alert-bar" id="chargeAlertBar">⚠️ 巨神蓄力中！10秒內任一人答句子斷招！</div>
+    <div class="reconn-bar" id="reconnBar">
+      <span id="reconnTxt">⚠️ 連線暫時中斷</span>
+      <button class="reconn-btn" onclick="quickReconnect()">🔄 1鍵重連</button>
+    </div>
     <div class="audio-slow-tag" id="audioSlowTag">🔊 語音播報中・戰場緩速</div>
     <div class="chest-float" id="chestFloat">🎁 <span class="chest-dots" id="chestDots"></span></div>
     <button class="laser-key" id="btnLaser" onclick="fireLaserNow()">⚡ 雷射 0%</button>
@@ -487,7 +528,7 @@ canvas{display:block;width:100%;height:100%}
 <div class="overlay" id="parentOverlay">
   <div class="modal-box">
     <div class="modal-head">
-      <h3 id="parentHeadTitle">⚙️ 黃金記憶與題庫中心（v6.0）</h3>
+      <h3 id="parentHeadTitle">⚙️ 黃金記憶與題庫中心（v6.2）</h3>
       <button class="mini-btn" onclick="closeParentModal()">✕</button>
     </div>
     <div class="modal-tabs">
@@ -500,25 +541,39 @@ canvas{display:block;width:100%;height:100%}
 </div>
 
 
-<!-- Multiplayer 4-Digit Room Lobby Modal -->
+<!-- Co-op & Multiplayer Hub Modal (Supports 2-3P Online Co-op + Same-Device Relay Co-op + 1v1 PvP) -->
 <div class="overlay" id="mpOverlay">
   <div class="modal-box">
     <div class="modal-head">
-      <h3>🌐 雙人連線對戰大廳（v6.0・免註冊4碼房號）</h3>
+      <h3>🤝 多人合作共鬥＆連線大廳（v6.2・極速零延遲）</h3>
       <button class="mini-btn" onclick="closeMpLobby()">✕</button>
+    </div>
+    <div class="modal-tabs" style="grid-template-columns:1fr 1fr">
+      <button id="mpTabOnline" class="active" onclick="switchMpTab('online')">🌐 連線合作/對打 (2-3人)</button>
+      <button id="mpTabRelay" onclick="switchMpTab('relay')">📱 同機輪流合作 (免網路)</button>
     </div>
     <div class="modal-body" id="mpBody"></div>
   </div>
 </div>
 
-<!-- Multiplayer Match Result Overlay -->
+<!-- Same-Device Relay Turn Handoff Overlay -->
+<div class="overlay" id="relayOverlay">
+  <div class="relay-card">
+    <div style="font-size:44px">🤝🔄</div>
+    <div style="font-size:21px;font-weight:900;color:#4ade80" id="relayTitle">換手接力！</div>
+    <div style="font-size:14px;color:#e2e8f0;font-weight:800;line-height:1.45" id="relayDesc">把手機／平板交給下一位隊友守城牆！</div>
+    <button class="chest-cta" style="background:linear-gradient(135deg,#22c55e,#4ade80);color:#052e16" onclick="confirmRelayTurn()">⚔️ 我接手了！開始出題</button>
+  </div>
+</div>
+
+<!-- Co-op / Multiplayer Match Result Overlay -->
 <div class="overlay" id="mpEndOverlay">
-  <div class="chest-modal">
-    <div style="font-size:22px;font-weight:900;color:#fde047" id="mpEndTitle">🏆 連線對戰結束！</div>
-    <div style="font-size:13px;color:#bae6fd;line-height:1.45" id="mpEndDesc"></div>
+  <div class="chest-modal" style="max-width:390px">
+    <div style="font-size:21px;font-weight:900;color:#fde047" id="mpEndTitle">🏆 合作共鬥結算！</div>
+    <div style="font-size:12.5px;color:#bae6fd;line-height:1.45" id="mpEndDesc"></div>
     <div class="run-grid" id="mpEndStats"></div>
     <button class="chest-cta" id="btnMpRematch" onclick="requestMpRematch()">🔄 立刻再戰一局！</button>
-    <button class="chest-cta soft" onclick="leaveMpToSolo()">🏠 離開房間・回單人練習</button>
+    <button class="chest-cta soft" onclick="leaveMpToSolo()">🏠 離開合作・回單人練習</button>
   </div>
 </div>
 
@@ -1148,7 +1203,7 @@ function stopAudio(){
   try{ if(window.speechSynthesis&&(window.speechSynthesis.speaking||window.speechSynthesis.pending)) window.speechSynthesis.cancel(); }catch(e){}
   setAudioSlowState(false);
 }
-function playAudioUrl(url, tk, startTimeoutMs=2200, maxTotalMs=7500){
+function playAudioUrl(url, tk, startTimeoutMs=750, maxTotalMs=6500){
   return new Promise((res,rej)=>{
     if(tk!==playToken) return rej('stale');
     let settled=false;
@@ -1278,7 +1333,7 @@ const state = {
   brokeScoreRec: false, brokeComboRec: false, brokeTierRec: false,
   combo: 0, feverSec: 0, qCount: 0,
   wave: 1, stardust: 0, towerLv: 1,
-  towerHp: 1200, towerMaxHp: 1200, enemyHp: 1300, enemyMaxHp: 1300,
+  towerHp: 1200, towerMaxHp: 1200, displayTowerHp: 1200, enemyHp: 1300, enemyMaxHp: 1300, displayEnemyHp: 1300,
   laserCharge: 0, laserBeamT: 0, heroCursor: 0,
   allies: [], enemies: [], shots: [], particles: [], floats: [], flashes: [], steamPuffs: [],
   spawnTimer: 1.0,
@@ -1289,37 +1344,63 @@ const state = {
   qType: 'listen', curWord: null, curGrammar: null, curSentence: null,
   isGoldenReview: false, usedHintThisQ: false, speakFailOnce: false, tileState: null,
   modalTab: 'gm', bankSub: 'words', bankLvFilter: 'all',
-  mpOpen: false, mpEnded: false
+  mpOpen: false, mpEnded: false, relayPause: false
 };
 
 /* ============================================================================
-   6B. v6.0 MULTIPLAYER ENGINE (PeerJS WebRTC 4-Digit Room Code: PvP + Co-op)
+   6B. v6.1 CO-OP & MULTIPLAYER ENGINE
+       - Online 2-3 Players Co-op (Star Topology PeerJS, 4-Digit Room Code)
+       - Same-Device 2-3 Players Relay Co-op (Zero Internet Needed!)
+       - Team Synergy: Shared Team Laser, Shield Break + Wall Heal, Team Combo FEVER, Endless Co-op Boss Stages
+       - Also keeps 1v1 PvP when 2 players want head-to-head battle!
    ============================================================================ */
-const MP_PREFIX = 'sunwu-titan-v6-';
+const MP_PREFIX = 'sunwu-titan-v61-';
+const TEAM_CAPES = ['#16a34a', '#0284c7', '#9333ea'];
+const COOP_BOSS_CYCLE = [
+  { name:'🛡️ 鎧甲巨神', kind:'armored', scale:1.45, hpBase:3200, shieldBase:360, atk:20, spd:6.2 },
+  { name:'🐻 狂暴獸王巨人', kind:'beast', scale:1.50, hpBase:4200, shieldBase:440, atk:24, spd:6.8 },
+  { name:'👑 超大皇冠蒸汽巨神', kind:'colossal', scale:1.60, hpBase:5400, shieldBase:520, atk:28, spd:5.8 }
+];
+
 const net = {
+  tab: 'online',       // 'online' | 'relay'
   peer: null,
-  conn: null,
-  role: null,        // 'host' | 'guest'
+  conns: [],           // Host keeps up to 2 guest connections [{conn, pid, name, lv, track, score, breaks, heals}]
+  conn: null,          // Guest keeps 1 connection to host
+  myPid: 'p_' + Math.random().toString(36).slice(2,7),
+  role: null,          // 'host' | 'guest' | 'relay'
   roomCode: '',
-  mode: 'pvp',       // 'pvp' (1v1城牆對攻) | 'coop' (雙人共鬥超大魔王)
-  quietMode: true,   // true = 🤫客廳免麥搶答 (防兩機互相干擾), false = 🎧耳機口說對戰
+  mode: 'coop',        // DEFAULT 'coop' (多人合作共鬥) | 'pvp' (2人1v1城牆對攻)
+  quietMode: true,     // 🤫客廳免麥搶答 (default ON for family same-room!)
   connected: false,
   inMatch: false,
-  peerName: '',
-  peerLv: 1,
-  peerTrack: '5yo',
-  peerScore: 0,
-  statusText: '選擇「開房間」產生 4 碼房號，或輸入對方房號直接連線！',
-  statusKind: '',    // '' | 'ok' | 'err'
+  roster: [],          // [{pid, name, lv, track, score, breaks, heals, slot}]
+  statusText: '預設為「🤝 多人合作共鬥（支援 2～3 人）」！一人開房取得 4 碼房號，隊友輸入即可組隊！',
+  statusKind: '',
   syncAccum: 0,
-  coopBossShieldCd: 22
+  // v6.2 Zero-Lag Batching & Live Ping
+  batchAccum: 0,
+  pendingBossDmg: 0,
+  pendingWallDmg: 0,
+  pingMs: 0,
+  pingAccum: 0,
+  lastPeerAnsTs: 0,
+  lastRoomCode: '',
+  // Co-op shared match state
+  coopStage: 1,
+  teamCombo: 0,
+  coopShieldCd: 22,
+  coopChargeCd: 17,
+  myBreaks: 0,
+  myHeals: 0,
+  // Same-Device Relay Co-op state
+  relayPlayers: [0, 1],
+  relayTurnPtr: 0,
+  relayTurnQs: 0,
+  relayPerTurn: 2,
+  relayQuiet: false,
+  relayStats: {}
 };
-
-function mpSend(obj){
-  if(net.conn && net.conn.open){
-    try{ net.conn.send(obj); }catch(e){}
-  }
-}
 
 function getPeerConfig(){
   return {
@@ -1334,18 +1415,58 @@ function getPeerConfig(){
   };
 }
 
+function mpBroadcast(obj, excludeConn=null){
+  if(net.role === 'host'){
+    net.conns.forEach(c=>{
+      if(c.conn !== excludeConn && c.conn.open){
+        try{ c.conn.send(obj); }catch(e){}
+      }
+    });
+  } else if(net.role === 'guest' && net.conn && net.conn.open){
+    try{ net.conn.send(obj); }catch(e){}
+  }
+}
+
+function refreshHostRoster(){
+  const p = curP();
+  const list = [{
+    pid: net.myPid, name: p.name, lv: p.startLv, track: p.track,
+    score: state.runScore, breaks: net.myBreaks, heals: net.myHeals, slot: 0
+  }];
+  net.conns.forEach((g, idx)=>{
+    if(g.conn && g.conn.open){
+      list.push({
+        pid: g.pid, name: g.name||'隊友', lv: g.lv||1, track: g.track||'5yo',
+        score: g.score||0, breaks: g.breaks||0, heals: g.heals||0, slot: idx+1
+      });
+    }
+  });
+  net.roster = list;
+  // Auto-lock to Co-op when 3 players are in the room!
+  if(list.length >= 3 && net.mode === 'pvp') net.mode = 'coop';
+  net.connected = list.length >= 2;
+  mpBroadcast({ type:'roster_sync', roster:net.roster, mode:net.mode, quiet:net.quietMode });
+  return list;
+}
+
 function destroyPeer(silent=false){
+  net.conns.forEach(g=>{ try{ g.conn.close(); }catch(e){} });
+  net.conns = [];
   if(net.conn){ try{ net.conn.close(); }catch(e){} net.conn = null; }
   if(net.peer){ try{ net.peer.destroy(); }catch(e){} net.peer = null; }
   const wasInMatch = net.inMatch;
   net.role = null; net.roomCode = ''; net.connected = false; net.inMatch = false;
-  net.peerName = ''; net.peerScore = 0;
+  net.roster = []; net.coopStage = 1; net.teamCombo = 0;
+  state.relayPause = false;
+  document.getElementById('relayOverlay').classList.remove('show');
   document.getElementById('mpBanner').classList.remove('show');
   document.getElementById('stageWrap').classList.remove('mp-live');
+  document.getElementById('reconnBar').classList.remove('show');
+  document.getElementById('chargeAlertBar').classList.remove('show');
   updateTopUI();
   if(wasInMatch && !silent && !state.mpEnded){
-    showToast('⚠️ 對方已離線，切回單人模式', false);
-    setMsg('⚠️ 連線已中斷，已自動切回單人練習（黃金記憶已保留）', 'warn');
+    showToast('⚠️ 連線中斷，已切回單人練習', false);
+    setMsg('⚠️ 連線房間已關閉，已自動切回單人模式（黃金記憶已保留）', 'warn');
     initTierBattle(curP().currentTier || 1, false);
     nextQuestion();
   }
@@ -1364,7 +1485,7 @@ function openMpLobby(){
   stopAudio(); stopVoiceRec();
   state.mpOpen = true;
   document.getElementById('mpOverlay').classList.add('show');
-  renderMpLobby();
+  switchMpTab(net.tab);
 }
 function closeMpLobby(){
   state.mpOpen = false;
@@ -1372,31 +1493,39 @@ function closeMpLobby(){
   if(!net.inMatch && !state.curWord && !state.curSentence) nextQuestion();
   updateTopUI();
 }
+function switchMpTab(t){
+  net.tab = t;
+  document.getElementById('mpTabOnline').classList.toggle('active', t==='online');
+  document.getElementById('mpTabRelay').classList.toggle('active', t==='relay');
+  renderMpLobby();
+}
 
 function setMpMode(m){
-  net.mode = m;
-  if(net.role==='host' && net.connected){
-    mpSend({type:'room_cfg', mode:net.mode, quiet:net.quietMode, hostName:curP().name, hostLv:curP().startLv});
+  if(m==='pvp' && net.roster.length >= 3){
+    net.statusKind='err'; net.statusText='💡 房間已有 3 人，僅支援「🤝 多人合作共鬥」模式！';
+    renderMpLobby(); return;
   }
+  net.mode = m;
+  if(net.role==='host') refreshHostRoster();
   renderMpLobby();
 }
 function setMpQuiet(q){
   net.quietMode = q;
-  if(net.role==='host' && net.connected){
-    mpSend({type:'room_cfg', mode:net.mode, quiet:net.quietMode, hostName:curP().name, hostLv:curP().startLv});
-  }
+  if(net.role==='host') refreshHostRoster();
   renderMpLobby();
 }
 
+/* --- ONLINE HOST (Accepts 1 to 2 Guests => 2 or 3 Players Co-op!) --- */
 function hostRoom(attempt=0){
   if(typeof Peer === 'undefined'){
-    net.statusKind='err'; net.statusText='❌ 連線套件載入失敗，請確認網路連線後重新整理網頁。';
+    net.statusKind='err'; net.statusText='❌ 連線套件載入失敗，請確認網路後重整網頁（或改用上方「📱 同機輪流合作」免網路）！';
     renderMpLobby(); return;
   }
   destroyPeer(true);
   const code = String(Math.floor(1000 + Math.random()*9000));
   net.role = 'host'; net.roomCode = code;
-  net.statusKind = ''; net.statusText = `🟡 正在建立房間 ${code}...`;
+  net.statusKind = ''; net.statusText = `🟡 正在建立合作房間 ${code}...`;
+  refreshHostRoster();
   renderMpLobby();
 
   try{
@@ -1404,31 +1533,62 @@ function hostRoom(attempt=0){
     net.peer = peer;
     peer.on('open', ()=>{
       net.statusKind = 'ok';
-      net.statusText = `🟢 房間已開啟！請把 4 碼房號告訴對手，等待加入...`;
+      net.statusText = `🟢 房間 ${code} 已開啟！最多可讓 2 位隊友加入（共 3 人合作）！`;
       renderMpLobby();
     });
     peer.on('connection', (conn)=>{
-      if(net.conn && net.conn.open){ conn.close(); return; }
-      net.conn = conn;
-      bindConnEvents(conn);
+      const openCount = net.conns.filter(c=>c.conn && c.conn.open).length;
+      if(openCount >= 2){
+        conn.on('open', ()=>{ try{ conn.send({type:'room_full'}); conn.close(); }catch(e){} });
+        return;
+      }
+      const entry = { conn, pid:'g_'+Math.random().toString(36).slice(2,6), name:'隊友', lv:1, track:'5yo', score:0, breaks:0, heals:0 };
+      net.conns.push(entry);
+      bindHostGuestConn(entry);
     });
     peer.on('error', (err)=>{
-      if(err && err.type === 'unavailable-id' && attempt < 3){
-        hostRoom(attempt + 1); return;
-      }
-      net.statusKind = 'err';
-      net.statusText = `⚠️ 連線錯誤（${err?.type||'網路異常'}），請改用同一家用 Wi-Fi 或 4G/5G 重試。`;
+      if(err && err.type === 'unavailable-id' && attempt < 3){ hostRoom(attempt+1); return; }
+      net.statusKind='err';
+      net.statusText=`⚠️ 連線錯誤（${err?.type||'網路受限'}），請改用家用 Wi-Fi／4G，或切「📱 同機輪流合作」。`;
       renderMpLobby();
     });
   }catch(e){
-    net.statusKind='err'; net.statusText='⚠️ 建立房間失敗，請重試。';
-    renderMpLobby();
+    net.statusKind='err'; net.statusText='⚠️ 建立房間失敗，請重試。'; renderMpLobby();
   }
 }
 
+function bindHostGuestConn(entry){
+  const conn = entry.conn;
+  conn.on('open', ()=>{
+    SFX.startFanfare();
+    refreshHostRoster();
+    net.statusKind = 'ok';
+    net.statusText = `🟢 目前房間共 ${net.roster.length} 人！隨時可按「開始合作共鬥」或再等第 3 位隊友加入！`;
+    renderMpLobby();
+  });
+  conn.on('data', (msg)=> handleHostIncoming(entry, msg));
+  conn.on('close', ()=>{
+    net.conns = net.conns.filter(c=>c !== entry);
+    refreshHostRoster();
+    if(net.inMatch && net.conns.length === 0){
+      destroyPeer(false);
+    } else if(net.inMatch){
+      showEmotePop(`⚠️ ${entry.name} 離開房間，剩下隊友繼續作戰！`);
+      updateMpBannerText();
+    }
+    if(state.mpOpen) renderMpLobby();
+  });
+  conn.on('error', ()=>{
+    net.conns = net.conns.filter(c=>c !== entry);
+    refreshHostRoster();
+    if(state.mpOpen) renderMpLobby();
+  });
+}
+
+/* --- ONLINE GUEST JOIN --- */
 function joinRoom(){
   if(typeof Peer === 'undefined'){
-    net.statusKind='err'; net.statusText='❌ 連線套件載入失敗，請確認網路連線後重整網頁。';
+    net.statusKind='err'; net.statusText='❌ 連線套件載入失敗，請確認網路後重整網頁。';
     renderMpLobby(); return;
   }
   const inp = document.getElementById('mpCodeIn');
@@ -1439,7 +1599,7 @@ function joinRoom(){
   }
   destroyPeer(true);
   net.role = 'guest'; net.roomCode = code;
-  net.statusKind = ''; net.statusText = `🟡 正在連線至房間 ${code}...`;
+  net.statusKind = ''; net.statusText = `🟡 正在加入房間 ${code}...`;
   renderMpLobby();
 
   try{
@@ -1448,15 +1608,38 @@ function joinRoom(){
     let joinTimer = setTimeout(()=>{
       if(!net.connected && net.role==='guest'){
         net.statusKind='err';
-        net.statusText='⚠️ 連線逾時（找不到房號，或被企業防火牆阻擋），請確認房號與網路後重試！';
+        net.statusText='⚠️ 連線逾時（找不到房號，或被企業防火牆擋住），請改用同一家用 Wi-Fi 或 4G/5G 重試！';
         renderMpLobby();
       }
     }, 10000);
 
     peer.on('open', ()=>{
-      const conn = peer.connect(MP_PREFIX + code, { reliable: true });
+      const conn = peer.connect(MP_PREFIX + code, { reliable:true });
       net.conn = conn;
-      bindConnEvents(conn, ()=>clearTimeout(joinTimer));
+      conn.on('open', ()=>{
+        clearTimeout(joinTimer);
+        net.connected = true;
+        const p = curP();
+        mpBroadcast({ type:'hello', pid:net.myPid, name:p.name, lv:p.startLv, track:p.track });
+        SFX.startFanfare();
+        net.statusKind = 'ok';
+        net.statusText = '🟢 已加入房間！等待房主按下「開始」...';
+        renderMpLobby();
+      });
+      conn.on('data', (msg)=> handleGuestIncoming(msg));
+      conn.on('close', ()=>{
+        if(net.inMatch && !state.mpEnded && net.roomCode){
+          net.lastRoomCode = net.roomCode;
+          net.connected = false;
+          document.getElementById('reconnTxt').textContent = `⚠️ 房號 ${net.lastRoomCode} 斷線`;
+          document.getElementById('reconnBar').classList.add('show');
+          setMsg('⚠️ 網路瞬間抖動斷線，點上方「🔄 1鍵重連」馬上歸隊！', 'warn');
+        } else {
+          destroyPeer(false);
+          if(state.mpOpen) renderMpLobby();
+        }
+      });
+      conn.on('error', ()=>{ destroyPeer(false); if(state.mpOpen) renderMpLobby(); });
     });
     peer.on('error', (err)=>{
       clearTimeout(joinTimer);
@@ -1467,206 +1650,468 @@ function joinRoom(){
       renderMpLobby();
     });
   }catch(e){
-    net.statusKind='err'; net.statusText='⚠️ 無法啟動連線，請重試。';
-    renderMpLobby();
+    net.statusKind='err'; net.statusText='⚠️ 無法啟動連線，請重試。'; renderMpLobby();
   }
-}
-
-function bindConnEvents(conn, onOpenCb=null){
-  conn.on('open', ()=>{
-    if(onOpenCb) onOpenCb();
-    net.connected = true;
-    const p = curP();
-    mpSend({ type:'hello', name:p.name, lv:p.startLv, track:p.track });
-    if(net.role === 'host'){
-      mpSend({ type:'room_cfg', mode:net.mode, quiet:net.quietMode, hostName:p.name, hostLv:p.startLv });
-    }
-    SFX.startFanfare();
-    net.statusKind = 'ok';
-    net.statusText = net.role==='host' ? '🟢 對手已進入房間！確認模式後即可開戰！' : '🟢 已連上房主！等待房主按下「開始對戰」...';
-    renderMpLobby();
-  });
-  conn.on('data', (msg)=> handleMpMessage(msg));
-  conn.on('close', ()=>{ destroyPeer(false); if(state.mpOpen) renderMpLobby(); });
-  conn.on('error', ()=>{ destroyPeer(false); if(state.mpOpen) renderMpLobby(); });
 }
 
 function copyRoomCode(){
   if(!net.roomCode) return;
   navigator.clipboard?.writeText(net.roomCode).then(()=>{
-    net.statusText = `📋 已複製房號【${net.roomCode}】，傳給對手貼上即可加入！`;
+    net.statusText = `📋 已複製房號【${net.roomCode}】，傳給隊友輸入即可加入！`;
     renderMpLobby();
   }).catch(()=>{ prompt('複製 4 碼房號：', net.roomCode); });
 }
 
+/* --- START ONLINE MATCH (HOST) --- */
 function hostStartMatch(){
-  if(!net.connected || net.role!=='host') return;
-  const wallMaxHp = net.mode==='coop' ? 2400 : 1600;
-  const bossMaxHp = net.mode==='coop' ? 4800 : 1600;
-  mpSend({ type:'start_match', mode:net.mode, quiet:net.quietMode, wallMaxHp, bossMaxHp });
-  beginMpMatch(net.mode, net.quietMode, wallMaxHp, bossMaxHp);
+  if(net.role!=='host' || !net.connected) return;
+  const list = refreshHostRoster();
+  if(list.length >= 3) net.mode = 'coop';
+  const nPlayers = list.length;
+  const wallMaxHp = net.mode==='coop' ? (2200 + nPlayers*400) : 1600;
+  const bossCfg = getCoopBossSpec(1, nPlayers);
+  const bossMaxHp = net.mode==='coop' ? bossCfg.hp : 1600;
+  mpBroadcast({ type:'start_match', mode:net.mode, quiet:net.quietMode, wallMaxHp, bossMaxHp, coopStage:1, roster:list });
+  beginMatchSession('host', net.mode, net.quietMode, wallMaxHp, bossMaxHp, 1);
 }
 
-function beginMpMatch(mode, quiet, wallMaxHp, bossMaxHp){
-  net.mode = mode; net.quietMode = quiet; net.inMatch = true; net.peerScore = 0;
-  net.coopBossShieldCd = 20;
-  state.mpOpen = false; state.mpEnded = false; state.runEnded = false;
+/* --- START SAME-DEVICE RELAY CO-OP (NO INTERNET NEEDED!) --- */
+function toggleRelayPlayer(idx){
+  if(net.relayPlayers.includes(idx)){
+    if(net.relayPlayers.length <= 2) return; // Need at least 2 players
+    net.relayPlayers = net.relayPlayers.filter(x=>x!==idx);
+  } else {
+    net.relayPlayers.push(idx);
+    net.relayPlayers.sort();
+  }
+  renderMpLobby();
+}
+function setRelayPerTurn(n){ net.relayPerTurn = n; renderMpLobby(); }
+function setRelayQuiet(q){ net.relayQuiet = q; renderMpLobby(); }
+function quickReconnect(){
+  const code = net.lastRoomCode || net.roomCode;
+  if(!code){ document.getElementById('reconnBar').classList.remove('show'); return; }
+  document.getElementById('reconnTxt').textContent = `🟡 重連 ${code} 中...`;
+  if(net.peer){ try{ net.peer.destroy(); }catch(e){} net.peer = null; }
+  const peer = new Peer(getPeerConfig());
+  net.peer = peer;
+  peer.on('open', ()=>{
+    const conn = peer.connect(MP_PREFIX + code, { reliable:true });
+    net.conn = conn;
+    conn.on('open', ()=>{
+      net.connected = true; net.role = 'guest'; net.roomCode = code;
+      document.getElementById('reconnBar').classList.remove('show');
+      const p = curP();
+      mpBroadcast({ type:'hello', pid:net.myPid, name:p.name, lv:p.startLv, track:p.track, isRejoin:true });
+      SFX.startFanfare();
+      showToast('🟢 重連成功！回到戰場支援隊友！', false);
+    });
+    conn.on('data', (msg)=> handleGuestIncoming(msg));
+    conn.on('close', ()=>{
+      if(net.inMatch && !state.mpEnded){
+        document.getElementById('reconnTxt').textContent = `⚠️ 房號 ${code} 斷線`;
+        document.getElementById('reconnBar').classList.add('show');
+      }
+    });
+  });
+  peer.on('error', ()=>{
+    document.getElementById('reconnTxt').textContent = `❌ 重連失敗，請再點重試`;
+  });
+}
+function startRelayCoop(){
+  destroyPeer(true);
+  net.role = 'relay';
+  net.mode = 'coop';
+  net.quietMode = !!net.relayQuiet;
+  net.relayTurnPtr = 0;
+  net.relayTurnQs = 0;
+  net.relayStats = {};
+  net.roster = net.relayPlayers.map((pIdx, slot)=>{
+    const pl = store.players[pIdx];
+    net.relayStats[pIdx] = { score:0, breaks:0, heals:0 };
+    return { pid:'relay_'+pIdx, pIdx, name:pl.name, lv:pl.startLv, track:pl.track, score:0, breaks:0, heals:0, slot };
+  });
+  // Switch active player to first relay player
+  store.activePlayer = net.relayPlayers[0];
+  saveStore();
+  ensureWordPool(); buildSessionDeck(false);
+
+  const nP = net.relayPlayers.length;
+  const wallMaxHp = 2200 + nP*400;
+  const bossCfg = getCoopBossSpec(1, nP);
+  beginMatchSession('relay', 'coop', !!net.relayQuiet, wallMaxHp, bossCfg.hp, 1);
+}
+function checkRelayHandoff(){
+  if(net.role !== 'relay' || !net.inMatch || state.mpEnded) return false;
+  net.relayTurnQs++;
+  if(net.relayTurnQs >= net.relayPerTurn){
+    net.relayTurnQs = 0;
+    net.relayTurnPtr = (net.relayTurnPtr + 1) % net.relayPlayers.length;
+    const nextIdx = net.relayPlayers[net.relayTurnPtr];
+    store.activePlayer = nextIdx;
+    saveStore();
+    ensureWordPool(); buildSessionDeck(false);
+    const nextP = curP();
+    state.relayPause = true;
+    document.getElementById('relayTitle').textContent = `🔄 換手！輪到【${nextP.name}】出戰！`;
+    document.getElementById('relayDesc').textContent = `題庫已自動切換為 ${nextP.name}（${nextP.track==='5yo'?'🌱初階':'🔥進階'}・Lv.${nextP.startLv}）｜目前共鬥第 ${net.coopStage} 關！`;
+    document.getElementById('relayOverlay').classList.add('show');
+    SFX.startFanfare();
+    updateMpBannerText();
+    updateTopUI();
+    return true;
+  }
+  return false;
+}
+function confirmRelayTurn(){
+  state.relayPause = false;
+  document.getElementById('relayOverlay').classList.remove('show');
+  nextQuestion();
+}
+
+function getCoopBossSpec(stage, nPlayers){
+  const tpl = COOP_BOSS_CYCLE[(stage - 1) % COOP_BOSS_CYCLE.length];
+  const scalePlayers = 0.72 + (nPlayers || 2) * 0.28; // Balanced for 2P (1.28x) and 3P (1.56x)
+  const scaleStage = 1 + (stage - 1) * 0.35;
+  return {
+    name: `第${stage}關・${tpl.name}`,
+    kind: tpl.kind,
+    scale: tpl.scale,
+    hp: Math.round(tpl.hpBase * scalePlayers * scaleStage),
+    shield: Math.round(tpl.shieldBase * scaleStage),
+    atk: Math.round(tpl.atk * (1 + (stage-1)*0.15)),
+    spd: tpl.spd * (1 + Math.min(0.45, (stage-1)*0.07))
+  };
+}
+
+function beginMatchSession(role, mode, quiet, wallMaxHp, bossMaxHp, stageNum=1){
+  net.role = role; net.mode = mode; net.quietMode = quiet;
+  net.inMatch = true; net.coopStage = stageNum; net.teamCombo = 0;
+  net.coopShieldCd = 22; net.myBreaks = 0; net.myHeals = 0;
+  state.mpOpen = false; state.mpEnded = false; state.runEnded = false; state.relayPause = false;
   document.getElementById('mpOverlay').classList.remove('show');
   document.getElementById('mpEndOverlay').classList.remove('show');
 
   state.runScore = 0; state.displayScore = 0; state.runMaxCombo = 0;
   state.combo = 0; state.feverSec = 0; state.towerLv = 1; state.stardust = 0;
   state.laserCharge = 0; state.laserBeamT = 0;
-  state.towerMaxHp = wallMaxHp; state.towerHp = wallMaxHp;
-  state.enemyMaxHp = bossMaxHp; state.enemyHp = bossMaxHp;
+  state.towerMaxHp = wallMaxHp; state.towerHp = wallMaxHp; state.displayTowerHp = wallMaxHp;
+  state.enemyMaxHp = bossMaxHp; state.enemyHp = bossMaxHp; state.displayEnemyHp = bossMaxHp;
+  net.pendingBossDmg = 0; net.pendingWallDmg = 0; net.coopChargeCd = 16; net.pingMs = 0;
+  document.getElementById('reconnBar').classList.remove('show');
+  document.getElementById('chargeAlertBar').classList.remove('show');
   state.allies = []; state.enemies = []; state.shots = []; state.steamPuffs = [];
-  state.wave = 1; state.spawnTimer = mode==='coop' ? 2.0 : 4.2;
+  state.wave = 1; state.spawnTimer = mode==='coop' ? 2.4 : 4.2;
 
-  const pill = document.getElementById('mpPeerPill');
-  pill.className = 'mp-peer-pill ' + mode;
-  pill.textContent = mode==='pvp'
-    ? `⚔️ 對戰 ${net.peerName||'對手'}(Lv.${net.peerLv})`
-    : `🤝 隊友 ${net.peerName||'隊友'}(Lv.${net.peerLv})`;
+  updateMpBannerText();
   document.getElementById('mpBanner').classList.add('show');
   document.getElementById('stageWrap').classList.add('mp-live');
+  // Hide emote buttons in same-device relay, keep exit button
+  const ems = document.getElementById('mpEmotes');
+  if(ems){
+    ems.innerHTML = role==='relay'
+      ? `<button class="em-btn" style="border-color:#4ade80;color:#bbf7d0" onclick="forceNextRelay()">🔄換手</button><button class="em-btn" style="border-color:#f43f5e;color:#fecaca" onclick="confirmLeaveMp()">🚪</button>`
+      : `<button class="em-btn" onclick="sendEmote('🔥','加油!')">🔥</button><button class="em-btn" onclick="sendEmote('🛡️','幫破盾!')">🛡️</button><button class="em-btn" onclick="sendEmote('❤️','感謝支援!')">❤️</button><button class="em-btn" style="border-color:#f43f5e;color:#fecaca" onclick="confirmLeaveMp()">🚪</button>`;
+  }
 
   SFX.startFanfare();
   if(mode === 'coop'){
-    spawnCoopMegaBoss(bossMaxHp);
-    showToast('🤝 雙人共鬥開始！合力擊倒超大魔王！', true);
+    spawnCoopStageBoss(stageNum, bossMaxHp);
+    showToast(role==='relay' ? `📱 同機 ${net.roster.length}人輪流合作開始！` : `🤝 ${net.roster.length}人合作共鬥開始！合力擊倒魔王！`, true);
   } else {
-    showToast(`⚔️ 1v1 開戰！各自考自己等級，答對派兵攻牆！`, true);
+    showToast(`⚔️ 1v1 城牆對攻開始！`, true);
   }
   updateTopUI();
   nextQuestion();
 }
+function forceNextRelay(){
+  if(net.role!=='relay' || !net.inMatch) return;
+  net.relayTurnQs = net.relayPerTurn;
+  checkRelayHandoff();
+}
 
-function spawnCoopMegaBoss(maxHp){
+function spawnCoopStageBoss(stageNum, overrideMaxHp=null){
+  const spec = getCoopBossSpec(stageNum, net.roster.length || 2);
+  const hp = overrideMaxHp || spec.hp;
+  state.enemyMaxHp = hp;
+  state.enemyHp = hp;
+  state.enemies = state.enemies.filter(e=>!e.isCoopBoss);
   state.enemies.push({
-    x: 348, y: 168, hp: maxHp, maxHp: maxHp,
-    shield: 420, atk: 24, spd: 5.5, range: 44,
-    atkCd: 0, bossType: 'big', eKind: 'colossal', isCoopBoss: true,
-    sentCleared: false, scale: 1.55, hitT: 0, phase: 0, steamCd: 0,
-    tagName: '👑 共鬥超大魔王'
+    x: 348, y: 168, hp: hp, maxHp: hp,
+    shield: spec.shield, atk: spec.atk, spd: spec.spd, range: 44,
+    atkCd: 0, bossType: 'big', eKind: spec.kind, isCoopBoss: true,
+    sentCleared: false, scale: spec.scale, hitT: 0, phase: 0, steamCd: 0, chargeT: 0, chargeMax: 10,
+    tagName: spec.name
   });
 }
 
-function handleMpMessage(msg){
+function advanceCoopStage(fromBroadcast=false, nextStageNum=null, newBossHp=null){
+  net.coopStage = nextStageNum || (net.coopStage + 1);
+  const spec = getCoopBossSpec(net.coopStage, net.roster.length || 2);
+  const hp = newBossHp || spec.hp;
+  const healAmt = Math.round(state.towerMaxHp * 0.45);
+  state.towerHp = Math.min(state.towerMaxHp, state.towerHp + healAmt);
+  state.enemies = [];
+  spawnCoopStageBoss(net.coopStage, hp);
+  net.coopShieldCd = 22;
+  SFX.chest('SSR'); flashScreen('gold'); spawnParticles(340, 140, '#fde047', 48);
+  showToast(`🎉 共鬥破關！城牆回血 +${healAmt} → 迎戰【${spec.name}】！`, true);
+  updateMpBannerText();
+  if(!fromBroadcast && net.role==='host'){
+    mpBroadcast({ type:'coop_next_stage', stage:net.coopStage, bossHp:hp, wallHp:Math.round(state.towerHp) });
+  }
+}
+
+function updateMpBannerText(){
+  const pill = document.getElementById('mpPeerPill');
+  if(!pill) return;
+  if(net.role === 'relay'){
+    pill.className = 'mp-peer-pill relay';
+    pill.textContent = `📱 輪流第${net.coopStage}關｜現在：${curP().name}(Lv.${curP().startLv})｜隊連${net.teamCombo}`;
+  } else if(net.mode === 'coop'){
+    pill.className = 'mp-peer-pill';
+    const names = net.roster.map(r=>r.name).join('+');
+    const pDot = net.pingMs>0 ? (net.pingMs<120?` 🟢${net.pingMs}ms`:(net.pingMs<260?` 🟡${net.pingMs}ms`:` 🔴${net.pingMs}ms`)) : '';
+    pill.textContent = `🤝 第${net.coopStage}關(${names})｜${net.teamCombo}連${pDot}`;
+  } else {
+    pill.className = 'mp-peer-pill pvp';
+    const opp = net.roster.find(r=>r.pid!==net.myPid);
+    const pDot = net.pingMs>0 ? (net.pingMs<120?` 🟢${net.pingMs}ms`:` 🟡${net.pingMs}ms`) : '';
+    pill.textContent = `⚔️ 對戰 ${opp?opp.name:'對手'}(Lv.${opp?opp.lv:1})${pDot}`;
+  }
+}
+
+/* --- HOST MESSAGE ROUTER (Relays between Guest 1 & Guest 2!) --- */
+function handleHostIncoming(entry, msg){
   if(!msg || typeof msg !== 'object') return;
+  if(msg.type === 'ping'){
+    try{ entry.conn.send({type:'pong', ts:msg.ts}); }catch(e){}
+    return;
+  }
+  if(msg.type === 'pong'){
+    net.pingMs = Math.max(1, Math.round((Date.now() - (msg.ts||Date.now())) / 2));
+    updateMpBannerText();
+    return;
+  }
   if(msg.type === 'hello'){
-    net.peerName = msg.name || '對手';
-    net.peerLv = msg.lv || 1;
-    net.peerTrack = msg.track || '5yo';
+    entry.pid = msg.pid || entry.pid;
+    entry.name = msg.name || '隊友';
+    entry.lv = msg.lv || 1;
+    entry.track = msg.track || '5yo';
+    const list = refreshHostRoster();
+    if(msg.isRejoin && net.inMatch){
+      try{
+        entry.conn.send({
+          type:'start_match', mode:net.mode, quiet:net.quietMode,
+          wallMaxHp:state.towerMaxHp, bossMaxHp:state.enemyMaxHp, coopStage:net.coopStage, roster:list
+        });
+      }catch(e){}
+      showEmotePop(`🟢 ${entry.name} 重新歸隊支援！`);
+    }
     if(state.mpOpen) renderMpLobby();
-    updateTopUI();
-  } else if(msg.type === 'room_cfg'){
-    net.mode = msg.mode; net.quietMode = !!msg.quiet;
-    if(msg.hostName) net.peerName = msg.hostName;
-    if(msg.hostLv) net.peerLv = msg.hostLv;
+    updateMpBannerText();
+    return;
+  }
+  // Relay gameplay events to OTHER guests so all 3 screens stay synchronized!
+  if(['spawn','team_synergy','boss_hit','laser','emote'].includes(msg.type)){
+    mpBroadcast(msg, entry.conn);
+  }
+  if(msg.type === 'hp_sync'){
+    entry.score = msg.myScore || 0;
+    entry.breaks = msg.myBreaks || 0;
+    entry.heals = msg.myHeals || 0;
+  }
+  // Apply locally on Host
+  applyIncomingEvent(msg, entry);
+}
+
+/* --- GUEST MESSAGE ROUTER --- */
+function handleGuestIncoming(msg){
+  if(!msg || typeof msg !== 'object') return;
+  if(msg.type === 'ping'){
+    mpBroadcast({type:'pong', ts:msg.ts}); return;
+  }
+  if(msg.type === 'pong'){
+    net.pingMs = Math.max(1, Math.round((Date.now() - (msg.ts||Date.now())) / 2));
+    updateMpBannerText(); return;
+  }
+  if(msg.type === 'boss_charge' && net.inMatch){
+    const cb = state.enemies.find(e=>e.isCoopBoss);
+    if(cb){ cb.chargeT = msg.sec || 10; cb.chargeMax = msg.sec || 10; cb.sentCleared = false; }
+    SFX.bossWarn(true); flashScreen('red');
+    showToast('⚠️ 巨神開始蓄力砸牆！10秒內任一人答句子斷招！', true);
+    return;
+  }
+  if(msg.type === 'boss_smash' && net.inMatch){
+    const cb = state.enemies.find(e=>e.isCoopBoss);
+    if(cb) cb.chargeT = 0;
+    document.getElementById('chargeAlertBar').classList.remove('show');
+    const dmg = msg.dmg || 260;
+    state.towerHp = Math.max(0, state.towerHp - dmg);
+    SFX.towerHit(); flashScreen('red');
+    showToast(`💥 巨神重擊砸牆！城牆 -${dmg} HP！`, true);
+    return;
+  }
+  if(msg.type === 'room_full'){
+    net.statusKind='err'; net.statusText='❌ 房間已滿（上限 3 人）！';
+    destroyPeer(true); renderMpLobby(); return;
+  }
+  if(msg.type === 'roster_sync'){
+    net.roster = msg.roster || [];
+    net.mode = msg.mode || 'coop';
+    net.quietMode = !!msg.quiet;
     if(state.mpOpen) renderMpLobby();
-  } else if(msg.type === 'start_match'){
-    beginMpMatch(msg.mode, !!msg.quiet, msg.wallMaxHp||1600, msg.bossMaxHp||1600);
-  } else if(msg.type === 'spawn' && net.inMatch){
+    if(net.inMatch) updateMpBannerText();
+    return;
+  }
+  if(msg.type === 'start_match'){
+    if(msg.roster) net.roster = msg.roster;
+    beginMatchSession('guest', msg.mode, !!msg.quiet, msg.wallMaxHp||2600, msg.bossMaxHp||3800, msg.coopStage||1);
+    return;
+  }
+  if(msg.type === 'coop_next_stage' && net.inMatch){
+    if(typeof msg.wallHp === 'number') state.towerHp = msg.wallHp;
+    advanceCoopStage(true, msg.stage, msg.bossHp);
+    return;
+  }
+  applyIncomingEvent(msg, null);
+}
+
+function applyIncomingEvent(msg, fromEntry){
+  if(msg.type === 'spawn' && net.inMatch){
+    const slot = typeof msg.slot === 'number' ? msg.slot : 1;
     if(net.mode === 'pvp'){
       const isBig = !!msg.isGiant;
       const eKind = isBig ? 'colossal' : (msg.heroIdx%3===0 ? 'armored' : (msg.heroIdx%3===1 ? 'beast' : 'mini'));
       const y = 168 + (Math.random()*42 - 21);
       state.enemies.push({
-        x: 388, y,
-        hp: isBig ? 340 : 175, maxHp: isBig ? 340 : 175,
-        shield: isBig ? 120 : 0,
-        atk: isBig ? 26 : 16,
-        spd: isBig ? 20 : 28,
-        range: isBig ? 36 : 28, atkCd: 0,
-        bossType: isBig ? 'mini' : null,
-        eKind, sentCleared: !isBig,
-        scale: isBig ? 1.24 : 0.96, hitT: 0, phase: Math.random()*6, steamCd: 0,
-        tagName: `⚔️${msg.fromName||'對手'}`
+        x:388, y, hp:isBig?340:175, maxHp:isBig?340:175, shield:isBig?120:0,
+        atk:isBig?26:16, spd:isBig?20:28, range:isBig?36:28, atkCd:0,
+        bossType:isBig?'mini':null, eKind, sentCleared:!isBig,
+        scale:isBig?1.24:0.96, hitT:0, phase:Math.random()*6, steamCd:0,
+        tagName:`⚔️${msg.fromName||'對手'}`
       });
       SFX.bossWarn(isBig);
       if(isBig) showToast(`⚠️ ${msg.fromName||'對手'} 派出巨大巨人來襲！`, false);
-    } else if(net.mode === 'coop'){
+    } else {
+      // Co-op Teammate Reinforcement Hero!
       const h = HEROES[(msg.heroIdx||0) % HEROES.length];
       const isG = !!msg.isGiant;
       const y = 168 + (Math.random()*42 - 21);
+      const capeCol = TEAM_CAPES[slot % TEAM_CAPES.length];
       state.allies.push({
-        x: 78, y, hp: h.hp*(isG?1.6:1.1), maxHp: h.hp*(isG?1.6:1.1),
-        atk: h.atk*(isG?1.6:1.1), spd: h.spd, range: h.range, atkCd: 0,
-        kind: h.kind, cape: '#0284c7', accent: '#38bdf8', shot: '#38bdf8',
-        star: 2, fever: true, giant: isG, scale: isG?1.28:1.0, hitT: 0, phase: Math.random()*6,
-        tagName: `🤝${msg.fromName||'隊友'}`
+        x:78, y, hp:h.hp*(isG?1.65:1.15), maxHp:h.hp*(isG?1.65:1.15),
+        atk:h.atk*(isG?1.65:1.15), spd:h.spd, range:h.range, atkCd:0,
+        kind:h.kind, cape:capeCol, accent:'#38bdf8', shot:'#38bdf8',
+        star:2, fever:true, giant:isG, scale:isG?1.3:1.0, hitT:0, phase:Math.random()*6,
+        tagName:`🤝${msg.fromName||'隊友'}`
       });
       spawnParticles(86, y, '#38bdf8', 16);
-      state.floats.push({x:92, y:y-34, text:`🤝${msg.fromName||'隊友'}援軍!`, color:'#7dd3fc', life:1.0, big:isG});
+      state.floats.push({x:92, y:y-34, text:`🤝${msg.fromName||'隊友'}支援!`, color:'#7dd3fc', life:1.0, big:isG});
     }
+  } else if(msg.type === 'team_synergy' && net.inMatch && net.mode==='coop'){
+    net.teamCombo++;
+    net.lastPeerAnsTs = Date.now();
+    state.laserCharge = Math.min(100, state.laserCharge + (msg.laserAdd || 16));
+    if(net.teamCombo > 0 && net.teamCombo % 6 === 0){
+      state.feverSec = Math.max(state.feverSec, 14);
+      SFX.fever(); flashScreen('gold');
+      showToast(`🔥 全隊 ${net.teamCombo} 連擊！同步觸發團隊 FEVER！`, true);
+    }
+    updateMpBannerText(); updateTopUI();
   } else if(msg.type === 'wall_dmg' && net.inMatch && net.mode==='pvp'){
     const dmg = Math.max(0, Number(msg.dmg)||0);
     state.towerHp = Math.max(0, state.towerHp - dmg);
     state.floats.push({x:56, y:92, text:`⚔️-${Math.round(dmg)}`, color:'#ef4444', life:0.75, big:true});
-    spawnParticles(70, 150, '#ef4444', 10);
-    SFX.towerHit();
+    spawnParticles(70, 150, '#ef4444', 10); SFX.towerHit();
     if(state.towerHp <= 0 && !state.mpEnded){
-      mpSend({type:'match_over', winner: net.role==='host'?'guest':'host', reason:`${msg.fromName||'對手'}攻破城牆！`});
+      mpBroadcast({type:'match_over', winner: net.role==='host'?'guest':'host', reason:`${msg.fromName||'對手'}攻破城牆！`});
       showMpEndModal(false, `${msg.fromName||'對手'}攻破了你的城牆！`);
     }
   } else if(msg.type === 'boss_hit' && net.inMatch && net.mode==='coop'){
     const dmg = Math.max(0, Number(msg.dmg)||0);
+    const heal = Math.max(0, Number(msg.healWall)||0);
     const boss = state.enemies.find(e=>e.isCoopBoss);
     if(boss){
-      if(msg.shieldBreak) boss.shield = 0;
+      if(msg.shieldBreak){
+        const wasCharging = boss.chargeT > 0;
+        boss.shield = 0; boss.chargeT = 0; boss.sentCleared = true;
+        document.getElementById('chargeAlertBar').classList.remove('show');
+        SFX.shieldBreak();
+        if(wasCharging) showToast(`💥 ${msg.fromName||'隊友'} 完美斷招！全隊修牆 +${heal}！`, true);
+      }
       boss.hp = Math.max(0, boss.hp - dmg);
       boss.hitT = 0.22;
-      spawnParticles(boss.x, boss.y-10, '#38bdf8', 14);
-      state.floats.push({x:boss.x, y:boss.y-34, text:`🤝-${Math.round(dmg)}`, color:'#7dd3fc', life:0.85, big:true});
+      spawnParticles(boss.x, boss.y-10, msg.shieldBreak?'#c084fc':'#38bdf8', msg.shieldBreak?26:12);
+      state.floats.push({x:boss.x, y:boss.y-34, text:msg.shieldBreak?`⚡${msg.fromName}破盾-${Math.round(dmg)}!`:`🤝-${Math.round(dmg)}`, color:msg.shieldBreak?'#fde047':'#7dd3fc', life:0.9, big:!!msg.shieldBreak});
+    }
+    if(heal > 0){
+      state.towerHp = Math.min(state.towerMaxHp, state.towerHp + heal);
+      spawnParticles(52, 130, '#4ade80', 16);
+      state.floats.push({x:56, y:88, text:`❤️+${heal}修牆!`, color:'#86efac', life:1.0, big:true});
     }
     state.enemyHp = Math.max(0, state.enemyHp - dmg);
-    if(state.enemyHp <= 0 && !state.mpEnded){
-      if(net.role==='host') mpSend({type:'match_over', winner:'team', reason:'雙人合力擊倒超大魔王！'});
-      showMpEndModal(true, '太神啦！雙人合力擊破共鬥超大魔王！');
+    if(state.enemyHp <= 0 && !state.mpEnded && net.role==='host'){
+      advanceCoopStage(false);
     }
   } else if(msg.type === 'laser' && net.inMatch){
-    SFX.laser(); flashScreen('purple');
-    const dmg = Number(msg.dmg) || 260;
+    SFX.laser(); flashScreen('gold');
+    const dmg = Number(msg.dmg) || 320;
     if(net.mode === 'pvp'){
       state.allies.forEach(a=>{ a.hp -= dmg*0.6; a.hitT = 0.25; });
       const wDmg = Math.round(dmg * 0.45);
       state.towerHp = Math.max(0, state.towerHp - wDmg);
       showToast(`⚡ ${msg.fromName||'對手'} 發射雷射轟炸！城牆 -${wDmg}`, true);
       if(state.towerHp <= 0 && !state.mpEnded){
-        mpSend({type:'match_over', winner: net.role==='host'?'guest':'host', reason:`${msg.fromName||'對手'}用雷射轟爆城牆！`});
+        mpBroadcast({type:'match_over', winner:net.role==='host'?'guest':'host', reason:`${msg.fromName||'對手'}用雷射轟爆城牆！`});
         showMpEndModal(false, `${msg.fromName||'對手'}用雷射終結了比賽！`);
       }
     } else {
-      state.laserBeamT = 0.8;
-      showToast(`⚡ 隊友 ${msg.fromName||''} 發射星座雷射支援！`, true);
+      // Synchronized Team Mega-Laser across all teammates' screens!
+      state.laserCharge = 0; state.laserBeamT = 1.05;
+      state.enemies.forEach(e=>{
+        e.shield = 0; e.chargeT = 0; e.sentCleared = true;
+        document.getElementById('chargeAlertBar').classList.remove('show');
+        if(!e.isCoopBoss) e.hp -= dmg;
+        e.hitT = 0.25;
+      });
+      showToast(`⚡ ${msg.fromName||'隊友'} 觸發【團隊合體雷射】！全場貫穿！`, true);
+      updateTopUI();
     }
   } else if(msg.type === 'hp_sync' && net.inMatch){
-    net.peerScore = msg.myScore || 0;
+    if(msg.roster) net.roster = msg.roster;
     if(net.mode === 'pvp'){
       if(typeof msg.myWallHp === 'number') state.enemyHp = Math.min(state.enemyMaxHp, Math.max(0, msg.myWallHp));
     } else if(net.mode === 'coop' && net.role === 'guest'){
       if(typeof msg.myWallHp === 'number') state.towerHp = msg.myWallHp;
+      if(typeof msg.coopStage === 'number' && msg.coopStage > net.coopStage){
+        advanceCoopStage(true, msg.coopStage, msg.bossMaxHp || null);
+      }
       if(typeof msg.bossHp === 'number'){
         state.enemyHp = msg.bossHp;
         const boss = state.enemies.find(e=>e.isCoopBoss);
         if(boss) boss.hp = msg.bossHp;
       }
+      if(typeof msg.teamCombo === 'number') net.teamCombo = msg.teamCombo;
+      if(typeof msg.laserCharge === 'number') state.laserCharge = Math.max(state.laserCharge, msg.laserCharge);
+      updateMpBannerText();
     }
   } else if(msg.type === 'emote'){
     showEmotePop(`${msg.emoji} ${msg.fromName||''}：${msg.text}`);
   } else if(msg.type === 'match_over' && !state.mpEnded){
+    if(msg.roster) net.roster = msg.roster;
     const iWon = (msg.winner === 'team') || (msg.winner === net.role);
     showMpEndModal(iWon, msg.reason || (iWon ? '勝利！' : '惜敗！'));
   } else if(msg.type === 'rematch'){
     if(net.role === 'host') hostStartMatch();
-    else showEmotePop(`🔄 ${net.peerName||'房主'} 想再戰一局！`);
+    else showEmotePop(`🔄 ${msg.fromName||'隊友'} 想要再來一局！`);
   }
 }
 
 let emoteTimer = null;
 function sendEmote(emoji, text){
   SFX.tap();
-  mpSend({type:'emote', emoji, text, fromName:curP().name});
+  mpBroadcast({type:'emote', emoji, text, fromName:curP().name});
   showEmotePop(`${emoji} 我：${text}`);
 }
 function showEmotePop(txt){
@@ -1677,26 +2122,60 @@ function showEmotePop(txt){
 
 function showMpEndModal(isWin, desc){
   stopAudio(); stopVoiceRec();
-  state.mpEnded = true; state.waitingNext = false; state.feedbackToken++;
+  state.mpEnded = true; state.waitingNext = false; state.relayPause = false; state.feedbackToken++;
   document.getElementById('feedbackCurtain').classList.remove('show');
+  document.getElementById('relayOverlay').classList.remove('show');
+  document.getElementById('chargeAlertBar').classList.remove('show');
+  document.getElementById('reconnBar').classList.remove('show');
   SFX.chest(isWin ? 'SSR' : 'R');
-  document.getElementById('mpEndTitle').textContent = isWin
-    ? (net.mode==='coop' ? '🏆 雙人共鬥大勝利！！' : '🏆 1v1 城牆攻破・大勝利！！')
-    : (net.mode==='coop' ? '💥 城牆失守・差一點點！' : '💥 惜敗！下次討回來！');
+
+  // Build final roster with scores & encouraging team medals!
+  let list = [];
+  if(net.role === 'relay'){
+    list = net.relayPlayers.map(idx=>{
+      const st = net.relayStats[idx] || {score:0,breaks:0,heals:0};
+      return { name:store.players[idx].name, score:st.score, breaks:st.breaks, heals:st.heals };
+    });
+  } else if(net.role === 'host'){
+    list = refreshHostRoster();
+  } else {
+    list = (net.roster||[]).map(r=> r.pid===net.myPid ? {...r, score:state.runScore, breaks:net.myBreaks, heals:net.myHeals} : r);
+    if(!list.length) list = [{name:curP().name, score:state.runScore, breaks:net.myBreaks, heals:net.myHeals}];
+  }
+
+  const maxScore = Math.max(...list.map(x=>x.score||0));
+  const maxBreak = Math.max(...list.map(x=>x.breaks||0));
+  const medals = ['🏆 火力MVP', '🛡️ 破盾救星', '❤️ 城牆守護神'];
+
+  document.getElementById('mpEndTitle').textContent = net.mode==='coop'
+    ? `🤝 合作共鬥到達【第 ${net.coopStage} 關】！`
+    : (isWin ? '🏆 1v1 城牆攻破・大勝利！' : '💥 惜敗！下次討回來！');
   document.getElementById('mpEndDesc').textContent = desc;
-  document.getElementById('mpEndStats').innerHTML = `
-    <div class="run-cell"><div class="run-val">${state.runScore}</div><div class="run-sub">${curP().name}<br>本局分數</div></div>
-    <div class="run-cell"><div class="run-val">${state.runMaxCombo}連</div><div class="run-sub">我的最高連擊</div></div>
-    <div class="run-cell"><div class="run-val">${net.peerScore}</div><div class="run-sub">${net.peerName||'對方'}<br>本局分數</div></div>`;
-  document.getElementById('btnMpRematch').textContent = net.role==='host' ? '🔄 立刻再戰一局！' : '🔄 通知房主再戰一局！';
+  const grid = document.getElementById('mpEndStats');
+  grid.style.gridTemplateColumns = `repeat(${Math.min(3, Math.max(2, list.length))}, 1fr)`;
+  grid.innerHTML = list.slice(0,3).map((pl, idx)=>{
+    let badge = medals[idx % medals.length];
+    if((pl.score||0)===maxScore && maxScore>0) badge = '🏆 火力MVP';
+    else if((pl.breaks||0)===maxBreak && maxBreak>0) badge = '🛡️ 破盾救星';
+    else badge = '❤️ 團隊支柱';
+    return `<div class="run-cell">
+      <div style="font-size:11px;font-weight:900;color:#7dd3fc">${pl.name}</div>
+      <div class="run-val" style="font-size:17px">${pl.score||0}</div>
+      <div class="run-sub">破盾${pl.breaks||0}次</div>
+      <span class="medal-tag">${badge}</span>
+    </div>`;
+  }).join('');
+
+  document.getElementById('btnMpRematch').textContent = (net.role==='host'||net.role==='relay') ? '🔄 立刻再戰一局！' : '🔄 通知房主再戰！';
   document.getElementById('mpEndOverlay').classList.add('show');
 }
 function requestMpRematch(){
-  if(net.role === 'host'){ hostStartMatch(); }
-  else { mpSend({type:'rematch'}); showEmotePop('🔄 已通知房主再戰！'); }
+  if(net.role === 'relay'){ startRelayCoop(); }
+  else if(net.role === 'host'){ hostStartMatch(); }
+  else { mpBroadcast({type:'rematch', fromName:curP().name}); showEmotePop('🔄 已通知房主再戰！'); }
 }
 function confirmLeaveMp(){
-  if(confirm('確定要離開目前的雙人連線房間，切回單人模式嗎？')) leaveMpToSolo();
+  if(confirm('確定要結束目前的合作／連線模式，切回單人練習嗎？')) leaveMpToSolo();
 }
 function leaveMpToSolo(){
   state.mpEnded = false;
@@ -1708,30 +2187,73 @@ function leaveMpToSolo(){
 
 function renderMpLobby(){
   const p = curP(), body = document.getElementById('mpBody');
+  if(net.tab === 'relay'){
+    body.innerHTML = `
+      <div class="sec">
+        <div class="sec-title">📱 同機輪流合作共鬥（1 台平板／手機・免網路！）</div>
+        <div style="font-size:11.5px;color:#cbd5e1;line-height:1.45">
+          全家輪流傳手機一起守同一座城牆、合力打爆多階共鬥魔王！輪到誰時，系統會<b>自動切換該玩家的 Lv.1～Lv.10 題庫與黃金記憶</b>，大人小孩都能當英雄！
+        </div>
+      </div>
+      <div class="sec">
+        <div class="sec-title">👥 勾選參戰隊友（至少選 2 人，最多 3 人）</div>
+        <div class="chip-row">
+          ${store.players.map((pl,i)=>{
+            const on = net.relayPlayers.includes(i);
+            return `<button class="chip ${on?'active':''}" onclick="toggleRelayPlayer(${i})">${on?'✅':'⬜'} ${pl.name} (${pl.track==='5yo'?'初階':'進階'}・Lv.${pl.startLv})</button>`;
+          }).join('')}
+        </div>
+      </div>
+      <div class="sec">
+        <div class="sec-title">🔄 換手節奏與作答模式</div>
+        <div class="chip-row">
+          ${[1,2,3].map(n=>`<button class="chip ${net.relayPerTurn===n?'active':''}" onclick="setRelayPerTurn(${n})">每 ${n} 題換手</button>`).join('')}
+        </div>
+        <div class="chip-row">
+          <button class="chip ${!net.relayQuiet?'active':''}" onclick="setRelayQuiet(false)">🎙️ 全口說跟讀（在家推薦）</button>
+          <button class="chip ${net.relayQuiet?'active':''}" onclick="setRelayQuiet(true)">🤫 安靜極速搶答（外出推薦）</button>
+        </div>
+      </div>
+      <div class="sec">
+        <div class="sec-title">✨ 合作專屬獎勵機制</div>
+        <div style="font-size:11px;color:#86efac;line-height:1.5">
+          • <b>句子破盾＋城牆修補</b>：答對句子直接碎盾並幫城牆 <b>+220 HP</b><br>
+          • <b>全隊接力連擊</b>：共同集滿 6 連擊觸發全隊金色 FEVER<br>
+          • <b>團隊合體雷射</b>：一起集滿 100% 一鍵發射彩虹合體巨砲！
+        </div>
+      </div>
+      <button class="chest-cta" style="background:linear-gradient(135deg,#22c55e,#4ade80);color:#052e16" onclick="startRelayCoop()">🤝 開始同機 ${net.relayPlayers.length} 人輪流合作！</button>
+    `;
+    return;
+  }
+
   const isHost = net.role === 'host';
+  const mySlotCount = net.roster.length;
   body.innerHTML = `
     <div class="sec">
       <div class="sec-title"><span>👤 我的出戰身分（非對稱公平：各自考自己等級！）</span></div>
       <div style="font-size:12px;color:#fde68a;font-weight:800">
         ${p.name}｜${p.track==='5yo'?'🌱初階':'🔥進階'}｜題庫起跑 <b>Lv.${p.startLv}</b>
-        <span style="color:#94a3b8;font-weight:600">（不同等級也能公平互打！）</span>
       </div>
     </div>
 
     <div class="sec">
-      <div class="sec-title">🎮 對戰模式與防麥克風干擾設定</div>
+      <div class="sec-title">🎮 合作／對戰模式與麥克風設定</div>
       <div class="chip-row">
-        <button class="chip ${net.mode==='pvp'?'active':''}" onclick="setMpMode('pvp')" ${net.role==='guest'?'disabled':''}>⚔️ 1v1 城牆對攻</button>
-        <button class="chip ${net.mode==='coop'?'active':''}" onclick="setMpMode('coop')" ${net.role==='guest'?'disabled':''}>🤝 雙人共鬥魔王</button>
+        <button class="chip ${net.mode==='coop'?'active':''}" onclick="setMpMode('coop')" ${net.role==='guest'?'disabled':''}>🤝 多人合作共鬥 (2-3人推薦)</button>
+        <button class="chip ${net.mode==='pvp'?'active':''}" onclick="setMpMode('pvp')" ${(net.role==='guest'||mySlotCount>=3)?'disabled':''}>⚔️ 1v1 城牆對攻 (2人)</button>
       </div>
       <div class="chip-row">
         <button class="chip ${net.quietMode?'active':''}" onclick="setMpQuiet(true)" ${net.role==='guest'?'disabled':''}>🤫 客廳免麥搶答（同房推薦）</button>
-        <button class="chip ${!net.quietMode?'active':''}" onclick="setMpQuiet(false)" ${net.role==='guest'?'disabled':''}>🎧 耳機口說對戰</button>
+        <button class="chip ${!net.quietMode?'active':''}" onclick="setMpQuiet(false)" ${net.role==='guest'?'disabled':''}>🎧 耳機口說合作</button>
+      </div>
+      <div style="font-size:10.5px;color:#86efac;line-height:1.4">
+        🤝 合作特色：隊友空降支援、共用團隊合體雷射、任一人答對句子即破盾並幫城牆 <b>+220 HP</b>、無盡多階共鬥魔王！
       </div>
     </div>
 
     <div class="sec">
-      <div class="sec-title">🏠 方式一：我當房主開房間</div>
+      <div class="sec-title">🏠 方式一：我當房主開房間（可讓 1～2 位隊友加入）</div>
       ${isHost && net.roomCode ? `
         <div class="room-code-big">${net.roomCode}</div>
         <div class="chip-row" style="justify-content:center">
@@ -1739,24 +2261,33 @@ function renderMpLobby(){
           <button class="chip" onclick="hostRoom()">🔄 換新房號</button>
         </div>
       ` : `
-        <button class="chest-cta" style="padding:11px;font-size:15px" onclick="hostRoom()">🏠 建立房間（產生 4 碼房號）</button>
+        <button class="chest-cta" style="padding:11px;font-size:15px" onclick="hostRoom()">🏠 建立合作房間（產生 4 碼房號）</button>
       `}
     </div>
 
     <div class="sec">
-      <div class="sec-title">🔗 方式二：輸入對手 4 碼房號加入</div>
+      <div class="sec-title">🔗 方式二：輸入房主 4 碼房號加入組隊</div>
       <div class="join-row">
         <input class="code-in" id="mpCodeIn" type="tel" inputmode="numeric" maxlength="4" placeholder="0000" value="${net.role==='guest'?net.roomCode:''}">
         <button class="chest-cta" style="width:auto;padding:12px 16px;font-size:15px;white-space:nowrap" onclick="joinRoom()">🔗 加入</button>
       </div>
     </div>
 
-    <div class="mp-status-box ${net.statusKind}">
-      ${net.statusText}
-      ${net.connected ? `<div style="margin-top:4px;color:#fde047">已配對：${p.name}(Lv.${p.startLv}) ${net.mode==='pvp'?'⚔️ VS':'🤝 搭檔'} ${net.peerName||'對方'}(Lv.${net.peerLv})</div>` : ''}
-    </div>
+    ${net.roster.length ? `
+      <div class="sec">
+        <div class="sec-title">👥 目前房間隊員（${net.roster.length} / 3 人）</div>
+        <div class="roster-list">
+          ${net.roster.map((r,i)=>`<div class="roster-row">
+            <span>${i===0?'👑房主':'🤝隊友'} ${r.name}</span>
+            <span style="color:#7dd3fc">${r.track==='5yo'?'🌱初階':'🔥進階'}・Lv.${r.lv}</span>
+          </div>`).join('')}
+        </div>
+      </div>
+    ` : ''}
 
-    ${net.connected && isHost ? `<button class="chest-cta" onclick="hostStartMatch()">🚀 雙人就緒・立刻開戰！</button>` : ''}
+    <div class="mp-status-box ${net.statusKind}">${net.statusText}</div>
+
+    ${net.connected && isHost ? `<button class="chest-cta" style="background:linear-gradient(135deg,#22c55e,#4ade80);color:#052e16" onclick="hostStartMatch()">🚀 ${net.roster.length}人就緒・開始${net.mode==='coop'?'合作共鬥':'1v1對戰'}！</button>` : ''}
     ${net.connected || net.peer ? `<button class="chest-cta soft" onclick="destroyPeer(true);renderMpLobby()">🔌 斷開連線</button>` : ''}
   `;
 }
@@ -1792,7 +2323,7 @@ function setStartLv(lv, fromSplash=false){
 }
 function selectPlayer(idx, fromSplash=false){
   if(store.activePlayer===idx && !fromSplash) return;
-  if(net.inMatch && !fromSplash){ setMsg('⚠️ 連線對戰中無法切換玩家，請先點 🚪 離開房間','warn'); return; }
+  if(net.inMatch && !fromSplash){ setMsg('⚠️ 合作／連線對戰中無法手動切換玩家','warn'); return; }
   stopAudio(); stopVoiceRec();
   store.activePlayer = idx; saveStore();
   if(fromSplash){ renderSplash(); return; }
@@ -1811,7 +2342,7 @@ function unlockAndStart(){
   nextQuestion();
 }
 function toggleTrackQuick(){
-  if(net.inMatch){ setMsg('⚠️ 連線對戰中無法切換初／進階，打完再切！','warn'); return; }
+  if(net.inMatch){ setMsg('⚠️ 合作／連線中無法切換初／進階，打完再切！','warn'); return; }
   const p = curP();
   p.track = p.track==='5yo'?'g5':'5yo';
   p.speed = p.track==='g5'?1.25:1;
@@ -1878,7 +2409,7 @@ function nextQuestion(){
     state.isGoldenReview = pick.isGoldenReview;
     const m = getMem(pick.item.id);
     if(net.inMatch && net.quietMode){
-      state.qType = 'boss_mini'; // Living-room quiet mode: instant 3-choice sentence battle (zero mic echo!)
+      state.qType = 'boss_mini';
     } else if(state.isGoldenReview){
       state.qType = 'sent_zh2en';
     } else if(m.phase==='new' && m.step===0){
@@ -2200,11 +2731,30 @@ function shatterBossShield(isBigUlt){
   SFX.shieldBreak(); flashScreen('purple');
   bosses.forEach(b=>{
     b.sentCleared=true; b.shield=0;
-    const dmg = b.isCoopBoss ? (isBigUlt?520:360) : Math.round(b.maxHp*(isBigUlt?0.55:0.45));
-    b.hp-=dmg; b.hitT=0.3; b.x=Math.min(395,b.x+(b.isCoopBoss?18:60));
+    const dmg = b.isCoopBoss ? (isBigUlt?540:380) : Math.round(b.maxHp*(isBigUlt?0.55:0.45));
+    b.hp-=dmg; b.hitT=0.3; b.x=Math.min(395,b.x+(b.isCoopBoss?16:60));
     if(b.isCoopBoss && net.inMatch){
-      state.enemyHp = Math.max(0, state.enemyHp - dmg);
-      mpSend({type:'boss_hit', dmg, shieldBreak:true, fromName:curP().name});
+      const wasCharging = b.chargeT > 0;
+      b.chargeT = 0;
+      document.getElementById('chargeAlertBar').classList.remove('show');
+      const bonusDmg = wasCharging ? dmg + 260 : dmg;
+      const healWall = wasCharging ? 280 : 220;
+      state.enemyHp = Math.max(0, state.enemyHp - bonusDmg);
+      b.hp = Math.max(0, b.hp - (wasCharging ? 260 : 0));
+      state.towerHp = Math.min(state.towerMaxHp, state.towerHp + healWall);
+      net.myBreaks++; net.myHeals += healWall;
+      if(wasCharging){
+        state.runScore += 150;
+        showToast(`💥 完美斷招！全隊 +150分・城牆 +${healWall} HP！`, true);
+      }
+      if(net.role === 'relay' && net.relayStats[store.activePlayer]){
+        net.relayStats[store.activePlayer].breaks++;
+        net.relayStats[store.activePlayer].heals += healWall;
+        if(wasCharging) net.relayStats[store.activePlayer].score += 150;
+      }
+      spawnParticles(52, 130, '#4ade80', 16);
+      state.floats.push({x:56, y:88, text:`❤️+${healWall}修牆!`, color:'#86efac', life:1.05, big:true});
+      mpBroadcast({type:'boss_hit', dmg:bonusDmg, healWall, shieldBreak:true, fromName:curP().name});
     }
     spawnParticles(b.x,b.y,'#c084fc',28);
     state.floats.push({x:b.x,y:b.y-26,text:`⚡破盾 -${dmg}!!`,color:'#fde047',life:1.1,big:true});
@@ -2240,10 +2790,28 @@ function startSpeakNow(){
       setMsg(expectZh?'🔴 收音中：請說中文意思...':'🔴 收音中：請說英文...', 'warn');
     };
     rec.onresult=ev=>{
+      if(handled) return;
       const r=ev.results[ev.results.length-1];
-      if(!r.isFinal){ lastInterim=r[0]?.transcript||''; setMsg(`🎙️ 聽見：「${lastInterim}」...`,'warn'); return; }
-      handled=true; const cands=[]; for(let i=0;i<r.length;i++) cands.push(r[i].transcript);
-      stopVoiceRec(); checkSpoken(cands);
+      const cands=[]; for(let i=0;i<r.length;i++) cands.push(r[i].transcript);
+      if(!r.isFinal){
+        lastInterim = cands[0] || '';
+        setMsg(`🎙️ 即時聽見：「${lastInterim}」...`,'warn');
+        const thresh = curP().voiceThreshold;
+        let earlyPass = false;
+        if(state.qType==='boss_big' || state.qType==='sent_zh2en'){
+          earlyPass = evalSentence(cands, state.curSentence.en).score >= Math.max(thresh, 78);
+        } else if(state.qType==='speak_en2zh'){
+          const zr = evalZh(cands, state.curWord.zh, state.curWord.en);
+          earlyPass = !zr.echo && zr.score >= thresh;
+        } else if(state.curWord){
+          earlyPass = evalEn(cands, state.curWord.en).score >= thresh;
+        }
+        if(earlyPass){
+          handled = true; stopVoiceRec(); checkSpoken(cands);
+        }
+        return;
+      }
+      handled=true; stopVoiceRec(); checkSpoken(cands);
     };
     rec.onerror=ev=>{
       handled=true; const code=ev.error||''; stopVoiceRec();
@@ -2322,7 +2890,9 @@ function addChestProgress(amount){
 }
 function flashScreen(color){ const f=document.getElementById('screenFlash'); f.className='screen-flash '+color; setTimeout(()=>{ f.className='screen-flash'; },240); }
 function spawnParticles(x,y,color,count=14){
-  for(let i=0;i<count;i++){
+  const room = Math.max(0, 70 - state.particles.length);
+  const n = Math.min(count, room);
+  for(let i=0;i<n;i++){
     const ang=Math.random()*Math.PI*2, spd=50+Math.random()*165;
     state.particles.push({x,y,vx:Math.cos(ang)*spd,vy:Math.sin(ang)*spd-45,r:2.8+Math.random()*3.2,color,life:0.45+Math.random()*0.35});
   }
@@ -2375,23 +2945,60 @@ async function onCorrectAnswer({itemId, basePts, heroCount, activeOutput, forceG
     showToast(critMult>=3?`💥 超大暴擊 x3！+${pts}`:`⚡ 靈光暴擊 x2！+${pts}`, true);
   } else SFX.combo(state.combo);
 
+  if(net.inMatch && net.mode==='coop'){
+    net.teamCombo++;
+    if(net.role === 'relay' && net.relayStats[store.activePlayer]){
+      net.relayStats[store.activePlayer].score += pts;
+    }
+    if(net.teamCombo > 0 && net.teamCombo % 6 === 0){
+      state.feverSec = Math.max(state.feverSec, 14);
+      SFX.fever(); flashScreen('gold');
+      showToast(`🔥 全隊 ${net.teamCombo} 連擊！團隊 FEVER 狂熱！`, true);
+    }
+    mpBroadcast({type:'team_synergy', laserAdd:(activeOutput?22:15), fromName:curP().name});
+    updateMpBannerText();
+  }
+  const isTeamChain = net.inMatch && net.mode==='coop' && net.lastPeerAnsTs > 0 && (Date.now() - net.lastPeerAnsTs) <= 5000;
+  const chainBoost = isTeamChain ? 1.4 : 1.0;
+  if(isTeamChain){
+    net.lastPeerAnsTs = 0;
+    showToast('⚡ 隊友接力連攜！英雄攻擊 x1.4！', false);
+  }
+  const myRosterEntry = net.roster.find(r=>r.pid===net.myPid);
+  const mySlot = myRosterEntry ? myRosterEntry.slot : (net.role==='relay' ? net.relayTurnPtr : 0);
   const names=[];
   const totalSpawn = heroCount + (critMult>=3?1:0);
   for(let k=0;k<totalSpawn;k++){
     const hIdx=(state.heroCursor++)%HEROES.length;
     const isGiant=(forceGiant||critMult>=2)&&k===0;
     names.push(`${isGiant?'👑巨大':''}${HEROES[hIdx].icon}${HEROES[hIdx].name}`);
-    setTimeout(()=>spawnAlly(hIdx,isGiant), k*110);
-    if(net.inMatch && k < 2){
-      mpSend({type:'spawn', heroIdx:hIdx, isGiant, combo:state.combo, fromName:curP().name});
+    setTimeout(()=>spawnAlly(hIdx,isGiant, mySlot, chainBoost), k*95);
+    if(net.inMatch && net.role!=='relay' && k < 2){
+      mpBroadcast({type:'spawn', heroIdx:hIdx, isGiant, slot:mySlot, fromName:curP().name});
     }
   }
 
   updateTopUI();
-  setMsg(gmMsg || `${label} +${pts}分`, 'ok');
+  setMsg(gmMsg || `${label} +${pts}分${isTeamChain?' ⚡接力x1.4':''}`, 'ok');
+
+  const myFbToken = ++state.feedbackToken;
+  if(net.inMatch && !speakZhFeedback){
+    state.waitingNext = true;
+    await new Promise(r=>setTimeout(r, 210));
+    if(myFbToken !== state.feedbackToken || state.runEnded || state.mpEnded) return;
+    proceedAfterFeedback();
+    return;
+  }
+  if(net.inMatch && speakZhFeedback && net.quietMode){
+    speakText(speakZhFeedback, 'zh-TW');
+    state.waitingNext = true;
+    await new Promise(r=>setTimeout(r, 420));
+    if(myFbToken !== state.feedbackToken || state.runEnded || state.mpEnded) return;
+    proceedAfterFeedback();
+    return;
+  }
 
   state.waitingNext = true;
-  const myFbToken = ++state.feedbackToken;
   document.getElementById('fbBig').textContent = critMult>=2 ? `💥 暴擊 x${critMult}！${names[0]} 登場！` : `${names[0]} 出擊！`;
   const zhEl = document.getElementById('fbZh');
   if(speakZhFeedback){
@@ -2406,9 +3013,9 @@ async function onCorrectAnswer({itemId, basePts, heroCount, activeOutput, forceG
   if(speakZhFeedback){
     await speakText(speakZhFeedback, 'zh-TW', {slowLabel:'🔊 中文播報中・戰場緩速'});
     if(myFbToken !== state.feedbackToken || state.runEnded) return;
-    await new Promise(r=>setTimeout(r, 240));
+    await new Promise(r=>setTimeout(r, 180));
   } else {
-    await new Promise(r=>setTimeout(r, gmMsg ? 1200 : 880));
+    await new Promise(r=>setTimeout(r, gmMsg ? 950 : 620));
   }
   if(myFbToken !== state.feedbackToken || state.runEnded) return;
   proceedAfterFeedback();
@@ -2417,7 +3024,8 @@ async function onCorrectAnswer({itemId, basePts, heroCount, activeOutput, forceG
 function skipFeedbackWait(){ if(!state.waitingNext) return; state.feedbackToken++; stopAudio(); proceedAfterFeedback(); }
 function proceedAfterFeedback(){
   state.waitingNext=false; document.getElementById('feedbackCurtain').classList.remove('show');
-  if(state.runEnded) return;
+  if(state.runEnded || state.mpEnded) return;
+  if(net.role === 'relay' && checkRelayHandoff()) return;
   if(state.pendingChest && !net.inMatch){ state.pendingChest=false; showChestOverlay(); }
   else nextQuestion();
 }
@@ -2493,8 +3101,9 @@ function initTierBattle(tier, resetRunScore=false){
   }
   state.wave=1;
   const baseTower = p.track==='5yo'?1050:1450;
+  state.displayTowerHp = state.towerHp;
   state.enemyMaxHp = Math.round(baseTower*(1+(p.currentTier-1)*0.36));
-  state.enemyHp = state.enemyMaxHp;
+  state.enemyHp = state.enemyMaxHp; state.displayEnemyHp = state.enemyHp;
   state.allies=[]; state.enemies=[]; state.shots=[]; state.steamPuffs=[];
   state.spawnTimer=1.4;
   spawnEnemy();
@@ -2535,15 +3144,27 @@ function restartRun(dropOne){
   nextQuestion();
 }
 
-function spawnAlly(hIdx, isGiant=false){
+function spawnAlly(hIdx, isGiant=false, slotIdx=0, chainBoost=1){
   const h=HEROES[hIdx], p=curP(), star=p.heroStars[h.id]||1;
-  const mult=(1+(state.towerLv-1)*0.14)*(1+(star-1)*0.18)*(state.feverSec>0?1.35:1)*(isGiant?1.75:1);
+  const mult=(1+(state.towerLv-1)*0.14)*(1+(star-1)*0.18)*(state.feverSec>0?1.35:1)*(isGiant?1.75:1)*chainBoost;
   const y=168+(Math.random()*42-21);
+  if(state.allies.length >= 16){
+    const front = state.allies.reduce((best,a)=> a.x>best.x?a:best, state.allies[0]);
+    front.maxHp = Math.round(front.maxHp * 1.15);
+    front.hp = Math.min(front.maxHp, front.hp + front.maxHp * 0.35);
+    front.atk = Math.round(front.atk * 1.18);
+    front.giant = true; front.scale = Math.min(1.45, front.scale + 0.08);
+    spawnParticles(front.x, front.y, '#fde047', 14);
+    state.floats.push({x:front.x, y:front.y-34, text:'⚡合體強化!', color:'#fde047', life:0.9, big:true});
+    return;
+  }
+  const capeCol = net.inMatch && net.mode==='coop' ? TEAM_CAPES[slotIdx % TEAM_CAPES.length] : h.cape;
   state.allies.push({
     x:76,y,hp:h.hp*mult,maxHp:h.hp*mult,atk:h.atk*mult,
     spd:h.spd*(isGiant?1.08:1),range:h.range,atkCd:0,
-    kind:h.kind,cape:h.cape,accent:h.accent,shot:isGiant?'#fde047':h.shot,
-    star,fever:state.feverSec>0,giant:isGiant,scale:isGiant?1.32:1.0,hitT:0,phase:Math.random()*6
+    kind:h.kind,cape:capeCol,accent:h.accent,shot:isGiant?'#fde047':h.shot,
+    star,fever:state.feverSec>0,giant:isGiant,scale:isGiant?1.32:1.0,hitT:0,phase:Math.random()*6,
+    tagName: (net.inMatch && net.mode==='coop') ? curP().name : ''
   });
   state.flashes.push({x:82,y,r:16,life:0.4,color:isGiant?'#fde047':h.accent});
   spawnParticles(82,y,isGiant?'#fde047':h.accent,isGiant?22:10);
@@ -2594,15 +3215,21 @@ function fireLaserNow(){
   });
   const wallLaserDmg = Math.round(dmg*0.42);
   if(net.inMatch){
-    mpSend({type:'laser', dmg, fromName:curP().name});
+    const teamDmg = net.mode==='coop' ? Math.round(dmg * 1.35) : dmg;
+    mpBroadcast({type:'laser', dmg:teamDmg, fromName:curP().name});
     if(net.mode==='coop'){
-      state.enemyHp = Math.max(0, state.enemyHp - dmg);
-      mpSend({type:'boss_hit', dmg, shieldBreak:true, fromName:curP().name});
+      state.enemyHp = Math.max(0, state.enemyHp - teamDmg);
+      const cb = state.enemies.find(e=>e.isCoopBoss);
+      if(cb){ cb.shield=0; cb.chargeT=0; cb.sentCleared=true; cb.hp=Math.max(0, cb.hp-teamDmg); document.getElementById('chargeAlertBar').classList.remove('show'); }
+      mpBroadcast({type:'boss_hit', dmg:teamDmg, shieldBreak:true, fromName:curP().name});
+      showToast(`⚡ 團隊合體雷射發射！重創魔王 -${teamDmg}！`, true);
+    } else {
+      showToast(`⚡ 星座雷射轟炸對手！-${dmg}`, true);
     }
   } else {
     state.enemyHp = Math.max(0, state.enemyHp - wallLaserDmg);
+    showToast(`⚡ 星座雷射貫穿全場！-${dmg}`, true);
   }
-  showToast(`⚡ 星座雷射貫穿全場！-${dmg}`, true);
   updateTopUI();
 }
 
@@ -2618,12 +3245,17 @@ function showToast(txt, hard=false){
 }
 function setMsg(txt, cls=''){ const el=document.getElementById('msgBar'); el.textContent=txt; el.className='msg-bar '+cls; }
 
+const _uiCache = { tabs:'', chest:'', laser:'' };
 function updateTopUI(){
   const p=curP(), isF=state.feverSec>0, due=countDueGolden();
   const feverNeed=p.track==='5yo'?3:5;
-  document.getElementById('playerTabs').innerHTML = store.players.map((pl,i)=>
-    `<button class="p-tab ${store.activePlayer===i?'active':''}" onclick="selectPlayer(${i})">${pl.name}</button>`
-  ).join('');
+  const tabKey = store.activePlayer + '|' + store.players.map(x=>x.name).join(',');
+  if(_uiCache.tabs !== tabKey){
+    _uiCache.tabs = tabKey;
+    document.getElementById('playerTabs').innerHTML = store.players.map((pl,i)=>
+      `<button class="p-tab ${store.activePlayer===i?'active':''}" onclick="selectPlayer(${i})">${pl.name}</button>`
+    ).join('');
+  }
   const tb=document.getElementById('btnTrack');
   tb.textContent = p.track==='5yo'?'🌱初階':'🔥進階';
   tb.className = 'trk-btn'+(p.track==='g5'?' adv':'');
@@ -2637,11 +3269,12 @@ function updateTopUI(){
   document.getElementById('feverFill').style.width = isF?`${(state.feverSec/16)*100}%`:`${Math.min(100,(state.combo/feverNeed)*100)}%`;
   const mpBtn = document.getElementById('btnMpTop');
   if(mpBtn){
-    mpBtn.classList.toggle('live', net.inMatch);
-    mpBtn.textContent = net.inMatch ? (net.mode==='pvp'?'⚔️對戰':'🤝共鬥') : '🌐連線';
+    mpBtn.classList.toggle('live', net.inMatch && net.mode==='coop');
+    mpBtn.classList.toggle('pvp-live', net.inMatch && net.mode==='pvp');
+    mpBtn.textContent = net.inMatch ? (net.mode==='coop'?'🤝共鬥中':'⚔️對戰中') : '🤝合作';
   }
   document.getElementById('hudTier').textContent = net.inMatch
-    ? (net.mode==='pvp' ? `⚔️ 1v1・Lv.${p.startLv}` : `🤝 共鬥・Lv.${p.startLv}`)
+    ? (net.mode==='coop' ? `🤝 共鬥第${net.coopStage}關・Lv.${p.startLv}` : `⚔️ 1v1・Lv.${p.startLv}`)
     : `第${p.currentTier}階・Lv.${p.startLv}`;
   document.getElementById('hudScore').textContent = `${isF?'🔥FEVER':'🔥'+state.combo+'連'}｜分${Math.round(state.displayScore)}｜高${p.bestScore}`;
 
@@ -2650,13 +3283,23 @@ function updateTopUI(){
   else {
     cf.style.display='flex';
     const cur=Math.min(ct,p.keyShards);
-    document.getElementById('chestDots').innerHTML = ct<=5
-      ? Array.from({length:ct},(_,i)=>`<span class="chest-dot ${i<cur?'on':''}"></span>`).join('')
-      : `<span style="font-size:10.5px">${cur}/${ct}</span>`;
+    const cKey = `${cur}/${ct}`;
+    if(_uiCache.chest !== cKey){
+      _uiCache.chest = cKey;
+      document.getElementById('chestDots').innerHTML = ct<=5
+        ? Array.from({length:ct},(_,i)=>`<span class="chest-dot ${i<cur?'on':''}"></span>`).join('')
+        : `<span style="font-size:10.5px">${cur}/${ct}</span>`;
+    }
   }
   const lb=document.getElementById('btnLaser');
-  if(state.laserCharge>=100){ lb.classList.add('ready'); lb.textContent='⚡ 雷射大絕！'; }
-  else { lb.classList.remove('ready'); lb.textContent=`⚡ 雷射 ${Math.floor(state.laserCharge)}%`; }
+  const lPrefix = (net.inMatch && net.mode==='coop') ? '⚡ 合體雷射' : '⚡ 雷射';
+  const lPct = Math.floor(state.laserCharge);
+  const lKey = `${lPrefix}|${lPct>=100?'R':lPct}`;
+  if(_uiCache.laser !== lKey){
+    _uiCache.laser = lKey;
+    if(lPct>=100){ lb.classList.add('ready'); lb.textContent=lPrefix+'大絕！'; }
+    else { lb.classList.remove('ready'); lb.textContent=`${lPrefix} ${lPct}%`; }
+  }
 }
 
 function toggleSfx(){ store.sfxOn=!store.sfxOn; saveStore(); if(store.sfxOn) SFX.tap(); updateTopUI(); }
@@ -3030,10 +3673,10 @@ function drawScenery(t){
   ctx.fillStyle='#15803d'; ctx.fillRect(30,106,15,24); ctx.strokeRect(30,106,15,24);
   ctx.fillStyle='#fde047'; ctx.fillRect(35,112,5,10);
   ctx.fillStyle='#1e293b'; drawRoundRect(10,50,74,9,4); ctx.fill(); ctx.stroke();
-  ctx.fillStyle='#22c55e'; drawRoundRect(11,51,72*Math.max(0,state.towerHp/state.towerMaxHp),7,3); ctx.fill();
+  ctx.fillStyle='#22c55e'; drawRoundRect(11,51,72*Math.max(0,state.displayTowerHp/state.towerMaxHp),7,3); ctx.fill();
   ctx.fillStyle='#fff'; ctx.font='bold 10px sans-serif'; ctx.textAlign='center';
   ctx.strokeStyle='#0f172a'; ctx.lineWidth=3;
-  ctx.strokeText(`HP ${Math.max(0,Math.ceil(state.towerHp))}`,47,46); ctx.fillText(`HP ${Math.max(0,Math.ceil(state.towerHp))}`,47,46);
+  ctx.strokeText(`HP ${Math.max(0,Math.ceil(state.displayTowerHp))}`,47,46); ctx.fillText(`HP ${Math.max(0,Math.ceil(state.displayTowerHp))}`,47,46);
 
   // Right Giant Canyon Gate
   ctx.lineWidth=2.2; ctx.strokeStyle='#3b2e26';
@@ -3042,10 +3685,10 @@ function drawScenery(t){
   for(let b=0;b<4;b++){ ctx.fillRect(390+b*16,93,12,10); ctx.strokeRect(390+b*16,93,12,10); }
   ctx.fillStyle='#291b14'; ctx.beginPath(); ctx.arc(420,168,18,Math.PI,0); ctx.lineTo(438,196); ctx.lineTo(402,196); ctx.closePath(); ctx.fill(); ctx.stroke();
   ctx.fillStyle='#1e293b'; drawRoundRect(376,50,74,9,4); ctx.fill(); ctx.stroke();
-  ctx.fillStyle='#ef4444'; drawRoundRect(377,51,72*Math.max(0,state.enemyHp/state.enemyMaxHp),7,3); ctx.fill();
+  ctx.fillStyle='#ef4444'; drawRoundRect(377,51,72*Math.max(0,state.displayEnemyHp/state.enemyMaxHp),7,3); ctx.fill();
   ctx.fillStyle='#fff'; ctx.font='bold 10px sans-serif'; ctx.textAlign='center';
   ctx.strokeStyle='#0f172a'; ctx.lineWidth=3;
-  ctx.strokeText(`HP ${Math.max(0,Math.ceil(state.enemyHp))}`,413,46); ctx.fillText(`HP ${Math.max(0,Math.ceil(state.enemyHp))}`,413,46);
+  ctx.strokeText(`HP ${Math.max(0,Math.ceil(state.displayEnemyHp))}`,413,46); ctx.fillText(`HP ${Math.max(0,Math.ceil(state.displayEnemyHp))}`,413,46);
 }
 
 function drawHeroSprite(a, t){
@@ -3089,7 +3732,7 @@ function drawHeroSprite(a, t){
   if(a.tagName){
     ctx.font='bold 9px sans-serif'; ctx.textAlign='center';
     ctx.strokeStyle='#0f172a'; ctx.lineWidth=2.5; ctx.strokeText(a.tagName,0,-31);
-    ctx.fillStyle='#7dd3fc'; ctx.fillText(a.tagName,0,-31);
+    ctx.fillStyle='#a7f3d0'; ctx.fillText(a.tagName,0,-31);
   }
   ctx.fillStyle='#1e293b'; ctx.fillRect(-14,-27,28,4);
   ctx.fillStyle='#22c55e'; ctx.fillRect(-14,-27,28*Math.max(0,a.hp/a.maxHp),4);
@@ -3133,6 +3776,14 @@ function drawGiantSprite(e, t){
     ctx.fillStyle='#fff'; ctx.beginPath(); ctx.arc(0,-6,4.5,0,Math.PI); ctx.fill(); ctx.stroke();
   }
   if(e.x<170){ ctx.fillStyle='#38bdf8'; ctx.font='bold 10px sans-serif'; ctx.textAlign='center'; ctx.fillText('🐢',0,-29); }
+  if(e.chargeT > 0){
+    const pct = Math.max(0, e.chargeT / (e.chargeMax || 10));
+    ctx.strokeStyle = (Math.floor(t*10)%2===0) ? '#ef4444' : '#fde047';
+    ctx.lineWidth = 3.5;
+    ctx.beginPath(); ctx.arc(0, -2, 29 + Math.sin(t*14)*3, 0, Math.PI*2); ctx.stroke();
+    ctx.fillStyle = '#0f172a'; ctx.fillRect(-18, -42, 36, 5.5);
+    ctx.fillStyle = '#f97316'; ctx.fillRect(-18, -42, 36 * pct, 5.5);
+  }
   if(e.tagName){
     ctx.font='bold 9px sans-serif'; ctx.textAlign='center';
     ctx.strokeStyle='#0f172a'; ctx.lineWidth=2.5; ctx.strokeText(e.tagName,0,-32);
@@ -3153,9 +3804,11 @@ function loop(ts){
 
   if(state.displayScore<state.runScore) state.displayScore=Math.min(state.runScore,state.displayScore+Math.max(2,(state.runScore-state.displayScore)*12*rawDt));
   else state.displayScore=state.runScore;
+  state.displayTowerHp += (state.towerHp - state.displayTowerHp) * Math.min(1, rawDt * 12);
+  state.displayEnemyHp += (state.enemyHp - state.displayEnemyHp) * Math.min(1, rawDt * 12);
   clouds.forEach(c=>{ c.x+=c.v*rawDt; if(c.x>495) c.x=-45; });
 
-  const modalPaused = !state.started || state.parentOpen || state.mpOpen || state.mpEnded || state.runEnded || document.getElementById('chestOverlay').classList.contains('show');
+  const modalPaused = !state.started || state.parentOpen || state.mpOpen || state.mpEnded || state.relayPause || state.runEnded || document.getElementById('chestOverlay').classList.contains('show');
   if(!modalPaused){
     const p=curP();
     let targetScale=p.speed;
@@ -3168,18 +3821,76 @@ function loop(ts){
     if(state.feverSec>0) state.feverSec=Math.max(0,state.feverSec-rawDt*0.55);
 
     if(net.inMatch){
-      net.syncAccum += rawDt;
-      if(net.syncAccum >= 1.1){
-        net.syncAccum = 0;
-        mpSend({type:'hp_sync', myWallHp:Math.round(state.towerHp), myScore:state.runScore, bossHp:Math.round(state.enemyHp)});
+      if(net.role !== 'relay'){
+        net.batchAccum += rawDt;
+        if(net.batchAccum >= 0.22){
+          net.batchAccum = 0;
+          if(net.pendingBossDmg > 0){
+            mpBroadcast({type:'boss_hit', dmg:Math.round(net.pendingBossDmg), shieldBreak:false, fromName:curP().name});
+            net.pendingBossDmg = 0;
+          }
+          if(net.pendingWallDmg > 0){
+            mpBroadcast({type:'wall_dmg', dmg:Math.round(net.pendingWallDmg), fromName:curP().name});
+            net.pendingWallDmg = 0;
+          }
+        }
+        net.pingAccum += rawDt;
+        if(net.pingAccum >= 2.5){
+          net.pingAccum = 0;
+          mpBroadcast({type:'ping', ts:Date.now()});
+        }
+        net.syncAccum += rawDt;
+        if(net.syncAccum >= 0.85){
+          net.syncAccum = 0;
+          const ros = net.role==='host' ? refreshHostRoster() : null;
+          mpBroadcast({
+            type:'hp_sync', myWallHp:Math.round(state.towerHp), myScore:state.runScore,
+            myBreaks:net.myBreaks, myHeals:net.myHeals,
+            bossHp:Math.round(state.enemyHp), bossMaxHp:Math.round(state.enemyMaxHp),
+            coopStage:net.coopStage, teamCombo:net.teamCombo, laserCharge:Math.floor(state.laserCharge),
+            roster:ros
+          });
+        }
       }
       if(net.mode==='coop'){
-        net.coopBossShieldCd -= rawDt;
         const cb = state.enemies.find(e=>e.isCoopBoss);
-        if(cb && net.coopBossShieldCd <= 0){
-          net.coopBossShieldCd = 24;
-          cb.shield = 360; cb.sentCleared = false;
-          showToast('🛡️ 共鬥魔王護盾再生！快答句子破盾！', false);
+        if(cb){
+          net.coopShieldCd -= rawDt;
+          if(net.coopShieldCd <= 0){
+            net.coopShieldCd = 23;
+            cb.shield = getCoopBossSpec(net.coopStage, net.roster.length||2).shield;
+            cb.sentCleared = false;
+            showToast('🛡️ 共鬥魔王護盾再生！任一隊友答句子即可破盾＋修牆！', false);
+          }
+          if(cb.chargeT > 0){
+            cb.chargeT = Math.max(0, cb.chargeT - rawDt);
+            const bar = document.getElementById('chargeAlertBar');
+            bar.textContent = `⚠️ 巨神蓄力砸牆！${Math.ceil(cb.chargeT)}秒內任一人答句子斷招！`;
+            bar.classList.add('show');
+            if(cb.chargeT === 0 && (net.role==='host' || net.role==='relay')){
+              bar.classList.remove('show');
+              const smashDmg = 240 + net.coopStage * 35;
+              state.towerHp = Math.max(0, state.towerHp - smashDmg);
+              SFX.towerHit(); flashScreen('red');
+              spawnParticles(70, 145, '#ef4444', 22);
+              showToast(`💥 沒能斷招！巨神砸牆 -${smashDmg} HP！`, true);
+              if(net.role==='host') mpBroadcast({type:'boss_smash', dmg:smashDmg});
+            }
+          } else {
+            document.getElementById('chargeAlertBar').classList.remove('show');
+            if(net.role==='host' || net.role==='relay'){
+              net.coopChargeCd -= rawDt;
+              if(net.coopChargeCd <= 0){
+                net.coopChargeCd = 19;
+                cb.chargeT = 10; cb.chargeMax = 10; cb.sentCleared = false;
+                SFX.bossWarn(true); flashScreen('red');
+                showToast('⚠️ 巨神蓄力砸牆！10秒內任一人答句子斷招！', true);
+                if(net.role==='host') mpBroadcast({type:'boss_charge', sec:10});
+              }
+            }
+          }
+        } else {
+          document.getElementById('chargeAlertBar').classList.remove('show');
         }
       }
     }
@@ -3189,8 +3900,9 @@ function loop(ts){
         state.enemies.push({x:388,y:168+(Math.random()*36-18),hp:95,maxHp:95,shield:0,atk:10,spd:22,range:24,atkCd:0,bossType:null,eKind:'mini',sentCleared:true,scale:0.82,hitT:0,phase:Math.random()*6,steamCd:0});
         state.spawnTimer = 6.5;
       } else if(net.inMatch && net.mode==='coop'){
-        state.enemies.push({x:388,y:168+(Math.random()*40-20),hp:130,maxHp:130,shield:0,atk:12,spd:24,range:26,atkCd:0,bossType:null,eKind:'mini',sentCleared:true,scale:0.86,hitT:0,phase:Math.random()*6,steamCd:0});
-        state.spawnTimer = 4.6;
+        const mHp = Math.round(115 * (1 + (net.coopStage-1)*0.25));
+        state.enemies.push({x:388,y:168+(Math.random()*40-20),hp:mHp,maxHp:mHp,shield:0,atk:11+net.coopStage*2,spd:23,range:26,atkCd:0,bossType:null,eKind:'mini',sentCleared:true,scale:0.86,hitT:0,phase:Math.random()*6,steamCd:0});
+        state.spawnTimer = Math.max(3.2, 4.8 - (net.coopStage-1)*0.25);
       } else {
         spawnEnemy(); state.wave++;
         const minGap=p.track==='5yo'?3.4:2.2, baseGap=p.track==='5yo'?5.2:3.8;
@@ -3208,9 +3920,9 @@ function loop(ts){
           state.shots.push({x:a.x+14,y:a.y-6,tx:tgt.x,ty:tgt.y-6,color:a.shot,r:a.giant?7:5,life:0.17});
           let dmg=a.atk; if(tgt.shield>0){ const sd=Math.min(tgt.shield,dmg); tgt.shield-=sd; dmg-=sd; }
           tgt.hp-=dmg; tgt.hitT=0.13; tgt.x=Math.min(390,tgt.x+(tgt.isCoopBoss?1:(a.giant?12:3)));
-          if(net.inMatch && net.mode==='coop' && tgt.isCoopBoss && !a.tagName){
+          if(net.inMatch && net.mode==='coop' && tgt.isCoopBoss && (!a.tagName || !a.tagName.startsWith('🤝'))){
             state.enemyHp = Math.max(0, state.enemyHp - dmg);
-            mpSend({type:'boss_hit', dmg:Math.round(dmg), shieldBreak:false, fromName:curP().name});
+            if(net.role!=='relay') net.pendingBossDmg += dmg;
           }
           spawnParticles(tgt.x,tgt.y-6,a.shot,a.giant?10:5);
           state.floats.push({x:tgt.x,y:tgt.y-28,text:`-${Math.round(a.atk)}`,color:a.giant?'#fde047':'#fff',life:0.55,big:a.giant});
@@ -3221,9 +3933,9 @@ function loop(ts){
           a.atkCd=0.76; state.shots.push({x:a.x+14,y:a.y-6,tx:410,ty:150,color:a.shot,r:6,life:0.17});
           state.enemyHp-=a.atk; spawnParticles(408,150,'#fde047',9);
           if(net.inMatch && net.mode==='pvp'){
-            mpSend({type:'wall_dmg', dmg:Math.round(a.atk), fromName:curP().name});
-          } else if(net.inMatch && net.mode==='coop' && !a.tagName){
-            mpSend({type:'boss_hit', dmg:Math.round(a.atk), shieldBreak:false, fromName:curP().name});
+            net.pendingWallDmg += a.atk;
+          } else if(net.inMatch && net.mode==='coop' && net.role!=='relay' && (!a.tagName || !a.tagName.startsWith('🤝'))){
+            net.pendingBossDmg += a.atk;
           }
           state.floats.push({x:408,y:96,text:`-${Math.round(a.atk)}`,color:'#fde047',life:0.55,big:true});
           if(hitSfxCd<=0){ SFX.hit(); hitSfxCd=0.12; }
@@ -3260,6 +3972,10 @@ function loop(ts){
     state.allies=state.allies.filter(a=>a.hp>0);
     const survivors=[];
     for(const e of state.enemies){
+      if(e.isCoopBoss){
+        e.hp = Math.min(e.hp, state.enemyHp);
+        state.enemyHp = Math.min(state.enemyHp, Math.max(0, e.hp));
+      }
       if(e.hp>0) survivors.push(e);
       else {
         SFX.kill(); spawnParticles(e.x,e.y-6,e.bossType?'#fde047':'#f43f5e',e.bossType==='big'?38:(e.bossType==='mini'?24:14));
@@ -3281,19 +3997,19 @@ function loop(ts){
     if(net.inMatch){
       if(state.enemyHp <= 0 && !state.mpEnded){
         if(net.mode==='coop'){
-          mpSend({type:'match_over', winner:'team', reason:'雙人合力擊倒超大魔王！'});
-          showMpEndModal(true, '太神啦！雙人合力擊破共鬥超大魔王！');
+          if(net.role==='host' || net.role==='relay') advanceCoopStage(false);
         } else {
-          mpSend({type:'match_over', winner:net.role, reason:`${curP().name} 攻破了對手的城牆！`});
-          showMpEndModal(true, `你成功攻破了 ${net.peerName||'對手'} 的城牆！`);
+          mpBroadcast({type:'match_over', winner:net.role, reason:`${curP().name} 攻破了對手的城牆！`});
+          showMpEndModal(true, `你成功攻破了對手的城牆！`);
         }
       } else if(state.towerHp <= 0 && !state.mpEnded){
         if(net.mode==='coop'){
-          mpSend({type:'match_over', winner:'boss', reason:'城牆被共鬥魔王攻破了！'});
-          showMpEndModal(false, '城牆被共鬥魔王攻破了，再搭檔挑戰一次！');
+          const msgTxt = `全隊攜手挺進至【共鬥第 ${net.coopStage} 關】！再一起挑戰更高關數！`;
+          if(net.role==='host'){ const ros=refreshHostRoster(); mpBroadcast({type:'match_over', winner:'boss', reason:msgTxt, roster:ros}); }
+          showMpEndModal(false, msgTxt);
         } else {
-          mpSend({type:'match_over', winner:net.role==='host'?'guest':'host', reason:`${net.peerName||'對手'} 攻破了城牆！`});
-          showMpEndModal(false, `你的城牆被 ${net.peerName||'對手'} 攻破了！`);
+          mpBroadcast({type:'match_over', winner:net.role==='host'?'guest':'host', reason:`對手攻破了城牆！`});
+          showMpEndModal(false, `城牆被對手攻破了！`);
         }
       }
     } else {
